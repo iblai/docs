@@ -10,34 +10,38 @@ feature:
   / Draft), **Create Workflow**. It is opened from an agent, whose id seeds
   the Agent step of every workflow created there — the list itself is the
   same for every agent.
-- **`WorkflowEditor`** — the editor: a step sidebar (Core / Logic / Data),
-  the canvas, the step settings panel, workflow variables, a **Classifier**
-  step with **Try**, keyboard shortcuts, warnings that open the step they
-  are about, inline rename, **Save**, **Publish**, **Activate / Deactivate /
-  Delete**, and a **Preview** chat that runs the workflow.
+- **`WorkflowEditor`** — the editor: a step sidebar (Core / Logic / Data,
+  plus Tools for File Search), the canvas, the step settings panel,
+  workflow variables, a **Classifier** step with **Try**, keyboard
+  shortcuts, a **Warnings and Errors** banner whose lines open the step
+  they are about, inline rename, **Save**, **Publish**, **Activate /
+  Deactivate / Delete**, and a **Preview** chat that runs the workflow.
 
-The sidebar offers only the steps the backend can run: Agent, End, Note,
-If / Else, While, Classifier, Transform and Set State. File Search,
-Guardrails, MCP and User Approval are marked `planned` in `node-types/` and
-left out; publish refuses a workflow that connects one.
+![Workflow editor — a Classifier routing to four agents, the step sidebar (Core, Tools, Logic, Data), Unpublished changes, the header actions](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/agents/iblai-vibe-workflow/iblai-vibe-workflow.png)
 
-![Workflow editor — a Classifier routing to four agents, the step sidebar, Unpublished changes, the header actions](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/agents/iblai-vibe-workflow/iblai-vibe-workflow.png)
+![Workflows list — search, status (Active / Draft), Create Workflow](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/agents/iblai-vibe-workflow/iblai-vibe-workflow-list.png)
 
-![Workflows list — search, status, Create Workflow](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/agents/iblai-vibe-workflow/iblai-vibe-workflow-list.png)
+![A new workflow — Start → Agent → End and no banner; End has an input point but no outputs, and its panel says it replies with whichever ran last](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/agents/iblai-vibe-workflow/iblai-vibe-workflow-new.png)
 
 ![Classifier step — Answer Type, Model, Instructions with placeholders, Categories with their answers](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/agents/iblai-vibe-workflow/iblai-vibe-workflow-panel-classifier.png)
 
 ![Classifier step, lower half — Output Variable, Advanced (Input, chat history, Confidence Threshold, When Unsure, Examples), and a Try on a sample message](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/agents/iblai-vibe-workflow/iblai-vibe-workflow-classifier-try.png)
 
-![Agent step — Instructions with Insert Variable or Step open: the user's message, variables, earlier steps](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/agents/iblai-vibe-workflow/iblai-vibe-workflow-panel-agent.png)
+![Agent step — Instructions with Insert Variable or Step open (the user's message, variables, earlier steps), the agent's model and Tools switches](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/agents/iblai-vibe-workflow/iblai-vibe-workflow-panel-agent.png)
 
 ![If / Else step — case names and conditions, the expression hint, Step IDs](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/agents/iblai-vibe-workflow/iblai-vibe-workflow-panel-if-else.png)
 
-![Warnings and Errors — each line about a step opens it (Show Route Request)](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/agents/iblai-vibe-workflow/iblai-vibe-workflow-problems.png)
+![File Search step, where the backend runs it — Dataset with Change, Max Results, a Query with a placeholder; its card has Delete but no Copy](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/agents/iblai-vibe-workflow/iblai-vibe-workflow-panel-file-search.png)
+
+![File Search Dataset picker — Change opens the workflow's own agent's Datasets tab, with the document the step searches highlighted](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/agents/iblai-vibe-workflow/iblai-vibe-workflow-file-search-picker.png)
+
+![Publish refused — Warnings and Errors lists the backend's errors (red), warnings (amber) and steps nothing reaches (grey); each line about a step opens it](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/agents/iblai-vibe-workflow/iblai-vibe-workflow-problems.png)
+
+![Published with steps nothing reaches — the Not Connected banner, opened from its header, lists them in grey; the workflow is Active](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/agents/iblai-vibe-workflow/iblai-vibe-workflow-not-connected.png)
 
 ![A step copied and pasted with ⌘C / ⌘V; the toolbar tooltips name each shortcut (Undo ⌘Z)](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/agents/iblai-vibe-workflow/iblai-vibe-workflow-shortcuts.png)
 
-![Preview — the workflow runs in a chat beside the canvas](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/agents/iblai-vibe-workflow/iblai-vibe-workflow-preview.png)
+![Preview — the workflow answers in a chat beside the canvas](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/agents/iblai-vibe-workflow/iblai-vibe-workflow-preview.png)
 
 > **Common setup (brand, conventions, env files, verification):** see [docs/skill-setup.md](https://raw.githubusercontent.com/iblai/base/refs/heads/main/docs/skill-setup.md).
 
@@ -53,12 +57,11 @@ left out; publish refuses a workflow that connects one.
 
 - Auth must be set up first (`/iblai-vibe-auth`)
 - MCP server + skills configured (`@iblai/mcp` in `.mcp.json`)
-- `@iblai/iblai-js` 2.71.0 or later for the Classifier step, the shortcuts
-  and the linked warnings (2.73.1 links each warning by its step id);
-  vibe-starter ships `^2.85.1`.
-- An agent to open the list from (`mentorId`): every new workflow begins
-  with a **Start → Agent** pair bound to it. The list itself shows the whole
-  organization's workflows.
+- `@iblai/iblai-js` 3.6.0 or later for the builder that stays quiet while
+  you build (see Saving, validating, publishing); vibe-starter ships `^3.6.0`.
+- An agent to open the list from (`mentorId`): every new workflow is
+  **Start → Agent → End** with the Agent step bound to it, and backend
+  6.1.0 and later report nothing to fix in it. The list is organization-wide.
 - A signed-in user: the editor loads each Agent step's settings by
   `username` and stays on its spinner without one.
 - `workflowsApiSlice` registered in the Redux store (Step 3) — it is **not**
@@ -121,10 +124,12 @@ right list.
 import { useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { WorkflowEditor } from "@iblai/iblai-js/web-containers/next";
+import { useGetWorkflowQuery } from "@iblai/iblai-js/data-layer";
 import { useAxdToken, useUsername } from "@iblai/iblai-js/web-utils";
 import { redirectToAuthSpa } from "@/lib/iblai/auth-utils";
 import config from "@/lib/iblai/config";
 import { resolveAppTenant } from "@/lib/iblai/tenant";
+import { useAgentChatPermissions } from "@/lib/iblai/use-agent-chat-permissions";
 
 export default function WorkflowEditorPage() {
   const router = useRouter();
@@ -136,6 +141,13 @@ export default function WorkflowEditorPage() {
   const [tenantKey] = useState(resolveAppTenant);
   const username = useUsername();
   const axdToken = useAxdToken();
+  // Preview chats with the workflow's own run agent, so its chat permission
+  // is the one the composer waits for.
+  const { data: workflow } = useGetWorkflowQuery(
+    { org: tenantKey, uniqueId: id },
+    { skip: !tenantKey || !id },
+  );
+  useAgentChatPermissions(tenantKey, workflow?.entry_mentor_id, username);
 
   return (
     <WorkflowEditor
@@ -153,26 +165,27 @@ export default function WorkflowEditorPage() {
 }
 ```
 
-`axdToken`, `baseWsUrl` and `redirectToAuthSpa` are the same three values
-the chat surface takes — the same `useAxdToken()`, `config.baseWsUrl()` and
-`lib/iblai/auth-utils` that `/iblai-vibe-agent-chat` wires. Resolve all of
-them inside the page, as the starter's home page does; a page component gets
-no other props from Next.js.
+`axdToken`, `baseWsUrl` and `redirectToAuthSpa` are the values
+`/iblai-vibe-agent-chat` wires (`useAxdToken()`, `config.baseWsUrl()`,
+`lib/iblai/auth-utils`); a page gets no other props, so resolve them inside it.
 
-The editor fills its parent's height (`h-full`) rather than the window, so
-it sits under your navbar; the starter's `<main>` already gives it that
-height.
+Preview's composer stays disabled until the app reports the run agent's
+permissions loaded. Copy `assets/use-agent-chat-permissions.ts` to
+`lib/iblai/use-agent-chat-permissions.ts` (vibe-starter already has it):
+`useAgentChatPermissions` loads the agent's grants, and the composer stays
+locked for a person they refuse. If they fail to load, it marks them loaded
+anyway, as the ibl.ai app does; the server's refusal is then the only gate.
+
+The editor fills its parent's height (`h-full`), not the window, so it sits
+under your navbar; the starter's `<main>` gives it that height.
 
 ### Side-menu entry
 
-The editor's header has no back button, so your navigation is how people
-return to the list. Workflows hang off an agent, so put **Workflows** in the
-sidebar next to the agent's other sections rather than in the top nav. The
-SDK's own app renders a collapsible **Workflows** section with **New
-Workflow** and **My Workflows**, both routing to `/workflows/<current
-agent>`; it shows only for admins (and free-trial / anonymous admin
-previews), and with no agent selected it opens a "pick an agent" prompt
-instead of navigating.
+The editor's header has no back button, so your navigation returns people to
+the list: put **Workflows** in the sidebar beside the agent's other sections.
+The ibl.ai app shows admins a collapsible **Workflows** section (**New
+Workflow**, **My Workflows**, both to `/workflows/<current agent>`), and with
+no agent selected it asks them to pick one.
 
 ## Step 3: Register `workflowsApiSlice` in the store
 
@@ -280,40 +293,36 @@ become **Close Preview**, **New Chat** and **Publish**.
 
 ### Step sidebar and canvas
 
-- Sections come from the organization's `node-types` endpoint (a built-in
-  list until it loads): **Core** — Agent, End, Note · **Logic** — If /
-  Else, While, Classifier · **Data** — Transform, Set State. Drag a step
-  onto the canvas, or click it to drop it next to the selected step.
+- The sidebar lists every step `node-types` does not mark `planned`, in the
+  order it sends them (a built-in list until it loads): **Core** — End,
+  Agent, Note · **Tools** — File Search, on backend 6.1.0 and later · **Logic**
+  — If / Else, While, Classifier · **Data** — Transform, Set State. Drag a
+  step onto the canvas, or click it to drop it next to the selected step.
 - Steps connect left to right. If / Else has one row per condition plus
   **Else**; While has **Loop** and **Done**; a Classifier has one row per
   answer plus **Fallback**. An output with nothing attached says **Not
-  connected**. Start accepts no incoming connection; Notes are never
-  connected.
-- A selected card shows **Copy `{{steps.<id>}}`** and **Delete**; an Agent
-  card has **Change Agent** (pencil) and **Agent Settings** (gear). Hover a
-  connection for **Delete Connection**. The toolbar has Pan, Select (drag a
-  box to select several steps), Undo, Redo and Zoom; each tooltip names its
-  shortcut.
-- A workflow saved with a File Search, Guardrails, MCP or User Approval step
-  still opens and shows it; nothing new can add one.
+  connected**. Start accepts no incoming connection; End has no output
+  points (it sends the reply); Notes are never connected.
+- A selected card shows **Delete**, and **Copy `{{steps.<id>}}`** on a step
+  with a result (Agent, Classifier, While, Transform, Set State). An Agent
+  card has **Change Agent** (pencil) and, with an agent set, **Agent
+  Settings** (gear). Hover a connection for **Delete Connection**. The
+  toolbar has Pan, Select (drag a box to select several steps), Undo, Redo
+  and Zoom; each tooltip names its shortcut.
+- A saved step `node-types` marks `planned` (Guardrails, MCP, User Approval;
+  File Search before backend 6.1.0) still shows on the canvas;
+  nothing new can add one, and publish refuses a connected one.
+- **On a phone** (below the `md` breakpoint): the sidebar becomes an **Add
+  Step** button that opens the step list from the bottom, the settings panel
+  takes the canvas's width, and Preview replaces the canvas (**Close
+  Preview** returns to the same view and undo history).
 
 ### Keyboard shortcuts
 
-| Mac | Windows / Linux | Does |
-|---|---|---|
-| ⌘S | Ctrl+S | Save (instead of the browser's Save Page) |
-| ⌘Z | Ctrl+Z | Undo |
-| ⇧⌘Z | Ctrl+Shift+Z, Ctrl+Y | Redo |
-| ⌘C, ⌘V | Ctrl+C, Ctrl+V | Copy the selected steps and the connections between them; each paste lands 40 px further down and right, with new step ids and a free name for any Output Variable |
-| Delete, Backspace | Delete, Backspace | Delete the selected steps or connection (pointer over the canvas) |
-| H / V | H / V | Pan / Select tool |
-| ⌘+ ⌘− ⌘0 | Ctrl++ Ctrl+− Ctrl+0 | Zoom in / out / reset, while the canvas has focus |
-
-The canvas keys stay out of the way while you type in a field, inside the
-step panel (its text fields keep their own undo), and while a dialog or menu
-is open; ⌘C with text selected copies the text. ⌘S works anywhere in the
-editor outside Preview, except over a dialog. On a keyboard without Latin
-letters the physical key counts.
+⌘S saves, ⌘Z / ⇧⌘Z undo and redo, ⌘C / ⌘V copy and paste steps with their
+connections, Delete removes, H / V pick Pan / Select, ⌘+ ⌘− ⌘0 zoom (Ctrl
+off a Mac). The full table, and where the keys stay out of the way, is in
+[`references/keyboard-shortcuts.md`](https://github.com/iblai/base/blob/main/skills/agents/iblai-vibe-workflow/references/keyboard-shortcuts.md).
 
 ### Step settings panel
 
@@ -328,7 +337,15 @@ Opens on click (not on drag). What each step edits:
 | While | **Condition** (required), **Max Iterations** (default 10, at most 100) |
 | Transform | **Key** / **Value** expressions |
 | Set State | **Assign Value** → **To Variable** rows; **New** creates a variable |
-| End | finishes with the last step's reply |
+| File Search | On backend 6.1.0 and later: **Dataset** (**Select**, or **Change** once one is set, opens the workflow's own agent's Datasets tab to pick one document, and its **Add Resource** shows only with the grant `/iblai-vibe-agent-dataset` names in `agentSettings.rbacPermissions`; none = all of them) · **Max Results** (default 10; publish refuses anything outside 1–20) · **Query**, placeholders typed by hand (empty = the user's message). Later steps read the passages it found as `{{steps.<id>}}`; **Copy** and **Insert Variable or Step** do not offer it yet, so type its id. What it saves and its full result: [`references/node-data-model.md`](https://github.com/iblai/base/blob/main/skills/agents/iblai-vibe-workflow/references/node-data-model.md) |
+| End | Nothing to set; it sends the reply (below) |
+
+**End's reply.** Its panel says "Reply with whichever ran last: an Agent
+step or a Transform that sets the reply". End replies with the latest Agent
+step or Transform whose **Key** is `output`, whichever ran last; a step
+that runs after them, such as Set State, does not change the reply. Only
+when neither has run does it reply with the last step's result, and never
+with a Classifier's or a File Search's.
 
 ### The Classifier step
 
@@ -356,18 +373,19 @@ Sends the message to a decision model and follows the path for its answer.
 - **Sample Message → Try** saves the workflow, then runs this step alone:
   Start defaults fill `{{variables.…}}`, `{{steps.…}}` stay empty. It shows
   the answer with its confidence and the model that answered. Each try is a
-  billed model call; running out of credits, a spend limit, a model that is
-  off or failing, and a sample over 20,000 characters each get a plain
-  message.
+  billed model call. Settings that cannot run list the backend's own lines
+  under **Fix these settings first:**, or under the backend's sentence when
+  it sends one; running out of credits, a spend limit, a model that is off
+  or failing, and a sample over 20,000 characters each get their own message.
 
 ### Variables, placeholders and expressions
 
-- **Placeholders** go in Agent and Classifier Instructions and a
-  Classifier's Input, filled in as text before the step runs: `{{input}}`
-  (the user's message), `{{variables.name}}`, `{{steps.<step-id>}}`.
-  Only variables and steps that run before the step count; publish refuses
-  one that would always be empty. They are listed under the field with copy
-  buttons.
+- **Placeholders** go in Agent and Classifier Instructions, a Classifier's
+  Input and a File Search Query, filled in as text before the step runs:
+  `{{input}}` (the user's message), `{{variables.name}}`,
+  `{{steps.<step-id>}}`. Only variables and steps that run before the step
+  count; publish refuses one that would always be empty. Agent and
+  Classifier fields list them underneath with copy buttons.
 - **Expressions** go in conditions and values and use **subscript** access
   only: `variables['score'] > 5`, `step_results['mentor-1']['output']`,
   `variables['items'][0]` (first item), `[-1]` (last).
@@ -385,40 +403,41 @@ Sends the message to a decision model and follows the path for its answer.
 
 - **Auto-save**: 1 s after the last change the definition is `PATCH`ed and
   then validated. Opening a workflow validates it and never saves it.
-- **Warnings and Errors** is a collapsible banner. A line about one step is
-  a link (**Show {step}**): it leaves Preview, centres and selects the
-  step, opens its settings and focuses the setting at fault. The backend's
-  wording is rewritten in terms of agents and step names (a step with no
-  agent, a step using the workflow's own agent, a Classifier path that goes
-  straight to End, two steps saving into one variable, a decision model
-  that is not switched on). Warnings about Notes are dropped.
+- **Warnings and Errors** stays shut while you build: those checks only
+  update a banner that is already up, and close it once nothing is left.
+  It opens expanded when **Publish** or **Activate** is refused or
+  **Preview**'s own check finds errors, and collapsed (click its header)
+  when Publish or Activate succeeds with warnings or notices. Its **X**
+  hides it until one of those happens again.
+- Lines are the backend's messages as sent, errors (red) then warnings
+  (amber). A line about one step is a link (**Show {step}**) that leaves
+  Preview, centres and selects the step and opens its settings; from
+  backend 6.1.0 it starts with the step's name (`Research step: No agent selected.`).
+- Steps no path from Start reaches come last, in grey with an info icon
+  (`notices`, backend 6.1.0 and later): runs skip them, and they never stop
+  publishing. The header counts each kind (**Warnings and Errors · 2
+  errors, 1 warning, 1 step not connected**), or reads **Not Connected · 2
+  steps** with only those. Earlier backends send no notices; they check
+  every step and warn about each one with no connection at all.
 - **Save** (⌘S) patches now. **Publish** saves, validates and makes the
-  workflow **Active** in one call; a `400` with `is_valid: false` fills the
-  banner instead. A new workflow is created Active.
+  workflow **Active** in one call; only errors refuse it (a `400` with
+  `is_valid: false`). A new workflow is created Active.
 - **Activate** saves first, then activates; **Deactivate** and **Delete**
-  act directly. **Preview** also saves first — and runs only while the
-  workflow is Active ("Workflow is not active" otherwise).
-
-### On a phone
-
-Below the `md` breakpoint the sidebar becomes an **Add Step** button that
-opens the step list from the bottom, the settings panel takes the canvas's
-width, and Preview replaces the canvas (**Close Preview** returns to the
-same view and undo history).
+  act directly. **Preview** also saves first, then runs the saved workflow
+  for anyone who may edit it, Active or not. Saving also reaches an Active
+  workflow's users at once, unless the organization serves them the last
+  published copy.
 
 ## Related Exports
 
-From `@iblai/iblai-js/data-layer` (`workflowsApiSlice`): `useGetWorkflowsQuery`,
-`useGetWorkflowQuery`, `useCreateWorkflowMutation`,
-`usePatchWorkflowMutation`, `useDeleteWorkflowMutation`,
-`useValidateWorkflowMutation`, `usePublishWorkflowMutation`,
-`useActivateWorkflowMutation`, `useDeactivateWorkflowMutation`,
-`useTestWorkflowClassifierMutation`, `useChatWithWorkflowMutation`,
-`useGetNodeTypesQuery`. Their arguments and types, and the lower-level
-pieces for composing your own editor (`WorkflowCanvas`, `NodeConfigPanel`,
+The `workflowsApiSlice` hooks from `@iblai/iblai-js/data-layer`
+(`useGetWorkflowsQuery`, `useGetWorkflowQuery`, the create / patch / delete,
+validate, publish, activate and classifier-test mutations,
+`useGetNodeTypesQuery`) with their arguments and types, and the pieces for
+composing your own editor (`WorkflowCanvas`, `NodeConfigPanel`,
 `WorkflowSidebar`, the definition helpers), are in
-[`references/exports.md`](https://github.com/iblai/base/blob/main/skills/agents/iblai-vibe-workflow/references/exports.md). The node data model
-(every `NodeConfig` field per step, the handles, the migrations) is in
+[`references/exports.md`](https://github.com/iblai/base/blob/main/skills/agents/iblai-vibe-workflow/references/exports.md); every `NodeConfig` field,
+the handles and the migrations are in
 [`references/node-data-model.md`](https://github.com/iblai/base/blob/main/skills/agents/iblai-vibe-workflow/references/node-data-model.md).
 
 ## Step 5: Verify
@@ -432,21 +451,22 @@ test titled `<ID> · …` in `e2e/journeys/`, listed in `e2e/coverage.json`;
 2. `pnpm test` -- vitest must pass
 3. Touch test in the browser, signed in, as `/iblai-vibe-ops-test` says:
    open `/workflows/<agentId>` — the list renders with the organization's
-   workflows; **Create Workflow** opens the new workflow's editor (the
-   canvas, not "Failed to load workflow"); add a **Classifier** and **Try**
-   it on a sample message; ⌘S / Ctrl+S saves (**Unsaved** clears); the
-   console is clean.
+   workflows; **Create Workflow** opens the new workflow's editor with
+   Start → Agent → End on the canvas (not "Failed to load workflow") and no
+   Warnings and Errors banner; add a **Classifier** and **Try** it on a
+   sample message; ⌘S / Ctrl+S saves (**Unsaved** clears); delete the End
+   step and **Publish** — it is refused and the banner opens expanded with
+   the missing End; the console is clean.
 
 Stable selectors: the step panel is `workflow-node-panel`, the warnings list
-`workflow-validation-list`, the header buttons `workflow-header-actions`;
-canvas cards carry `data-node-id`; buttons have accessible names (**Create
-Workflow**, **Publish**, **More Workflow Options**, **Insert Variable or
-Step**).
+`workflow-validation-list` (each line has `data-problem-kind` `error`,
+`warning` or `notice`; a step link has `data-step-id`), the header buttons
+`workflow-header-actions`; canvas cards carry `data-node-id`; buttons have
+accessible names (**Create Workflow**, **Publish**, **More Workflow
+Options**, **Insert Variable or Step**).
 
 ## Important Notes
 
-- **Redux store**: Must include `mentorReducer`, `mentorMiddleware` **and**
-  `workflowsApiSlice` (reducer + middleware)
 - **`initializeDataLayer()`**: 5 args (v1.2+)
 - **`@reduxjs/toolkit`**: Deduplicated via webpack aliases in `next.config.ts`
 - **Peer deps**: `sonner` and `@iblai/iblai-web-mentor` must be installed
@@ -456,16 +476,12 @@ Step**).
   `@iblai/iblai-js/web-containers/next` (they use `next/dynamic` and
   `next/navigation`); the sidebar, dialogs and definition helpers from
   `@iblai/iblai-js/web-containers`.
-- **Two agent ids**: `mentorId` is the agent the list was opened from — it
-  only seeds new workflows. `entry_mentor_id` is a **dedicated agent the
-  backend creates for every workflow**, named after it and deleted with it:
-  chatting with that agent runs the workflow, and it is what Preview talks
-  to. An Agent step may not use it. The Agent step's own agent is
-  `definition.nodes[].data.mentor_id`. Route the editor on
-  `entry_mentor_id` and carry the list's id along (`?listMentorId=`). That
-  run agent, and `POST …/chat/`, refuse an inactive workflow.
-- **A new workflow is Start → Agent**, with the Agent step bound to the
-  list's agent.
+- **Two agent ids**: `mentorId` (the list's agent) only seeds new
+  workflows. `entry_mentor_id` is the **run agent the backend creates for
+  every workflow** (named after it, deleted with it): chatting with it runs
+  the workflow, Preview talks to it, an Agent step may not use it, and
+  outside Preview it refuses an inactive workflow. An Agent step's own
+  agent is `definition.nodes[].data.mentor_id`.
 - **Definition is opaque to the API**: `definition.nodes` / `edges` are
   `unknown[]`; the editor owns the shapes (see the reference). A misnamed
   field is ignored by the backend and silently turns a step into a no-op.
@@ -473,18 +489,5 @@ Step**).
 
 ## Workflows REST API
 
-All endpoints are under `${dmUrl}/api/ai-mentor/orgs/{org}/workflows/`
-where `dmUrl` is `${NEXT_PUBLIC_API_BASE_URL}/dm` (the starter's
-`config.dmUrl()`) — without the `/dm` prefix every path answers 404.
-
-| Method | Path | Purpose |
-|---|---|---|
-| GET | `workflows/` | List. Params `search`, `is_active`, `is_template`, `created_by`, `sort`, `limit`, `offset` |
-| POST | `workflows/` | Create `{ name, description?, definition? }` |
-| GET / PUT / PATCH / DELETE | `workflows/{unique_id}/` | One workflow; PATCH any of `name`, `description`, `definition`, `chat_name`, `chat_proactive_response`. The record carries `published_at` and `has_unpublished_changes` |
-| POST | `workflows/{unique_id}/validate/` | `{ is_valid, errors[], warnings[] }`, plus `error_details[]` / `warning_details[]` — the same lines as `{ message, node_id, edge_id }` |
-| POST | `workflows/{unique_id}/publish/` · `unpublish/` | Publish saves (optional `{ definition }`), validates and makes the workflow Active; a failed validation is a `400` with the same shape. `unpublish/` is an alias of `deactivate/` |
-| POST | `workflows/{unique_id}/activate/` · `deactivate/` | Activate validates and answers the validation shape |
-| POST | `workflows/{unique_id}/classifier-test/` | Runs one **saved** Classifier step: `{ node_id, input (≤ 20,000 characters), variables? }` → `{ answer, confidence, probabilities, route, uncertain, output, model }`. A billed model call: `402` no credits, `429` spend limit, `502` model failed or not enabled, `400` with `errors[]` for settings that cannot run |
-| POST | `workflows/{unique_id}/chat/` | `{ message }` → `{ response, workflow_id, session_id }`; `400 {"detail": "Workflow is not active"}` unless the workflow is Active |
-| GET | `workflows/node-types/` | The step catalogue: `{ node_types: { [id]: { label, category, executable, status?, description, required_fields, optional_fields, config_schema?, handles? } }, categories }`; `status: "planned"` marks a step that cannot run yet |
+Endpoints, what publishing checks, step connections and a run's socket
+messages: [`references/rest-api.md`](https://github.com/iblai/base/blob/main/skills/agents/iblai-vibe-workflow/references/rest-api.md).
