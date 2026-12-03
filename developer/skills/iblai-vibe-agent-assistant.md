@@ -85,16 +85,17 @@ a reload. Pass `agentId` to open one agent instead.
 ## Prerequisites
 
 - Auth in place (`/iblai-vibe-auth`, or vibe-starter).
-- `@iblai/iblai-js@^2.85.1` (resolves `@iblai/web-containers` 1.81.1; the
+- `@iblai/iblai-js@^3.6.0` (resolves `@iblai/web-containers` 2.6.0; the
   Assistant arrived in 1.81.0) and `@iblai/agent-ai` 2.14.0 or later (full
-  screen). vibe-starter ships both (`@iblai/agent-ai@^2.15.1`).
+  screen). vibe-starter ships both (`@iblai/agent-ai@^2.15.3`).
 - An agent to open: a Default Agent for the organization, or one the user
   starred or used. To pin one, ask the user for its real UUID; never invent
   one.
 - The page must be allowed to frame the ibl.ai app. vibe-starter's CSP
   (`applyCsp` in `middleware.ts`) already allows `https://*.iblai.app` and
-  `https://*.ibl.ai`. On a self-hosted domain, add the app's origin:
-  `applyCsp(request, { requestHeaders, frameSrc: ["https://mentorai.<domain>"] })`.
+  `https://*.ibl.ai`. On a self-hosted domain, add the app's origin to the
+  `frameSrc` array already in that call:
+  `frameSrc: ["blob:", ...STORAGE_HOSTS, "https://mentorai.<domain>"]`.
 
 ## Step 1: Add the provider
 
@@ -150,8 +151,8 @@ import { AssistantProvider } from '@/components/assistant/assistant-provider';
 ## Step 3: Put the button in the header
 
 In `components/navbar/nav-bar.tsx`, add `MasterAgent` to the right-hand
-group, before the notifications bell (the ibl.ai app's order: credits,
-Incognito, Assistant, notifications, profile):
+group, before the notifications bell (the ibl.ai app's order from 768 px
+up: credits, Your Activity, Incognito, Assistant, notifications, profile):
 
 ```tsx
 import {
