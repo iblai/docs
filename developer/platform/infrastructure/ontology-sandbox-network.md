@@ -351,6 +351,6 @@ Re-run these after any Docker or Compose upgrade. Docker rewrites its iptables r
 ## Related
 
 - [Platform Architecture — Infrastructure & Data Flow](https://ibl.ai/architecture#infrastructure) — where these two servers sit in the full deployed stack
-- [Infrastructure Architecture](/developer/infra-cli/architecture) — the platform side, if you are also self-hosting it
+- [Self-hosting the platform](/developer/skills/iblai-api-infrastructure) — the platform side, if you are also self-hosting it
 - [Sandbox server setup](/developer/guides/openclaw-server-setup) · [Sandbox server setup on a GPU host](/developer/guides/nemoclaw-server-setup) · [Sandbox platform integration](/developer/guides/claw-platform-integration)
 - [MCP Servers](/developer/platform/mcp/mcp-servers) and [MCP & OAuth Architecture](/developer/platform/mcp/architecture) — how the platform models an MCP server connection

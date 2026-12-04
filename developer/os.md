@@ -198,7 +198,7 @@ If you need full backend infrastructure:
 
 2. **Deploy with our infra CLI**
 
-   If you already have access to our Docker images, deploy them easily via [iblai/infra-cli](https://github.com/iblai/infra-cli).
+   If you already have access to our Docker images, deploy them easily via iblai/iblai-infra-cli.
 
 > **Note**: ibl.ai/os requires the ibl.ai backend platform for authentication, AI agent APIs, and data services. The backend is not included in this repository — visit [ibl.ai](https://ibl.ai) to get started.
 
