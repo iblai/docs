@@ -60,7 +60,7 @@ The widget MUST follow the canonical integration:
 
 - Auth must be set up first (`/iblai-vibe-auth`)
 - Navbar must be in place (`/iblai-vibe-navbar`)
-- `@iblai/iblai-js@^2.85.1` — the plan picker, Change Plan and the one-trip
+- `@iblai/iblai-js@^3.6.0` — the plan picker, Change Plan and the one-trip
   Add Credits flow are not in releases before 2.73.0
 - The store carries the `subscription`, `topBanner` and `appleRestriction`
   slices and the app mounts `SubscriptionConfigProvider`
@@ -326,7 +326,10 @@ For the full prop surface and the underlying billing data shape, see:
 
 - `CreditBalance` — `@iblai/iblai-js/web-containers`
   - props: `tenant`, `username`, `mainPlatformKey`, `currentUserEmail`,
-    `redirectUrl`, `className?`, `enabled?`
+    `redirectUrl`, `className?`, `enabled?`, `open?` / `onOpenChange?` (let
+    another control open the panel) and `sheet?` (the panel as a bottom
+    sheet with no button of its own, for a phone header that opens it
+    through `open`)
   - renders `UpgradePackageModal` (the plan picker) and the Add Credits
     dialog itself; completes a pending Add Credits on return from Stripe
 - `isPlatformNavbarCreditBalanceVisible(config)` and the
