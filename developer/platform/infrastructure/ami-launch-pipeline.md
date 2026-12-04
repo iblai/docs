@@ -88,7 +88,7 @@ Each AMI is a snapshot of a fully configured staging environment:
 
 **What**: Ensures all services on the launched EC2 are running and configured correctly.
 
-**Tool**: `iblai infra service-update --host <IP>` from [iblai-infra-cli](https://github.com/iblai/infra-cli)
+**Tool**: `iblai infra service-update --host <IP>` from iblai-infra-cli
 
 **Ansible Playbook** (`service_update_playbook.yml`, 2 roles):
 
@@ -165,7 +165,7 @@ Each AMI is a snapshot of a fully configured staging environment:
 
 | Repository | Role |
 |------------|------|
-| [iblai-infra-cli](https://github.com/iblai/infra-cli) | CLI tool with `service-update` command, Ansible playbooks, Terraform templates |
+| iblai-infra-cli | CLI tool with `service-update` command, Ansible playbooks, Terraform templates |
 | `iblai-web-ops` | Reusable GitHub Actions workflows (OCI test runner, Docker builds, domain locking) |
 | `iblai-prod-images` | Container image version pins (DM, edX, SPAs) |
 | `mentorai` | SPA source code, Playwright tests, PR validation workflows |

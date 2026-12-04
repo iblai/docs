@@ -61,7 +61,7 @@ docker run -p 5000:5000 --env-file .env iblos   # entrypoint.sh injects window._
 ```
 
 - **Full guide:** [`standalone-deployment.md`](/developer/os/standalone-deployment) (output mode, env vars, troubleshooting).
-- **Enterprise / Docker images:** README → [Deployment](/developer/os#deployment) and [iblai/infra-cli](https://github.com/iblai/infra-cli).
+- **Enterprise / Docker images:** README → [Deployment](/developer/os#deployment) and iblai/iblai-infra-cli.
 - **Release automation (reference):** `release.yml` bumps + tags `v*` → `trigger-docker-build.yml` → `reusable-spa-docker-build.yml` builds and pushes the image.
 
 ---
