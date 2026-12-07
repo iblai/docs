@@ -4,11 +4,11 @@
 
 ## What Is the LMS?
 
-The LMS (Agentic LMS) is ibl.ai's open-source learning platform. Learners discover courses, programs, and pathways, take courses either by reading units or by learning in conversation with an AI tutor, and build a record of their skills and credentials. Course teams run their courses from the same screens, and administrators get analytics and organization-wide settings.
+The LMS (Agentic LMS) is ibl.ai's open-source learning platform. Learners discover courses, programs, and pathways, take courses either by reading units or by learning in conversation with an AI tutor, and build a record of their skills and credentials. Course teams create and author their courses in Studio and run them from the same screens, and administrators issue verifiable certificates and get analytics and organization-wide settings.
 
 The platform runs in production at [lms.ibl.ai](https://lms.ibl.ai) and the source code is available at [github.com/iblai/lms](https://github.com/iblai/lms). It ships as a web application, as desktop apps for macOS, Windows, and Linux, and as mobile apps for iOS and Android.
 
-This documentation section covers every screen of the application: navigation and onboarding, the catalog, the course player, course administration, learner profiles, analytics, notifications, and organization settings.
+This documentation section covers every screen of the application: navigation and onboarding, the catalog, the course player, course creation and authoring in Studio, course administration, certificates, learner profiles, analytics, notifications, and organization settings.
 
 ## Core Capabilities
 
@@ -21,11 +21,17 @@ Courses can be taught by an AI tutor that knows the course and the unit you are 
 #### Course Player
 The course outline, progress and grade, unit-by-unit navigation, timed exams, dates, and discussions in one place. See [Course Player](course/layout.md).
 
+#### Course Creation & Authoring
+Studio, inside the LMS: create a course in one step, set up its catalog page, schedule, images, outcomes, instructors, and AI agent, and build its sections and units in Studio's outline without signing in again. See [Studio](studio/overview.md), [Create Course](studio/create-course.md), and [Course Outline](studio/course-outline.md).
+
 #### Course Administration
-Everything a course team needs inside the course: enrollment and course-team roles, a gradebook with overrides, cohorts, due-date extensions, attempt resets, downloadable reports, analytics, credentials, and advanced settings. See [Administration](course-administration/overview.md).
+Everything a course team needs inside the course: enrollment and course-team roles, a gradebook with overrides, cohorts, due-date extensions, attempt resets, certificates, downloadable reports, analytics, and advanced settings. See [Administration](course-administration/overview.md).
+
+#### Certificates
+Define the certificates your courses and programs award, issue them automatically or by hand, and revoke them. Every issued certificate has its own page that anyone with the link can open, verify, print, and share. See [Certificates](certificates/overview.md) and [Issued Certificate](certificates/issued-certificate.md).
 
 #### Skills & Credentials
-Earned, self-reported, and desired skills, a skill leaderboard, and credentials awarded automatically when a course is completed or passed. See [Skills](profile/skills.md) and [Credentials](profile/credentials.md).
+Earned, self-reported, and desired skills, a skill leaderboard, and credentials awarded automatically when a course is completed or passed, each with a shareable certificate page. See [Skills](profile/skills.md), [Credentials](profile/credentials.md), and [Education credentials](profile/profile-dialog.md#education-credentials).
 
 #### Programs & Pathways
 Multi-course programs with overall progress, and pathways that learners can follow or build for themselves. See [Programs](catalog/programs.md) and [Pathways](catalog/pathways.md).
@@ -53,8 +59,14 @@ Each organization has its own catalog, branding, and settings, with single sign-
 #### Course
 [Course Player](course/layout.md) · [Agent](course/agent.md) · [Course](course/course.md) · [Progress](course/progress.md) · [Dates](course/dates.md) · [Discussions](course/discussions.md) · [Learning Info](course/learning-info.md) · [Instructors](course/instructors.md) · [Bookmarks](course/bookmarks.md)
 
+#### Studio
+[Overview](studio/overview.md) · [Create Course](studio/create-course.md) · [Course Details](studio/course-details.md) · [Course Outline](studio/course-outline.md)
+
 #### Administration
-[Overview](course-administration/overview.md) · [Grades](course-administration/grades.md) · [Membership](course-administration/membership.md) · [Cohorts](course-administration/cohorts.md) · [Extensions](course-administration/extensions.md) · [Attempts](course-administration/attempts.md) · [Reports](course-administration/reports.md) · [Analytics](course-administration/analytics.md) · [Settings](course-administration/settings.md) · [Authoring and Proctoring](course-administration/authoring-proctoring.md)
+[Overview](course-administration/overview.md) · [Grades](course-administration/grades.md) · [Membership](course-administration/membership.md) · [Cohorts](course-administration/cohorts.md) · [Extensions](course-administration/extensions.md) · [Attempts](course-administration/attempts.md) · [Certificates](course-administration/certificates.md) · [Reports](course-administration/reports.md) · [Analytics](course-administration/analytics.md) · [Settings](course-administration/settings.md) · [Authoring](course-administration/authoring-proctoring.md)
+
+#### Certificates
+[Overview](certificates/overview.md) · [Certificate Details](certificates/certificate-details.md) · [Issued Certificate](certificates/issued-certificate.md)
 
 #### Profile
 [Profile Dialog](profile/profile-dialog.md) · [Gradebook](profile/gradebook.md) · [Skills](profile/skills.md) · [Credentials](profile/credentials.md) · [Activity](profile/activity.md) · [Pathways](profile/pathways.md) · [Programs](profile/programs.md) · [Courses](profile/courses.md) · [Public Profile](profile/public-profile.md)

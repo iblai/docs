@@ -12,7 +12,7 @@ The frame appears once you are signed in. The [Start screen](start-screen.md) is
 
 ## Target Audience
 
-**Learner** | **Administrator** (Studio, Analytics, and most of the sidebar footer depend on your role)
+**Learner** | **Administrator** (Studio, Certificates, Analytics, and most of the sidebar footer depend on your role)
 
 ## Features
 
@@ -32,13 +32,14 @@ Below a divider sit the tools:
 
 | Icon | Label | What it does | Who sees it |
 |---|---|---|---|
-| Pencil and ruler | **Studio** | Opens the course authoring tool (Studio) in a new browser tab | Platform and department administrators |
+| Pencil and ruler | **Studio** | Opens [Studio](../studio/overview.md), where courses and programs are created, set up, and authored | Platform and department administrators, in Admin mode |
+| Document with a badge | **Certificates** | Opens [Certificates](../certificates/overview.md), where the certificates your courses and programs award are defined, issued, and revoked | Platform and department administrators, in Admin mode |
 | Line chart | **Analytics** | Expands into the analytics menu: Overview, Users, Courses, Programs, Topics, Transcripts, Memory, Costs, Audit, and Data Reports. See [Analytics](../analytics/overview.md) | Users with analytics access, and watchers (watchers see a shorter list) |
-| Clipboard | **Gradebook** | Opens the Gradebook dialog: "Your grades and progress across courses, programs, and pathways." See [Gradebook](../profile/gradebook.md) | Everyone |
-| Award ribbon | **Credentials** | Opens the Credentials dialog: "Credentials you have earned." See [Credentials](../profile/credentials.md) | Everyone |
-| Sparkles | **Skills** | Opens the Skills dialog: "Your earned, self-reported, and desired skills." See [Skills](../profile/skills.md) | Everyone |
+| Clipboard | **Gradebook** | Opens the [profile dialog](../profile/profile-dialog.md) on its **Gradebook** tab: your grades and progress across courses, programs, and pathways. See [Gradebook](../profile/gradebook.md) | Everyone |
+| Award ribbon | **Credentials** | Opens the profile dialog on **Education** › **Credentials**: the certificates you have been issued, each with its shareable page. See [Education credentials](../profile/profile-dialog.md#education-credentials) | Everyone |
+| Sparkles | **Skills** | Opens the profile dialog on **Education** › **Skills**: your earned, self-reported, and desired skills. See [Skills](../profile/skills.md) | Everyone |
 
-In the collapsed rail, clicking the Analytics icon expands the sidebar and opens the analytics menu.
+In the collapsed rail, clicking the Analytics icon expands the sidebar and opens the analytics menu. Gradebook, Credentials, and Skills open the whole profile dialog, so its other tabs are one click away.
 
 #### Left rail: footer
 The bottom cluster holds notifications and organization tools:
@@ -71,7 +72,7 @@ Platform administrators get a **User** / **Admin** switch in the top bar, betwee
 
 ![The same Home page with the switch set to User: the left rail shows only the learning icons, Gradebook, Credentials, and Skills, and the footer keeps only Notifications and Support](../images/getting-started/navigation_user_mode.webp)
 
-- The rail drops **Studio**, **Analytics**, and the administrator footer tools (**Invites**, **Management**, **Integrations**, **Monetization**, **Advanced**).
+- The rail drops **Studio**, **Certificates**, **Analytics**, and the administrator footer tools (**Invites**, **Management**, **Integrations**, **Monetization**, **Advanced**).
 - Inside a course, the staff tabs (**Administration** and course **Analytics**) disappear, and the Agent and Course tabs follow the rules set for learners.
 - Course creation, program settings tabs, and administrator notification tools are hidden.
 
@@ -124,4 +125,4 @@ Type a keyword into **Search** and press Enter, or click **Discover** to browse 
 Click the tab on the right edge to ask an AI agent for help without leaving the page.
 
 #### Step 4: Check your records
-Use **Gradebook**, **Credentials**, and **Skills** in the rail to review your grades, earned credentials, and skills at any time.
+Use **Gradebook**, **Credentials**, and **Skills** in the rail to review your grades, earned certificates, and skills at any time. Each opens your profile on that tab.

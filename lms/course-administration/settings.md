@@ -26,6 +26,8 @@ Opens **Add New Credential**:
 
 Click **Create**. Editing a credential opens the same form as **Edit Credential**, saved with **Update**. Learners see credentials they earn under [Credentials](../profile/credentials.md).
 
+To issue a certificate by hand, see who holds it, or revoke a copy, use the course's [Certificates](certificates.md) section or the organization's [Certificates](../certificates/overview.md) page.
+
 #### Advanced Settings
 **Course Configuration** lists the course's advanced settings alphabetically, each with a **?** for help. Search with "Search settings...". Each setting uses the right kind of control: an Enabled/Disabled switch, a date, a list, a number, or a text or JSON box. For example, **Advanced Module List** is where tools such as `ibl_mentor_xblock` (the AI assessment block) are switched on. After you change anything, a **Save Changes** button appears.
 

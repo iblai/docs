@@ -6,7 +6,7 @@
 
 Skills lists the skills on your profile in three groups: skills you have **earned** by completing courses, skills you **self-reported**, and skills you **want** to build. The LMS uses them to recommend courses.
 
-Open it from the **Skills** icon (sparkles) in the left rail ("Your earned, self-reported, and desired skills."), or from the Skills tab of your [learner profile](activity.md).
+Open it from the **Skills** tab of your [learner profile](activity.md). The **Skills** icon (sparkles) in the left rail opens your [profile dialog](profile-dialog.md) on **Education** › **Skills** instead.
 
 ## Target Audience
 
