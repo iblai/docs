@@ -9,11 +9,13 @@ The **Administration** tab holds the tools for running a course: enrolling learn
 A navigation column on the left groups the tools:
 
 - **Overview**
-- **Learners**: [Grades](grades.md), [Membership](membership.md), [Cohorts](cohorts.md), [Extensions](extensions.md), [Attempts](attempts.md)
+- **Learners**: [Grades](grades.md), [Membership](membership.md), [Cohorts](cohorts.md), [Extensions](extensions.md), [Attempts](attempts.md), [Certificates](certificates.md)
 - **Insights**: [Reports](reports.md), [Analytics](analytics.md)
-- **Course**: [Settings](settings.md), [Authoring ↗](authoring-proctoring.md), [Proctoring ↗](authoring-proctoring.md)
+- **Course**: [Settings](settings.md), Monetization (when your organization sells access), [Authoring ↗](authoring-proctoring.md)
 
 Items marked ↗ open in a new browser tab. On a phone the navigation becomes a row of pills above the content.
+
+Administrators find the same tools in the course's [Studio workspace](../studio/overview.md#course-workspace), beside its [Details](../studio/course-details.md) and its embedded [Outline](../studio/course-outline.md).
 
 ## Target Audience
 

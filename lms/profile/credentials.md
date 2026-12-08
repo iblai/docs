@@ -1,12 +1,12 @@
 # Credentials
 
-![The Credentials page with a Search box, a Credentials heading, and the empty state "No credentials found."](../images/profile/credentials.webp)
+![The Credentials tab of the learner profile, with the Activity, Skills, Credentials, Pathways, Programs, Courses, and Public Profile tabs, a Search box, and one credential card: Certificate of Completion, Foundations of Generative AI, Earned on: Dec 7, 2026](../images/profile/credentials.webp)
 
 ## Overview
 
-Credentials lists the certificates and badges you have earned: "Credentials you have earned." Courses award them when you complete or pass them, as set up by the course team in [Settings](../course-administration/settings.md).
+Credentials lists the certificates and badges you have earned. Courses award them when you complete or pass them, as set up by the course team on the course's [Certificates](../course-administration/certificates.md) section, and administrators can also issue them by hand.
 
-Open it from the **Credentials** icon (an award ribbon) in the left rail, or from the Credentials tab of your [learner profile](activity.md).
+Open it from the **Credentials** tab of your [learner profile](activity.md). The **Credentials** icon (an award ribbon) in the left rail opens your [profile dialog on Education › Credentials](profile-dialog.md#education-credentials) instead, where each certificate opens its shareable [certificate page](../certificates/issued-certificate.md).
 
 ## Target Audience
 
@@ -33,3 +33,6 @@ Open **Credentials** and search if you have many.
 
 #### Step 2: Save a copy
 Click it, then **Download Certificate**, and choose **Save as PDF** in the print dialog.
+
+#### Step 3: Share it
+To share a certificate, open your profile's **Education** › **Credentials** and click it: its [certificate page](../certificates/issued-certificate.md) has a link anyone can open.
