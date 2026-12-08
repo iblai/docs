@@ -258,7 +258,7 @@ the `targetTab` id and when each appears:
 | Basic | Profile | `basic` | Always | Full name, email, title, about, language + the **Features** switches |
 | Social | Profile | `social` | Always | Social links |
 | Gradebook | Records | `gradebook` | `customization.showGradebookTab` | Credentials + skills gradebook |
-| Education | Records | `education` | Always | Sub-tabs: Education / Credentials / Skills |
+| Education | Records | `education` | Always | Sub-tabs: Education / Credentials (with `certificateUrl`, each certificate opens its page; `/iblai-vibe-certificate`) / Skills |
 | Experience | Records | `experience` | Always | Sub-tabs: Experience / Resume |
 | Purchases | Records | `purchases` | Organization has monetization enabled | Purchase history |
 | Memory | AI & data | `memory` | `enableMemoryTab` prop AND organization memsearch on | The user's own global memories + capture/personalization toggles (the admin view of the same data is `/iblai-vibe-memory`) |
@@ -367,6 +367,7 @@ The generated dropdown component. Import from `@iblai/iblai-js/web-containers/ne
 | `onModalOpenChange` | `(open: boolean) => void` | Callback when modal open state changes |
 | `defaultActiveTab` | `string?` | Default tab when profile modal opens — any id from the **Profile tabs** table, e.g. `llmUsage` |
 | `onAccountDeleted` | `() => void` | Callback after account deletion |
+| `certificateUrl` | `(certificateId: string) => string` | The shareable page of an issued certificate; Education → Credentials opens it in a new tab and shares it. Newer SDK than vibe-starter pins — `/iblai-vibe-certificate` |
 
 ## `<Profile>` Props (Full-Page Profile)
 
@@ -385,6 +386,7 @@ Import from `@iblai/iblai-js/web-containers`.
 | `localLLMProps` | `object?` | Props for local LLM tab (Tauri desktop only) |
 | `currentSPA` | `string?` | Current app id (e.g. `"mentor"`) — used for conditional SDK rendering |
 | `onAccountDeleted` | `() => void` | Callback after account deletion |
+| `certificateUrl` | `(certificateId: string) => string` | Same as on the dropdown: where each certificate in Education → Credentials links |
 
 ### Customization object
 
@@ -399,13 +401,11 @@ Import from `@iblai/iblai-js/web-containers`.
 }
 ```
 
-The Basic tab's switches sit in a section called **Features**. It holds one
-switch, **Display Agent Sidebar** (`showMentorAIDisplayCheckbox`), with an
-info icon explaining what it turns on: *"Keeps the AI agent panel beside
-whatever you are working on, so you can ask questions without leaving the
-page."* The old **Display Leaderboard** switch was removed —
-`showLeaderboardDisplayCheckbox` still type-checks so existing callers keep
-compiling, but it renders nothing.
+The Basic tab's switches sit in a section called **Features**. It holds one switch, **Display Agent
+Sidebar** (`showMentorAIDisplayCheckbox`), with an info icon explaining what it turns on: *"Keeps the AI
+agent panel beside whatever you are working on, so you can ask questions without leaving the page."* The
+old **Display Leaderboard** switch was removed — `showLeaderboardDisplayCheckbox` still type-checks so
+existing callers keep compiling, but it renders nothing.
 
 ## `<UserProfileModal>` Props (Profile + Account Modal)
 
