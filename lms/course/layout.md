@@ -4,7 +4,9 @@
 
 ## Overview
 
-The course player is where you take a course. It opens when you click **Access Course** on a [course page](../catalog/course-about.md), and the same frame holds every course tab: the course outline on the left, a header row with your position and progress, a row of tabs, and the tab's content below.
+The course player is where you take a course. It opens when you click **Access Course** on a [course page](../catalog/course-about.md), at `/platform/<organization>/course-content/<course id>/agent` when the course is agent-led, otherwise at `…/course`.
+
+The same frame holds every course tab: the course outline on the left, a header row with your position and progress, a row of tabs, and the tab's content below.
 
 The course title runs across the top bar. Each tab has its own page in this section; this page covers the parts that stay the same as you move between tabs.
 
@@ -45,7 +47,7 @@ The row of tabs under the header. Tabs that don't fit collapse into a **More** m
 | [Course](course.md) | The course content | On by default; can be turned off for agent-only courses |
 | [Progress](progress.md) | Your completion and grades | Always |
 | [Dates](dates.md) | Important dates | Always |
-| [Discussions](discussions.md) | The course forum | Always |
+| [Discussions](discussions.md) | The course forum | Discussions are available for the course |
 | [Learning Info](learning-info.md) | What you will learn | The course lists learning outcomes |
 | [Instructors](instructors.md) | Who teaches the course | The course lists instructors |
 | [Administration](../course-administration/overview.md) | Tools for running the course | You are on the course team, or an administrator, and the [User / Admin switch](../getting-started/navigation.md) is on Admin |

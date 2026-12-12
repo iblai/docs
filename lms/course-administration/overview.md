@@ -13,6 +13,8 @@ A navigation column on the left groups the tools:
 - **Insights**: [Reports](reports.md), [Analytics](analytics.md)
 - **Course**: [Settings](settings.md), Monetization (when your organization sells access), [Authoring ↗](authoring-proctoring.md)
 
+Each section has its own address, `/platform/<organization>/course-content/<course id>/instructor?section=<section>`, where `<section>` is `overview`, `membership`, `cohorts`, `extensions`, `attempts`, `certificates`, or `reports`. Grades, Analytics, and Settings live at `…/gradebook`, `…/analytics`, and `…/configuration`.
+
 Items marked ↗ open in a new browser tab. On a phone the navigation becomes a row of pills above the content.
 
 Administrators find the same tools in the course's [Studio workspace](../studio/overview.md#course-workspace), beside its [Details](../studio/course-details.md) and its embedded [Outline](../studio/course-outline.md).

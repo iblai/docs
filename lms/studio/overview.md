@@ -34,9 +34,9 @@ With only Courses checked, the button reads **Create Course** and opens the [Cre
 ![The Create menu open below the Create button, listing Course and Program, with both Courses and Programs checked in the Content filters](../images/studio/studio_create_menu.webp)
 
 - **Course**: the [Create Course](create-course.md) dialog.
-- **Program**: the Create Program dialog. Enter a **Program name**; the **Program ID** is filled in from it (letters, digits, hyphens, and underscores). The ID identifies the program in its URL and cannot be changed later.
+- **Program**: the [Create Program](create-program.md) dialog. Enter a **Program name**; the **Program ID** is filled in from it (letters, digits, hyphens, and underscores). The ID identifies the program in its URL and cannot be changed later.
 
-A new course appears in the list once the catalog has indexed it, which can take a while. Its workspace opens straight after creation, so you can keep working in the meantime.
+A new course appears in the list once the catalog has indexed it, which can take a while. **Continue in Studio** in the creation dialog opens its workspace straight away, so you can keep working in the meantime.
 
 #### Course workspace
 ![The Studio workspace of Foundations of Generative AI on its Certificates section: the breadcrumb Studio › Foundations of Generative AI and a View Course link at the top, a navigation column with Details and Outline, then Learners (Grades, Membership, Cohorts, Extensions, Attempts, Certificates), Insights (Reports, Overview, Analytics), and Course (Settings), and the course's Certificate of Completion with one Active copy](../images/studio/studio_course_certificates.webp)
@@ -70,4 +70,4 @@ Open **Studio**, then search or use the facets. Check **Programs** to include pr
 Click the course's card. It opens on **Details**.
 
 #### Step 3: Create something new
-Click **Create Course** (or **Create** › **Program**) and follow [Create Course](create-course.md).
+Click **Create Course** and follow [Create Course](create-course.md), or **Create** › **Program** and follow [Create Program](create-program.md).

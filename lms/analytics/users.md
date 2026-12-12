@@ -22,7 +22,7 @@ A chart of active users per day over the selected range.
 A heatmap of the days and hours people are most active, from "Less active" to "More active".
 
 #### User Details
-A table with **User Email**, **Username**, **Messages**, and **Last Active**. Search with "Search by email or username...". Click a user to open their profile.
+A table further down the page with **User Email**, **Username**, **Messages**, and **Last Active**. Search with "Search by email or username...". The table is paged. Click a user to open their profile.
 
 ## How to Use
 

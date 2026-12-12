@@ -38,6 +38,8 @@ With none yet: "No certificates issued yet." Longer lists are paged.
 
 Click **Issue Certificate** (or **Issue to {n} learners**).
 
+You can also issue from a course's [Certificates section](../course-administration/certificates.md), with that course already chosen.
+
 ![The same dialog after issuing, with a green notice "Issued to Michael Animashaun." and Issue to More Learners and Done buttons, and a "Certificate issued" toast](../images/certificates/certificate_issue_result.webp)
 
 The dialog confirms who received it. Anyone who already holds an active copy for that course, or who could not be found, is listed as skipped. **Issue to More Learners** starts again; **Done** closes the dialog, and the new copies appear in the table.
