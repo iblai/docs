@@ -29,7 +29,7 @@ The full notification: its title, the exact date and time (for example "October 
 Clears every unread dot and the badge on the bell.
 
 #### New Notification (administrators)
-Sends a notification to people in your organization. See [OS: Notification Inbox](../../os/notifications/inbox.md#new-notification-administrators) for the form.
+Sends a notification to people in your organization, now or on a schedule. See [Send a Notification](send-notification.md) for the form, and [OS: Notification Inbox](../../os/notifications/inbox.md#new-notification-administrators) for the shared screen.
 
 ## How to Use
 

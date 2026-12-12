@@ -4,7 +4,7 @@
 
 ## Overview
 
-A program is a set of courses grouped into one structured offering, with its own enrollment and overall progress. The program page lists the program's courses and lets you enroll in the whole program at once. The program's name appears in the top bar.
+A program is a set of courses grouped into one structured offering, with its own enrollment and overall progress. Completing it can lead to a program credential. The program page lists the program's courses and lets you enroll in the whole program at once. The program's name appears in the top bar.
 
 Open a program from a **PROGRAM** card on [Discover](discover.md), or click **Programs** in the left rail to see the programs you are enrolled in.
 
@@ -24,7 +24,7 @@ The program's card image, then:
 
 - **Enroll Now** (or **Purchase Now** when the organization sells access). Hidden once you are enrolled.
 - **Progress**: a bar showing how much of the program you have completed.
-- An information card with the price, language, start date, and credential, where set.
+- An information card with the price, level, language, start date, enrollment deadline ("Enroll by"), and credential, where set.
 
 #### About tab (administrators)
 The **Program Description**, or "No description available."
