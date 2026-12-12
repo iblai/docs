@@ -19,7 +19,7 @@ The Programs tab shows enrollment across every program in the organization, and 
 A chart of program activity over the selected range.
 
 #### Programs table
-**Program Name**, **Program ID**, and **Enrollments**. Empty: "No programs available".
+**Program Name**, **Program ID**, and **Enrollments**. Each row opens `/platform/<tenant>/analytics/programs/<program-id>`. Empty: "No programs available".
 
 #### Program detail
 **Total Enrollments**, **Active Enrollments**, and **Completed Enrollments**, with an **Enrolled Users** table and per-learner progress.

@@ -6,6 +6,8 @@
 
 The Course tab shows the course content itself, one unit at a time: text, videos, problems, and other activities built by the course team. It is the default way to take a course, and the tab the **Keep Learning** button opens.
 
+Units are marked complete as you go through them, unless the course uses agent based completion, in which case the agent on the [Agent tab](agent.md) completes them instead.
+
 The unit opened is the one in the page address, otherwise the unit you last visited, otherwise the first unit. The unit's title is not repeated inside the content, because the breadcrumb above already shows it.
 
 ## Target Audience
@@ -22,6 +24,9 @@ Each unit has a bookmark button. Bookmarked units are collected on the [Bookmark
 
 #### Media
 When the unit contains PDFs, videos, or other media, a **Media** button in the top bar lists them. Choose one to jump straight to it in the unit.
+
+#### Staff debug info
+Course staff also see a **STAFF DEBUG INFO** button under each problem, for troubleshooting.
 
 #### Timed exams
 When a unit is part of a timed exam, a panel appears before the content: "{exam name} is a Timed Exam ({time limit})", with the button **I am ready to start this timed exam.** and help on requesting extra time.

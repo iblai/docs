@@ -6,7 +6,7 @@
 
 The profile dialog holds your account details and personal records. It is the same shared dialog used across ibl.ai applications, so most of its tabs are documented once, in the OS section, and linked from here.
 
-Open it from your avatar in the top-right corner: choose **Profile**. It opens on the **Basic** tab. The left side shows your photo (click it to upload a new one), your name, and an **Admin** or **User** badge, above the tabs in four groups: **Profile**, **Records**, **AI & data**, and **Account**.
+Open it from your avatar in the top-right corner: choose **Profile**. It opens on the **Basic** tab. The left side shows your photo (click it, or its camera icon, to upload a new one), your name, an **Admin** or **User** badge, and your email, above the tabs in four groups: **Profile**, **Records**, **AI & data**, and **Account**. Click **×** to close the dialog.
 
 ## Target Audience
 
@@ -17,16 +17,16 @@ Open it from your avatar in the top-right corner: choose **Profile**. It opens o
 | Group | Tab | What it holds | Shown when |
 |---|---|---|---|
 | Profile | **Basic** | Full name, email, title, language, and an About section. See [Profile: Basic](../../os/profile/basic.md) | Always |
-| Profile | **Overview** | "Your courses, conversations, AI usage and memory, all in one place." | Always |
+| Profile | **Overview** | "Your courses, conversations, AI usage and memory, all in one place." See [Overview tab](#overview-tab) | Always |
 | Profile | **Social** | Facebook, LinkedIn, and X links. See [Profile: Social](../../os/profile/social.md) | Always |
 | Records | **Gradebook** | Your grades across courses, programs, and pathways. See [Gradebook](gradebook.md) | Opened from the avatar menu or the left rail |
 | Records | **Education** | Education, credentials, and skills. See [Education credentials](#education-credentials) and [Profile: Education](../../os/profile/education.md) | Always |
 | Records | **Experience** | Work experience and your resume. See [Profile: Experience](../../os/profile/experience.md) and [Resume](../../os/profile/experience-resume.md) | Always |
 | Records | **Purchases** | What you have bought. See [Profile: Purchases](../../os/profile/purchases.md) | Your organization sells access |
-| AI & data | **Memory** | What AI agents remember about you. See [Profile: Memory](../../os/profile/memory.md) | Memory is on for your organization |
+| AI & data | **Memory** | What AI agents remember about you. See [Profile: Memory](../../os/profile/memory.md) and [Memory](#memory) | Memory is on for your organization |
 | AI & data | **History** | Your conversations with AI agents. See [Profile: History](../../os/profile/history.md) | Always |
-| AI & data | **Usage** | Your AI usage | Not shown to watchers |
-| Account | **Privacy** | Chat privacy controls. See [Profile: Privacy](../../os/profile/privacy.md) | Your organization lets users control chat privacy |
+| AI & data | **Usage** | Your AI usage. See [Usage](#usage) | Not shown to watchers |
+| Account | **Privacy** | Chat privacy controls. See [Privacy](#privacy) and [Profile: Privacy](../../os/profile/privacy.md) | Your organization lets users control chat privacy |
 | Account | **Security** | Password reset and account deletion. See [Profile: Security](../../os/profile/security.md) | Always |
 | Account | **Advanced** | Desktop app settings | In the desktop app only |
 
@@ -45,6 +45,44 @@ Click a certificate's name to open its [certificate page](../certificates/issued
 ![The share menu open on the certificate card, with Share on LinkedIn, Share on Facebook, Share on X, Add to LinkedIn Profile, and Copy Link](../images/profile/profile_credential_share.webp)
 
 The share button on each card offers **Share on LinkedIn**, **Share on Facebook**, **Share on X**, **Add to LinkedIn Profile**, and **Copy Link**. Each shares the certificate page's link.
+
+#### Overview tab
+![The profile dialog on Overview, with Enrolled courses, Completed courses, Average progress, Time spent, Conversations, AI spend, AI requests, and Memories tiles, a 1 credential link, and the Learning progress panel with a View gradebook link](../images/profile/profile_overview.webp)
+
+**Overview** brings your courses, conversations, AI usage, and memory together. Click the refresh icon to reload the numbers.
+
+- **Learning**: Enrolled courses, Completed courses, Average progress, and Time spent.
+- **AI**: **Conversations** with AI agents, **AI spend** and **AI requests** over the last 30 days, and **Memories**, with whether auto-capture is on.
+- **Records**: how many credentials, programs, and pathways you have, for example _1 credential_. The credentials link opens [Education credentials](#education-credentials).
+- **Learning progress**: a completed / in progress / not started breakdown, plus a progress bar for each enrolled course. **View gradebook** opens [Gradebook](gradebook.md).
+
+#### Memory
+The **Memory** tab's switches and list are described in [Profile: Memory](../../os/profile/memory.md). Your organization can turn the memory system off for everyone (**Memory System** in [Advanced](../organization-settings/advanced.md)), which stops all memory capture and use.
+
+#### Usage
+![The profile dialog on Usage, with the Today, 7 days, 30 days, 90 days, and All time range, the note "Only your own activity is shown", Spend, Tokens, Requests, and Avg cost per request tiles, and the Spend over time chart](../images/profile/profile_usage.webp)
+
+**Usage** shows how much AI you have used: spend, tokens, and requests across your conversations. Only your own activity is shown.
+
+- **Date range**: Today, 7 days, 30 days, 90 days, or All time.
+- **Tiles**: Spend, Tokens (with the number per request), Requests, and Avg cost per request.
+- **Spend over time**: daily spend in US dollars.
+- **By model**: your share of spend for each model.
+
+#### Privacy
+![The profile dialog on Privacy, under Default Incognito Setting, with the Normal, Anonymized, and Incognito options and Normal selected](../images/profile/profile_privacy.webp)
+
+**Privacy** sets your default **Incognito** setting for conversations with AI agents.
+
+| Option | What happens |
+|---|---|
+| **Normal** | Conversations are saved to your history and linked to your account. Agents use earlier turns in the same conversation for context. |
+| **Anonymized** | Conversations are saved for AI context but stripped of identifying account information. Agents still use earlier turns in the same conversation. |
+| **Incognito** | Nothing is recorded. Every message is a single question and answer; agents can't refer to earlier messages, even in the same conversation. |
+
+You can switch any single chat into Incognito from the chat header.
+
+An agent or your organization can override this setting for specific conversations. If the organization turns off **Allow users to control chat privacy** in [Advanced](../organization-settings/advanced.md), every chat is logged.
 
 #### Saving
 The Basic and Social tabs save with **Save Changes**; **Cancel** discards your edits.

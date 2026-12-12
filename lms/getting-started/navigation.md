@@ -49,7 +49,7 @@ The bottom cluster holds notifications and organization tools:
 | Bell | **Notifications** | Opens the [notification inbox](../notifications/inbox.md) | Everyone |
 | Envelope | **Invites** | Opens the Invite User dialog | Administrators with invite permission |
 | People | **Management** | Opens Management: "Manage users and their permissions in the system." | Administrators, and users granted a management permission |
-| Key | **Integrations** | Opens Integrations: "Manage your integrations with other services." | Administrators |
+| Key | **Secrets** | Opens Secrets: LLM keys, service keys, and environment variables | Administrators |
 | Coins | **Monetization** | Opens Monetization: "Configure paywalls, pricing, and revenue." | Administrators with selling permission, when monetization is on |
 | Gear | **Advanced** | Opens Advanced: "Configure advanced organization settings." | Administrators |
 | Book | **Support** | Opens the ibl.ai documentation in a new tab | Everyone |
@@ -60,7 +60,9 @@ The footer tools are covered in [Organization Settings](../organization-settings
 The left side of the top bar names where you are: the course title inside a course, the program or pathway name on those pages, and "Explore Content", "Notifications", or "Analytics" on those screens. Your organization can also add its own links here.
 
 #### Search
-The **Search** box searches the whole catalog of courses, programs, and pathways by keyword. Press Enter to open the results on the [Discover page](../catalog/discover.md); on Discover itself, the search updates the results in place. The box appears on tablets and larger screens, and only when the Discover page is enabled.
+The **Search** box searches the whole catalog of courses, programs, and pathways by keyword. Press Enter to open the results on the [Discover page](../catalog/discover.md); on Discover itself, the search updates the results in place.
+
+Your search shows on Discover as a `Q:` filter chip and in the page address, for example `?q=linux`. The box appears on tablets and larger screens, and only when the Discover page is enabled.
 
 #### Notification bell
 The bell shows a red badge with your unread count (capped at "99+"). Clicking it opens a dropdown of recent notifications, each with its title and how long ago it arrived. Click one to open it and mark it read, click **Mark all as read** to clear the badge, or click **View all** to go to the [inbox](../notifications/inbox.md).
@@ -72,13 +74,25 @@ Platform administrators get a **User** / **Admin** switch in the top bar, betwee
 
 ![The same Home page with the switch set to User: the left rail shows only the learning icons, Gradebook, Credentials, and Skills, and the footer keeps only Notifications and Support](../images/getting-started/navigation_user_mode.webp)
 
-- The rail drops **Studio**, **Certificates**, **Analytics**, and the administrator footer tools (**Invites**, **Management**, **Integrations**, **Monetization**, **Advanced**).
+- The rail drops **Studio**, **Certificates**, **Analytics**, and the administrator footer tools (**Invites**, **Management**, **Secrets**, **Monetization**, **Advanced**).
+- The [credits](#credits) button in the top bar is hidden.
 - Inside a course, the staff tabs (**Administration** and course **Analytics**) disappear, and the Agent and Course tabs follow the rules set for learners.
 - Course creation, program settings tabs, and administrator notification tools are hidden.
 
 If you switch to User on a page only staff can see, the LMS moves you to a page a learner can: a course's staff tab goes to its Course tab, and an Analytics page goes to Home. Your role and access don't change; only the view does, and reloading the page puts you back in Admin.
 
 Learners never see the switch. On screens narrower than a large laptop, it moves from the top bar into the avatar menu.
+
+#### Credits
+![The credits dropdown open below the card icon in the top bar, showing Remaining 100 Credits, Billing Free, and an Add Credits button](../images/getting-started/credits_menu.webp)
+
+The card icon in the top bar, between the User / Admin switch and the bell, opens a summary of your organization's AI credits:
+
+- **Remaining**: the credits left for AI usage, for example "100 Credits".
+- **Billing**: the current plan, for example "Free".
+- **Add Credits**: opens the billing flow to buy more credits.
+
+The button is hidden in User mode. Full billing settings are under [Billing](../organization-settings/billing.md).
 
 #### Avatar menu
 ![The avatar menu open over the Home page, listing Profile, the Higher Education organization switcher, Help with an external-link icon, and Log Out](../images/getting-started/avatar_menu_help.webp)
@@ -87,16 +101,28 @@ Your avatar (your uploaded photo, a Gravatar, or your initials) opens a menu wit
 
 - **Profile**: opens the [profile dialog](../profile/profile-dialog.md) on its Basic tab.
 - **User / Admin switch**: on smaller screens only, for administrators (see above).
-- **Organization switcher**: shows the current organization and lets you switch to another one you belong to. It appears when you are an administrator or belong to more than one organization. Clicking the organization name opens its [organization settings](../organization-settings/overview.md) if you manage it.
+- **Organization switcher**: two items, the current organization's name (for example "Demo Org") and **Organizations**. They appear when you are an administrator or belong to more than one organization. Clicking the organization name opens its [organization settings](../organization-settings/overview.md) if you manage it. **Organizations** opens the organization picker (see [Switching organizations](#switching-organizations)).
 - **Help**: opens your organization's help center in a new tab. Administrators can point it at their own support site or hide it in the organization's settings; otherwise it opens ibl.ai support.
 - **Log Out**.
 
-Visitors who are not signed in see **Log in** and **Sign up for free** instead.
+Visitors who are not signed in see **Log in** and **Sign up for free** instead. See [Signing In](signing-in.md).
+
+#### Switching organizations
+![The Organizations picker listing four organizations, each with its name, key, an Admin badge, and Default or Set default, above a Search organizations box and a Stay where I am link](../images/getting-started/organizations_picker.webp)
+
+**Organizations** in the avatar menu opens a picker of every organization your account belongs to ("Select the organization you want to sign in to"):
+
+- The count at the top (for example "33 orgs") shows how many organizations you belong to. Type in **Search organizations** to filter the list.
+- Each entry shows the organization's name and its key (for example `demo-org-1`), with your role there as a badge, such as **Admin**.
+- **Default** marks the organization you land in after signing in. Click **Set default** on another entry to change it.
+- Click an organization to switch to it. **Stay where I am** closes the picker without switching.
 
 #### AI agent tab
 A small white tab on the right edge of the screen, showing the agent's picture, opens a chat panel with an AI agent beside whatever page you are on ("Open chat assistant"). On a phone it is a round floating button at the bottom right that opens the chat full-screen.
 
 Inside a course, the tab opens that course's own agent. Elsewhere it opens your organization's default agent, falling back to the agent you used most recently. The tab is hidden on a course's [Agent tab](../course/agent.md), which already shows the agent full-size, and on courses whose agent is set to hidden. You can turn it off for yourself with the **Display Agent Sidebar** switch on your [profile](../profile/profile-dialog.md).
+
+The chat panel itself (conversation history, new chat, suggested prompts, attachments, dictation, and voice mode) is described in [AI Agent Chat](ai-agent.md).
 
 #### Footer
 The footer carries your organization's links, typically **Privacy Policy** and **Terms of Use**, and a copyright line with the organization's name (for example "© Higher Education").

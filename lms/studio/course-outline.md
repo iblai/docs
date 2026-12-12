@@ -23,7 +23,8 @@ A course is made of **sections**, each holding **subsections**, each holding **u
 - The triangle collapses or expands a section or subsection.
 - The **⋮** menu holds **Configure** (release date, grading, visibility), **Manage Tags**, **Duplicate**, and **Delete**; the dotted handle drags a block to a new place.
 - **Collapse All Sections** / **Expand All Sections** fold or open the whole outline.
-- **Reindex** refreshes the course's search index in Studio, and **View Live** opens the published course in a new tab.
+- **Reindex** refreshes the course's search index in Studio, for example after large changes, and **View Live** opens the published course in a new tab.
+- **Section Highlights** on a section shows the highlights set for that section.
 
 #### Unit editor
 ![A unit open inside the embedded Studio: the breadcrumb How Generative AI Works › Core concepts, the unit title What makes AI generative? with a pencil and a gear, a text component with Edit and menu buttons showing the reading, and a Published and Live panel with the last published date, Staff and Learners visibility, a Hide from learners checkbox, Publish, Discard Changes, and Copy Unit](../images/studio/studio_unit.webp)
@@ -40,10 +41,13 @@ The panel on the right shows the unit's state:
 Studio saves each change as you make it. Learners see new and changed content only after it is published, from a unit's **Publish** button or a section's or subsection's publish action in the outline.
 
 #### Grading
-Mark a subsection as graded from **⋮** › **Configure** by choosing an assignment type, such as Homework or Final Exam. The assignment types, their weights, and the pass mark come from the course's grading policy. Learners see their scores on [Progress](../course/progress.md), and course staff on [Grades](../course-administration/grades.md).
+Mark a subsection as graded from **⋮** › **Configure** by choosing an assignment type, such as Homework or Final Exam. The outline then shows the assignment type on the subsection's row. The assignment types, their weights, and the pass mark come from the course's grading policy. Learners see their scores on [Progress](../course/progress.md), and course staff on [Grades](../course-administration/grades.md).
 
 #### If Studio does not load
 The outline shows a spinner while it signs you in. If the sign-in fails, it reads "We couldn't sign you into Studio here. Please reload the page to try again."
+
+#### Opening Studio in its own tab
+The course's [Authoring](../course-administration/authoring-proctoring.md) link, in the Administration tab, opens the same Studio course page in a new browser tab.
 
 ## How to Use
 

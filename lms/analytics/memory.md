@@ -13,10 +13,10 @@ The Memory tab lists what AI agents have remembered about users: facts and prefe
 ## Features
 
 #### Scope
-**This Agent** (or the agent you picked), **All Agents**, or **Global**.
+**This Agent** (or the agent you picked), **All Agents**, or **Global**. With no agent picked in the filter bar, the agent scope reads **All Agents**; with one picked, it shows that agent's name.
 
 #### Filters
-**Search memory content**, a user filter (it starts on **You**), a date range, and **All Categories**.
+**Search memory content**, a user filter (it starts on **You**, and its list is searchable), **Pick a Date Range**, and **All Categories**.
 
 #### Memories by Category
 A chart of how many memories fall into each category.
@@ -31,3 +31,6 @@ Pick one agent, all agents, or global memories.
 
 #### Step 2: Review
 Search or filter by user to check what is being remembered about someone.
+
+#### Step 3: Manage memories
+To change or remove memories, use [Memory](../../os/organization-settings/memory.md) in organization settings. Users manage their own from the Memory tab of their [profile](../profile/profile-dialog.md).

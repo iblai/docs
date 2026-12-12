@@ -51,7 +51,7 @@ Each organization has its own catalog, branding, and settings, with single sign-
 ## Documentation Map
 
 #### Start
-[Navigating the LMS](getting-started/navigation.md) · [Start Screen](getting-started/start-screen.md) · [Onboarding](getting-started/onboarding.md)
+[Signing In](getting-started/signing-in.md) · [Navigating the LMS](getting-started/navigation.md) · [AI Agent Chat](getting-started/ai-agent.md) · [Start Screen](getting-started/start-screen.md) · [Onboarding](getting-started/onboarding.md) · [Reference](getting-started/reference.md)
 
 #### Catalog
 [Home](catalog/home.md) · [Discover](catalog/discover.md) · [Course Page](catalog/course-about.md) · [Programs](catalog/programs.md) · [Pathways](catalog/pathways.md)
@@ -60,7 +60,7 @@ Each organization has its own catalog, branding, and settings, with single sign-
 [Course Player](course/layout.md) · [Agent](course/agent.md) · [Course](course/course.md) · [Progress](course/progress.md) · [Dates](course/dates.md) · [Discussions](course/discussions.md) · [Learning Info](course/learning-info.md) · [Instructors](course/instructors.md) · [Bookmarks](course/bookmarks.md)
 
 #### Studio
-[Overview](studio/overview.md) · [Create Course](studio/create-course.md) · [Course Details](studio/course-details.md) · [Course Outline](studio/course-outline.md)
+[Overview](studio/overview.md) · [Create Course](studio/create-course.md) · [Create Program](studio/create-program.md) · [Course Details](studio/course-details.md) · [Course Outline](studio/course-outline.md)
 
 #### Administration
 [Overview](course-administration/overview.md) · [Grades](course-administration/grades.md) · [Membership](course-administration/membership.md) · [Cohorts](course-administration/cohorts.md) · [Extensions](course-administration/extensions.md) · [Attempts](course-administration/attempts.md) · [Certificates](course-administration/certificates.md) · [Reports](course-administration/reports.md) · [Analytics](course-administration/analytics.md) · [Settings](course-administration/settings.md) · [Authoring](course-administration/authoring-proctoring.md)
@@ -75,10 +75,10 @@ Each organization has its own catalog, branding, and settings, with single sign-
 [Overview](analytics/overview.md) · [Users](analytics/users.md) · [Courses](analytics/courses.md) · [Programs](analytics/programs.md) · [Topics](analytics/topics.md) · [Transcripts](analytics/transcripts.md) · [Memory](analytics/memory.md) · [Cost](analytics/costs.md) · [Audit](analytics/audit.md) · [Monetization](analytics/monetization.md) · [Data Reports](analytics/data-reports.md)
 
 #### Notifications
-[Inbox](notifications/inbox.md) · [Alerts](notifications/alerts.md)
+[Inbox](notifications/inbox.md) · [Alerts](notifications/alerts.md) · [Send a Notification](notifications/send-notification.md)
 
 #### Organization
-[Organization Settings](organization-settings/overview.md)
+[Organization Settings](organization-settings/overview.md) · [Invites](organization-settings/invites.md) · [Secrets and Network](organization-settings/secrets-and-network.md) · [Billing](organization-settings/billing.md) · [Advanced](organization-settings/advanced.md)
 
 #### Common Components
 Shared building blocks that appear across all ibl.ai applications: [Common Components](common-components/overview.md)

@@ -27,6 +27,8 @@ Your score on each graded subsection, grouped by section. Where a subsection has
 #### Certificate status
 When the course awards a certificate, a card explains where you stand: what you still need to qualify, when final grades and certificates become available, or a **Request certificate** or **View certificate** button once you have earned one.
 
+A certificate attached to the course is issued to you automatically once you qualify, for example when you reach the passing grade, and course staff can also issue it by hand. Your certificates appear under [Credentials](../profile/credentials.md), and each one has a shareable [public page](../certificates/issued-certificate.md).
+
 #### Related links
 Shortcuts to the [Dates](dates.md) tab ("Upcoming assignments and deadlines") and the [Discussions](discussions.md) tab ("Ask questions and talk with the class").
 

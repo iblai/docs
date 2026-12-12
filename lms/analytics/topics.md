@@ -22,7 +22,7 @@ A chart of conversations over time.
 The average rating users gave the agents' responses, out of 5.
 
 #### Topics Details
-A ranked list of topics by volume.
+A ranked list of topics by volume, further down the page, with each topic's message count.
 
 ## How to Use
 

@@ -19,10 +19,16 @@ The Courses tab shows enrollment across every course in the organization, and op
 A chart of time spent in courses over the selected range.
 
 #### Courses table
-**Course Name**, **Course ID**, and **Enrollments**, searchable with "Search by course name or ID...". Click a course to open its detail page. Empty: "No courses available".
+**Course Name**, **Course ID**, and **Enrollments**, searchable with "Search by course name or ID...". The table is paged.
+
+The course ID link opens the course in a new tab; click elsewhere on the row to open its detail page. When course IDs are long, scroll the table sideways to see the **Enrollments** column. Empty: "No courses available".
 
 #### Course detail
-**Active Enrollments** and **Completed Enrollments**, and an **Enrolled Users** table (**Name**, **Email**, **Enrollment Date**, **Last Active On**, **Progress**). Click a learner's progress icon to see their status, time spent, grades, grade summary, and completion breakdown. Course staff see the same page from the course's [Administration › Analytics](../course-administration/analytics.md).
+Each course's analytics live at `/platform/<tenant>/analytics/courses/<course-id>`.
+
+The page shows **Active Enrollments** and **Completed Enrollments**, and an **Enrolled Users** table (**Name**, **Email**, **Enrollment Date**, **Last Active On**, **Progress**). Click a learner's progress icon to see their status, time spent, grades, grade summary, and completion breakdown.
+
+Search the **Enrolled Users** table to find a learner. Click the back arrow to return to the courses table. Course staff see the same page from the course's [Administration › Analytics](../course-administration/analytics.md).
 
 ## How to Use
 
