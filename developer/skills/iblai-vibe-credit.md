@@ -13,8 +13,8 @@ version.
 
 | Who | Badge (in the dropdown) | Buttons in the dropdown |
 |---|---|---|
-| A free-trial user (signed in on the main organization only, not its admin) | **Trial** | **Upgrade** — opens the plan picker (Free, Pro, Max, Ultra); choosing Free creates their own workspace, a paid plan goes through Stripe checkout first |
-| An admin of an organization on a plan | the plan's name (**Free**, **Pro**, **Max**, **Ultra**, as the backend names it) | **Change Plan** (the picker in change mode, when the backend sends `plan_key`), **Manage Usage** (auto recharge), **Add Credits** |
+| A free-trial user (signed in on the main organization only, not its admin) | **Trial** | **Upgrade** — opens the plan picker (Starter, Pro, Max, Ultra); choosing Starter creates their own workspace, a paid plan goes through Stripe checkout first |
+| An admin of an organization on a plan | the plan's name (**Starter**, **Pro**, **Max**, **Ultra**; any other plan as the backend names it) | **Change Plan** (the picker in change mode, when the backend sends `plan_key`), **Manage Usage** (auto recharge), **Add Credits** |
 
 **Add Credits** is one flow: pick $20, $50 or $100 (or "Other amount"), and
 with no card on file Stripe's customer portal takes one, returns to the page,
@@ -60,7 +60,7 @@ The widget MUST follow the canonical integration:
 
 - Auth must be set up first (`/iblai-vibe-auth`)
 - Navbar must be in place (`/iblai-vibe-navbar`)
-- `@iblai/iblai-js@^2.85.1` — the plan picker, Change Plan and the one-trip
+- `@iblai/iblai-js@^4.3.0` — the plan picker, Change Plan and the one-trip
   Add Credits flow are not in releases before 2.73.0
 - The store carries the `subscription`, `topBanner` and `appleRestriction`
   slices and the app mounts `SubscriptionConfigProvider`
@@ -326,7 +326,10 @@ For the full prop surface and the underlying billing data shape, see:
 
 - `CreditBalance` — `@iblai/iblai-js/web-containers`
   - props: `tenant`, `username`, `mainPlatformKey`, `currentUserEmail`,
-    `redirectUrl`, `className?`, `enabled?`
+    `redirectUrl`, `className?`, `enabled?`, `open?` / `onOpenChange?` (let
+    another control open the panel) and `sheet?` (the panel as a bottom
+    sheet with no button of its own, for a phone header that opens it
+    through `open`)
   - renders `UpgradePackageModal` (the plan picker) and the Add Credits
     dialog itself; completes a pending Add Credits on return from Stripe
 - `isPlatformNavbarCreditBalanceVisible(config)` and the
