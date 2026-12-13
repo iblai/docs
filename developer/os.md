@@ -15,8 +15,8 @@ Build, deploy, and manage intelligent conversational agents — from prototype t
 [Why ibl.ai/os](#why-iblaios) · [Every platform](#every-platform-one-codebase) · [Features](#features) · [Case studies](#case-studies) · [Screenshots](#screenshots) · [Quick Start](#quick-start) · [Deployment](#deployment)
 
 [Use it on the Web](https://os.ibl.ai)
-[Download for macOS](https://github.com/iblai/os/releases/download/app-v0.95.36/ibl.ai_0.95.36_universal.dmg)
-[Download for Windows](https://github.com/iblai/os/releases/download/app-v0.95.36/ibl.ai_0.95.36_x64-setup.exe)
+[Download for macOS](https://github.com/iblai/os/releases/download/app-v0.95.32/ibl.ai_0.95.32_universal.dmg)
+[Download for Windows](https://github.com/iblai/os/releases/download/app-v0.95.33/ibl.ai_0.95.33_x64-setup.exe)
 
 [Download for iOS](https://apps.apple.com/us/app/ibl-ai/id6504929071)
 [Download for Android](https://play.google.com/store/apps/details?id=ai.ibl.mentorai)
