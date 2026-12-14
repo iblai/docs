@@ -24,7 +24,7 @@ one thing that person can do next:
 | Who ran out | Toast | Next step |
 |---|---|---|
 | An **admin** of the organization | "You've run out of credits. Add credits to continue." | `openBillingTab` from `SubscriptionConfigProvider` — vibe-starter sends them to `/admin/billing` (`/iblai-vibe-billing`); the OS opens its profile modal on Billing (`?profileTab=billing`) |
-| A **free-trial** user — signed up on the platform's main organization (`main`) and in no other (the backend sends a `pricing_table` only to the account owner; `useUserIsOnTrial` is the fallback) | "You've run out of your free trial credits. Pick a plan to continue." | `UpgradePackageModal` — **Choose Your Plan**: Free ($0, no card, their own workspace), Pro, Max, Ultra, with a "contact our team" line for enterprise |
+| A **free-trial** user — signed up on the platform's main organization (`main`) and in no other (the backend sends a `pricing_table` only to the account owner; `useUserIsOnTrial` is the fallback) | "You've run out of your free trial credits. Pick a plan to continue." | `UpgradePackageModal` — **Choose Your Plan**: Starter ($0, no card, their own workspace), Pro, Max, Ultra, with a "contact our team" line for enterprise |
 | Everyone else (a **member**) | "Your organization has run out of credits." | `ContactAdminModal` — one line and a **Contact Now** button that mails the organization's support address |
 | A desktop/iOS build that may not sell in-app (Apple's rules) | — | `AppleRestrictionModal` instead of any checkout |
 
@@ -70,9 +70,9 @@ plans and credits are bought on Stripe through the ibl.ai backend
 ## Prerequisites
 
 - Auth in place (`/iblai-vibe-auth`, or vibe-starter).
-- `@iblai/iblai-js@^2.85.1`: the credits flows, the plan picker and its
+- `@iblai/iblai-js@^4.3.0`: the credits flows, the plan picker and its
   bullets arrived in 2.73.0, the host side of the embed hand-off in 2.79.0.
-  For the embed itself, `@iblai/agent-ai@^2.15.1` and the OS release that
+  For the embed itself, `@iblai/agent-ai@^2.15.3` and the OS release that
   carries iblai/os#677 (Step 5).
 - An organization on the credits model: the main organization's sign-up is
   a free trial; a workspace created from the picker is on a plan.
