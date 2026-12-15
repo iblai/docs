@@ -11,9 +11,9 @@ A navigation column on the left groups the tools:
 - **Overview**
 - **Learners**: [Grades](grades.md), [Membership](membership.md), [Cohorts](cohorts.md), [Extensions](extensions.md), [Attempts](attempts.md), [Certificates](certificates.md)
 - **Insights**: [Reports](reports.md), [Analytics](analytics.md)
-- **Course**: [Settings](settings.md), Monetization (when your organization sells access), [Authoring ↗](authoring-proctoring.md)
+- **Course**: [Settings](settings.md), [Monetization](monetization.md) (when your organization can sell courses and you have permission to sell), [Authoring ↗](authoring-proctoring.md)
 
-Each section has its own address, `/platform/<organization>/course-content/<course id>/instructor?section=<section>`, where `<section>` is `overview`, `membership`, `cohorts`, `extensions`, `attempts`, `certificates`, or `reports`. Grades, Analytics, and Settings live at `…/gradebook`, `…/analytics`, and `…/configuration`.
+Each section has its own address, `/platform/<organization>/course-content/<course id>/instructor?section=<section>`, where `<section>` is `overview`, `membership`, `cohorts`, `extensions`, `attempts`, `certificates`, or `reports`. Grades, Analytics, Settings, and Monetization live at `…/gradebook`, `…/analytics`, `…/configuration`, and `…/monetization`.
 
 Items marked ↗ open in a new browser tab. On a phone the navigation becomes a row of pills above the content.
 
@@ -27,6 +27,7 @@ Who sees what:
 
 - **Platform administrators** and members of the course team with the **staff** or **instructor** role see every tool.
 - **Limited staff** see every tool except Authoring: they can run the course but not edit its content.
+- **Monetization** also needs permission to sell.
 - **Analytics** is also available to anyone with analytics permission for the organization.
 
 The Administration tab is hidden from learners.
