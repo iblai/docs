@@ -64,7 +64,7 @@ A fact only shows if it was filled in.
 #### Buying a course
 ![The course page for AI for Education with a Purchase Now button and a facts bar showing the price $49.99](../images/catalog/course_about_purchase_now.webp)
 
-A course your organization sells shows its price in the facts bar and a **Purchase Now** button. Click it to see the plan: its price, whether you pay once, monthly, or yearly, and what it includes. If the course has several plans, choose one.
+A course your organization sells shows its price in the facts bar and a **Purchase Now** button. Click it to see the plan: its price, whether you pay once, monthly, or yearly, and what it includes. If the course has several plans, choose one. If you see "This isn't available to buy right now.", the course has no price at the moment; ask the course team.
 
 ![The plan window over the course page: $49.99 one-time, One-time purchase, "Pay once and keep access to the whole course.", the feature "All modules and assessments", a Pay button, and Secure checkout](../images/catalog/course_purchase_window.webp)
 

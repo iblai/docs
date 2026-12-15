@@ -28,7 +28,9 @@ Payments go to your organization's own Stripe account. You connect it once, and 
 | **Not Configured** | No Stripe account is connected yet | **Configure Stripe** |
 | **Incomplete** | Setup was started but not finished | **Complete Setup** |
 
-Once Stripe is ready, the card gives way to the pricing form. If you see "Ask your organization's owner to connect it." instead of a button, only the owner can connect Stripe.
+Once Stripe is ready, the card gives way to the pricing form.
+
+Only the organization's owner can connect Stripe. Until it is ready, everyone else sees "Stripe isn't connected for this organization yet. Ask your organization's owner to connect it."
 
 #### Pricing
 ![The price form with 49.99 in Price (USD), One-time selected under Billing, One-time purchase as the Name, a closed More Options section, the note "Adding this price turns Sell Access on.", and an Add Price button](../images/course-administration/course_admin_monetization_price.webp)
@@ -45,7 +47,7 @@ Each saved price has a pencil to edit it and a bin to delete it.
 ![The price form with More Options open, showing the description "Pay once and keep access to the whole course." and the feature "All modules and assessments"](../images/course-administration/course_admin_monetization_price_more_options.webp)
 
 #### Sell Access
-"People must buy a plan to use this course." The switch saves by itself. It is locked until the course has a price, turns on when you add the first price, and turns off when you delete the last one.
+"People must buy a plan to use this course." The switch saves by itself. It is locked until the course has a price, turns on when you add a price, and turns off when you delete the last one.
 
 #### Checkout Link
 A direct link to the payment page. "Send this link to your customers. It opens the payment page." It works for people who are not signed in and for people without an account: they see the price first, then sign in or sign up when they click **Pay**.
@@ -105,6 +107,6 @@ Click the copy icon next to **Checkout Link** and send the link to your customer
 Open [Analytics: Monetization](../analytics/monetization.md) to see revenue, sales, and who has access. The [organization's Monetization settings](../organization-settings/overview.md#monetization) show the same totals, every item on sale, and a link to your Stripe dashboard.
 
 #### Step 7: Stop selling
-Turn **Sell Access** off. People no longer have to pay to use the course. Your prices and link are kept, so you can turn it on again later.
+Turn **Sell Access** off. People no longer have to pay to use the course. Your prices and link are kept, so you can turn it on again later. Adding a new price while it is off also turns it back on.
 
 This doesn't cancel plans people already have. Anyone on a monthly or yearly plan keeps being charged until the plan is cancelled.

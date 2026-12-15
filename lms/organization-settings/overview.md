@@ -83,8 +83,8 @@ With no onboarding agent, new users skip onboarding entirely. What new users see
 
 **Monetization** shows everything the organization sells in one place.
 
-- **Stripe** is the account that receives the payments. **Stripe Dashboard** opens it, with your payments and payouts.
-- **Sales Overview** gives all-time totals. [Analytics: Monetization](../analytics/monetization.md#revenue-cards) explains each number and lists the buyers.
+- **Stripe** is the account that receives the payments. **Stripe Dashboard** opens it, with your payments and payouts. Only the organization's owner sees this card.
+- **Sales Overview** gives all-time totals. Only administrators see it. [Analytics: Monetization](../analytics/monetization.md#revenue-cards) explains each number and lists the buyers.
 - **Configure item for sale** finds a course, program, or agent to sell. Click **+** to sell something that isn't in the list.
 - **Configured Items** lists what you have set up. Click an item to change its price and settings; they are the same as in the course's own [Monetization section](../course-administration/monetization.md).
 
