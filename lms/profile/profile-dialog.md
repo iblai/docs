@@ -22,7 +22,7 @@ Open it from your avatar in the top-right corner: choose **Profile**. It opens o
 | Records | **Gradebook** | Your grades across courses, programs, and pathways. See [Gradebook](gradebook.md) | Opened from the avatar menu or the left rail |
 | Records | **Education** | Education, credentials, and skills. See [Education credentials](#education-credentials) and [Profile: Education](../../os/profile/education.md) | Always |
 | Records | **Experience** | Work experience and your resume. See [Profile: Experience](../../os/profile/experience.md) and [Resume](../../os/profile/experience-resume.md) | Always |
-| Records | **Purchases** | What you have bought. See [Profile: Purchases](../../os/profile/purchases.md) | Your organization sells access |
+| Records | **Purchases** | What you have bought. See [Purchases](#purchases) and [Profile: Purchases](../../os/profile/purchases.md) | Your organization sells access |
 | AI & data | **Memory** | What AI agents remember about you. See [Profile: Memory](../../os/profile/memory.md) and [Memory](#memory) | Memory is on for your organization |
 | AI & data | **History** | Your conversations with AI agents. See [Profile: History](../../os/profile/history.md) | Always |
 | AI & data | **Usage** | Your AI usage. See [Usage](#usage) | Not shown to watchers |
@@ -83,6 +83,17 @@ The **Memory** tab's switches and list are described in [Profile: Memory](../../
 You can switch any single chat into Incognito from the chat header.
 
 An agent or your organization can override this setting for specific conversations. If the organization turns off **Allow users to control chat privacy** in [Advanced](../organization-settings/advanced.md), every chat is logged.
+
+#### Purchases
+![The profile dialog on Purchases, with a search box, All Statuses and All Types filters, and one card: AI for Education, Course, One-time purchase at $49.99, Active](../images/profile/profile_purchases.webp)
+
+**Purchases** lists what you have bought, such as a [course](../catalog/course-about.md#buying-a-course). Click a card to see its status, plan, price, and date.
+
+![The details of a purchase: status Active, plan One-time purchase at $49.99, type Course, and the Purchased On date](../images/profile/profile_purchase_detail.webp)
+
+- A **one-time purchase** has nothing to renew or cancel.
+- A **monthly or yearly plan** shows when it renews. To cancel it, type "cancel" to confirm and click **Cancel**. Then click **Open Stripe Portal** and finish there. You keep access until the end of the period you paid for.
+- **Legacy** marks something you could already use before it went on sale. You keep it for free.
 
 #### Saving
 The Basic and Social tabs save with **Save Changes**; **Cancel** discards your edits.

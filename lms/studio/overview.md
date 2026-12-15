@@ -57,7 +57,7 @@ A course opens with a breadcrumb (**Studio** › the course name), a **View Cour
 | Insights | **Overview** | The course at a glance: enrolled learners, course team, cohorts, and graded subsections |
 | Insights | **Analytics** | See [Analytics](../course-administration/analytics.md). Shown with analytics access |
 | Course | **Settings** | See [Settings](../course-administration/settings.md) |
-| Course | **Monetization** | Pricing for the course. Shown when your organization sells access |
+| Course | **Monetization** | Sell access to the course. See [Monetization](../course-administration/monetization.md). Shown when your organization can sell courses and you have permission to sell |
 
 The Learners, Insights, and Settings sections are the same tools the course's [Administration tab](../course-administration/overview.md) holds, here beside the course's details and outline.
 

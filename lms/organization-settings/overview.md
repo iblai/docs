@@ -40,7 +40,7 @@ There are two ways in:
 | Integrations | **Secrets** | LLM keys, service keys, and environment variables | [Secrets and Network](secrets-and-network.md) · [LLM Integrations](../../os/organization-settings/integrations-llms.md) |
 | Integrations | **Network** | The networks available to agents' virtual machines. Avatar menu only | [Secrets and Network](secrets-and-network.md#network) · [Virtual Machine](../../os/organization-settings/virtual-machine.md) |
 | Finance | **Billing** | Credits and spending limits. Avatar menu only | [Billing](billing.md) · [OS Billing](../../os/organization-settings/billing.md) |
-| Finance | **Monetization** | Paywalls, pricing, and revenue. When the organization sells access | [Monetization](../../os/organization-settings/monetization.md) |
+| Finance | **Monetization** | Paywalls, pricing, and revenue. When the organization sells access | [Monetization](#monetization) · [OS Monetization](../../os/organization-settings/monetization.md) · [Sell a course](../course-administration/monetization.md) |
 | AI & data | **Memory** | Users' global memories and per-agent memories. Avatar menu only | [Memory](../../os/organization-settings/memory.md) |
 | System | **Advanced** | Organization-wide feature switches and integrations | [Advanced](advanced.md) · [OS Advanced](../../os/organization-settings/advanced.md) |
 
@@ -77,6 +77,16 @@ With no onboarding agent, new users skip onboarding entirely. What new users see
 
 #### Apps
 **Apps** lists your deployed apps, with their addresses, domains, and builds. Apps you deploy appear here. To point a domain you own at one of them, use **Domains** in [Advanced](advanced.md).
+
+#### Monetization
+![The Monetization area with Stripe marked Configured and a Stripe Dashboard button, a Sales Overview with Total Revenue $75.00, Total Sales 2, Active Paywalls 1, and Total Subscribers 7, the Configure item for sale search, and AI for Education under Configured Items](../images/organization-settings/monetization.webp)
+
+**Monetization** shows everything the organization sells in one place.
+
+- **Stripe** is the account that receives the payments. **Stripe Dashboard** opens it, with your payments and payouts. Only the organization's owner sees this card.
+- **Sales Overview** gives all-time totals. Only administrators see it. [Analytics: Monetization](../analytics/monetization.md#revenue-cards) explains each number and lists the buyers.
+- **Configure item for sale** finds a course, program, or agent to sell. Click **+** to sell something that isn't in the list.
+- **Configured Items** lists what you have set up. Click an item to change its price and settings; they are the same as in the course's own [Monetization section](../course-administration/monetization.md).
 
 #### LMS settings in Advanced
 Several LMS behaviors described in these docs are organization settings, for example:
