@@ -1,14 +1,14 @@
 # Agent Settings: Grader
 
-![Grader panel on the Grading setup sub-tab, showing the grading toggle in its helper banner, the Grading setup and Rubric sub-tabs, the What gets graded and Feedback shared with the person selectors, the grading instructions textarea, and a Save button](../images/agent-settings/agent_settings_grader_setup.webp)
+![Grader panel on the Grading Setup sub-tab, showing the grading switch in its helper banner, the Lesson Completion switch below it, the Grading Setup, Rubric, and Results sub-tabs, the What Gets Graded and Feedback Shared with the Person selectors, the grading instructions, and a Save button](../images/agent-settings/agent_settings_grader_setup.webp)
 
 ## Overview
 
 The Grader panel is where you set up how an agent grades work against a rubric you define. The panel header reads "Grader" with the subtitle "Set up how your agent grades work against a rubric you define," and a helper banner explains: "Let your agent grade work. When this is on, the agent scores what people submit against the rubric you set up below and shares the result as feedback — great for essays, projects, and practice exercises."
 
-Grading is split across three sub-tabs. **Grading setup** decides *what* the agent grades and how much of the result it shares back. **Rubric** decides *how* it is scored: a table of criteria, each worth a number of points, with the overall score reported as points earned out of the total. **Results** is the record of every grade the agent has issued, where a human can override a score — and the correction is pushed back to the LMS the grade came from.
+Grading is split across three sub-tabs. **Grading Setup** decides *what* the agent grades and how much of the result it shares back. **Rubric** decides *how* it is scored: a table of criteria, each worth a number of points, with the overall score reported as points earned out of the total. **Results** is the record of every grade the agent has issued, where a human can override a score — and the correction is pushed back to the LMS the grade came from.
 
-Grading only runs when all three pieces are in place — the **Grading** tool is attached to the agent, a grading setup has been saved, and the rubric has at least one criterion. Until then the panel shows an amber warning naming what is still missing.
+Grading can be turned on only once a grading setup has been saved and the rubric has at least one criterion. To use it in a course, see [Create an Assessment](../../lms/studio/create-assessment.md), which goes from the agent to the finished course unit.
 
 To reach this screen, open the **Edit Agent** modal, keep the **Setup** tab group selected, and click **Grader** in the left sidebar. The panel is permission-gated per sub-tab: only the views your role permits render, the default sub-tab is the first one you can see, and a user with no viewable sub-tab gets a "No access to grading settings" notice instead.
 
@@ -18,45 +18,48 @@ To reach this screen, open the **Edit Agent** modal, keep the **Setup** tab grou
 
 ## Panel Reference
 
-#### Grading toggle
-The switch in the helper banner attaches or detaches the **Grading** tool on the agent — it is the single activation control. While it is off, both sub-tabs are hidden and the panel shows a hint instead. Turning it off does **not** discard anything: the grading setup and the rubric are kept, so re-enabling grading restores the configuration you already built.
+#### Grading switch
+The switch in the helper banner turns grading on or off for the agent. It stays locked until the rubric has a criterion, with the hint "Add at least one rubric criterion first, then turn Grading on." Turning it off does **not** discard anything: the grading setup and the rubric are kept for next time. It applies to new chats from then on.
 
-#### Grading setup / Rubric / Results sub-tabs
-Three sub-tabs organize the panel. **Grading setup** holds the three configuration fields; **Rubric** holds the criteria table; **Results** lists the grades already issued. The rubric shows a hint to save the setup first until a grading configuration exists.
+#### Lesson Completion switch
+"Let your agent mark a lesson as complete once the user finishes it." It works in new chats with signed-in users, when the agent is added to a course lesson.
 
-#### What gets graded
-A dropdown with two options. **A submission** grades a piece of work the person hands in, like an essay or an answer. **The conversation** grades how the whole conversation went.
+#### Grading Setup / Rubric / Results sub-tabs
+Three sub-tabs organize the panel. **Grading Setup** holds the three configuration fields; **Rubric** holds the criteria table; **Results** lists the grades already issued. The rubric shows a hint to save the setup first until a grading configuration exists.
 
-#### Feedback shared with the person
-A dropdown controlling how much detail the person receives: **Overall feedback only**, **Feedback per criterion**, or **Overall + per criterion**. The overall score is always calculated — this setting only governs how much of it is shared back.
+#### What Gets Graded
+A dropdown with two options. **A Submission** grades a piece of work the person hands in, like an essay or an answer. **The Conversation** grades how the whole conversation went.
 
-#### Grading instructions
+#### Feedback Shared with the Person
+A dropdown controlling how much detail the person receives: **Overall Feedback Only**, **Feedback per Criterion**, or **Overall + per Criterion**. The overall score is always calculated — this setting only governs how much of it is shared back.
+
+#### Grading Instructions
 A required textarea holding the context the agent uses every time it grades. This is where calibration lives: the audience and grade level, how strictly to weigh mistakes, what earns full credit, and what to do when a score is borderline.
 
 #### Save
 Enabled once the grading instructions are non-empty and something on the form has changed. The first save creates the grading configuration; later saves update it.
 
 #### Rubric table
-Each row is one thing the agent looks for and how many points it is worth, with **Name**, **Criteria**, and **Points** columns and a per-row actions menu. A footer reports "Total possible points: N" and "Overall score = points earned ÷ N."
+Each row is one thing the agent looks for and how many points it is worth, with **Name**, **Criteria**, and **Points** columns and a per-row actions menu. A footer reports "Total Possible Points: N" and "Overall score = points earned ÷ N."
 
-![Rubric sub-tab showing a criteria table with Name, Criteria, and Points columns, an Add criterion button, and a footer with the total possible points and the overall-score formula](../images/agent-settings/agent_settings_grader_rubric.webp)
+![Rubric sub-tab showing a criteria table with Name, Criteria, and Points columns, an Add Criterion button, and a footer with the total possible points and the overall-score formula](../images/agent-settings/agent_settings_grader_rubric.webp)
 
 #### Criterion actions menu
 The `⋯` menu on each rubric row offers **Edit** and **Delete**.
 
 ![Per-row actions menu on a rubric criterion, offering Edit and Delete](../images/agent-settings/agent_settings_grader_rubric_actions.webp)
 
-#### Add / Edit criterion
+#### Add / Edit Criterion
 A modal with three fields: **Name** (required — a short label such as "Clarity"), **Criteria** (required — what earns the points), and **Points** (a positive number).
 
-![Add criterion modal with Name, Criteria, and Points fields](../images/agent-settings/agent_settings_grader_criterion_add.webp)
+![Add Criterion modal with Name, Criteria, and Points fields](../images/agent-settings/agent_settings_grader_criterion_add.webp)
 
-![Edit criterion modal pre-filled with an existing criterion's name, description, and points](../images/agent-settings/agent_settings_grader_criterion_edit.webp)
+![Edit Criterion modal pre-filled with an existing criterion's name, description, and points](../images/agent-settings/agent_settings_grader_criterion_edit.webp)
 
-#### Delete criterion
+#### Delete Criterion
 A confirmation modal shown before a criterion is removed. The last remaining criterion cannot be deleted while grading is set up — add a replacement first, since a rubric with no criteria would leave grading misconfigured.
 
-![Delete criterion confirmation modal](../images/agent-settings/agent_settings_grader_criterion_delete.webp)
+![Delete Criterion confirmation modal](../images/agent-settings/agent_settings_grader_criterion_delete.webp)
 
 #### Grade results table
 The **Results** sub-tab lists every grade this agent has issued, ten rows to a page, under the heading "Grade Results" and the line "Every grade this agent has issued. Override a score to correct it — the change is pushed back to the LMS the grade came from." Columns are **Learner** (email), **Score** (the effective score as a percent), **Status**, **Override**, and **Graded** (time-ago), with an **Override** button on each row.
@@ -75,31 +78,31 @@ Opened by a row's **Override** button. The top block restates the **Learner**, t
 
 ## How to Use
 
-#### Step 1: Turn grading on
-Open the **Edit Agent** modal, keep **Setup** selected, click **Grader** in the sidebar, and switch the toggle in the helper banner on. This attaches the **Grading** tool to the agent — the same state you would see in the Tools panel — and reveals the two sub-tabs.
+#### Step 1: Choose what gets graded
+Open the **Edit Agent** modal, keep **Setup** selected, and click **Grader** in the sidebar. On the **Grading Setup** sub-tab, pick **A Submission** if the agent should score work the person hands in, or **The Conversation** if it should judge how the exchange went overall.
 
-#### Step 2: Choose what gets graded
-On the **Grading setup** sub-tab, pick **A submission** if the agent should score work the person hands in, or **The conversation** if it should judge how the exchange went overall.
+#### Step 2: Decide how much feedback to share
+Set **Feedback Shared with the Person**. Start with **Overall Feedback Only** for a light touch, or **Overall + per Criterion** when the person should see exactly where each point went.
 
-#### Step 3: Decide how much feedback to share
-Set **Feedback shared with the person**. Start with **Overall feedback only** for a light touch, or **Overall + per criterion** when the person should see exactly where each point went.
+#### Step 3: Write the grading instructions
+Fill in the required **Grading Instructions**. Be explicit about the audience, the calibration you want, and how to resolve borderline scores — this text is sent with every grading run. Then **Save** to create the configuration.
 
-#### Step 4: Write the grading instructions
-Fill in the required **Grading instructions**. Be explicit about the audience, the calibration you want, and how to resolve borderline scores — this text is sent with every grading run. Then **Save** to create the configuration.
+#### Step 4: Build the rubric
+Switch to the **Rubric** sub-tab and use **Add Criterion** to add each thing the agent should look for, with a description of what earns the points and a point value. The footer keeps a running total, and the overall score is points earned divided by that total. If the sub-tab still asks you to save the grading setup first, refresh the page.
 
-#### Step 5: Build the rubric
-Switch to the **Rubric** sub-tab and use **Add criterion** to add each thing the agent should look for, with a description of what earns the points and a point value. The footer keeps a running total, and the overall score is points earned divided by that total.
+#### Step 5: Turn grading on
+Switch on grading in the helper banner. If the agent is used in a course, switch on **Lesson Completion** as well, so it can mark the lesson complete. Both apply to new chats.
 
-#### Step 6: Confirm nothing is missing
-If the amber misconfiguration warning is still showing, grading is on but either the setup has not been saved or the rubric is empty. Grading runs only once the tool is attached, the setup is saved, and at least one criterion exists.
+#### Step 6: Say when to grade
+In the agent's [Prompts](prompt.md), add to the system prompt when the agent should grade, for example "When the learner has answered all three questions, grade the conversation right away."
 
 #### Step 7: Review grades and override where needed
 Once the agent has graded something, open the **Results** sub-tab to see every grade it has issued. Narrow the list with the learner search, the status select, or the date range, then click **Override** on a row to correct it: enter the points you want the learner to receive, add a short explanation, and save. The corrected score is sent back to the LMS the grade came from, and **Clear** on a later visit restores the AI score.
 
 ## Behavior Notes
 
-- **The toggle is a tool attachment.** Turning grading on adds the **Grading** tool to the agent; turning it off removes it. If the Grading tool is not available in your organization's tool catalogue, enabling the toggle reports an error.
-- **Your configuration survives a disable.** Detaching the tool deliberately leaves the grading setup and rubric intact, so rubric work is never lost across a disable/re-enable cycle. Re-attaching the tool provisions the configuration record again.
+- **Grading needs a setup and a rubric.** If grading is on while either one is missing, the panel shows an amber warning and the agent cannot answer anyone until you complete it or turn grading off.
+- **Your configuration survives turning grading off.** The grading setup and the rubric are kept, so rubric work is never lost.
 - **An empty first run is normal.** On a brand-new agent there is no grading configuration yet; the panel treats that as the first-run state, not an error, and the first save creates it.
 - **Grading is scored out of the rubric total.** The overall score is always points earned ÷ total possible points, regardless of the feedback setting.
 - **An override is the human's final word, and it travels.** Overriding a result replaces the AI score for that learner and pushes the corrected score back to the LMS the grade came from. Clearing the override restores the AI score.

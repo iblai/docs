@@ -44,8 +44,8 @@ The expand icon in the top bar makes the agent fill the screen. Click the round 
 #### Media
 When the current unit contains PDFs, videos, or other media, a **Media** button in the top bar lists them. Choose one to preview it without leaving the chat.
 
-#### Learn / Assess switch
-On units that include an AI assessment, a **Learn** / **Assess** switch appears in the top bar. **Learn** keeps the conversational tutor; **Assess** replaces the chat with the unit's own assessment so you can be quizzed on what you covered. The first time you see it, a hint titled "Two ways to learn" explains the switch.
+#### Assessment units
+Some units are [assessments](../studio/create-assessment.md). When you open one, a notice reads "Switched to assessment mode" and the tab shows the unit's own assessment agent instead of the course's tutor. Answer its questions, and it shows your score and feedback in the chat. The unit then gets its check in the outline.
 
 #### Unit completion
 In some courses the agent, rather than simply opening a unit, decides when you have completed it. The outline and your progress update when it does. This happens when the course has **Enable agent based completion** on; otherwise units complete on the default timer.

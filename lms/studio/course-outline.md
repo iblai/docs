@@ -29,7 +29,7 @@ A course is made of **sections**, each holding **subsections**, each holding **u
 #### Unit editor
 ![A unit open inside the embedded Studio: the breadcrumb How Generative AI Works › Core concepts, the unit title What makes AI generative? with a pencil and a gear, a text component with Edit and menu buttons showing the reading, and a Published and Live panel with the last published date, Staff and Learners visibility, a Hide from learners checkbox, Publish, Discard Changes, and Copy Unit](../images/studio/studio_unit.webp)
 
-Click a unit to open it. The breadcrumb leads back to its section and subsection. Each component has **Edit**, a **⋮** menu with its other actions, and a handle for reordering. **Add New Component** at the bottom adds a component, such as **Text**, **Problem**, or **Video**.
+Click a unit to open it. The breadcrumb leads back to its section and subsection. Each component has **Edit**, a **⋮** menu with its other actions, and a handle for reordering. **Add New Component** at the bottom adds a component, such as **Text**, **Problem**, or **Video**. To add an AI agent that grades the learner, see [Create an Assessment](create-assessment.md).
 
 The panel on the right shows the unit's state:
 

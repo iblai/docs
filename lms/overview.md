@@ -16,7 +16,7 @@ This documentation section covers every screen of the application: navigation an
 A searchable, filterable catalog of courses, programs, and pathways, with free, paid, and invitation-only enrollment. See [Discover](catalog/discover.md) and [Course Page](catalog/course-about.md).
 
 #### AI-Led Courses
-Courses can be taught by an AI tutor that knows the course and the unit you are on, teaches by conversation, and can decide when you have completed a unit. A **Learn / Assess** switch moves between the tutor and the unit's own assessment. See [Agent Tab](course/agent.md).
+Courses can be taught by an AI tutor that knows the course and the unit you are on, teaches by conversation, and can decide when you have completed a unit. On an assessment unit, an agent asks questions and grades the answers. See [Agent Tab](course/agent.md) and [Create an Assessment](studio/create-assessment.md).
 
 #### Course Player
 The course outline, progress and grade, unit-by-unit navigation, timed exams, dates, and discussions in one place. See [Course Player](course/layout.md).
@@ -60,7 +60,7 @@ Each organization has its own catalog, branding, and settings, with single sign-
 [Course Player](course/layout.md) · [Agent](course/agent.md) · [Course](course/course.md) · [Progress](course/progress.md) · [Dates](course/dates.md) · [Discussions](course/discussions.md) · [Learning Info](course/learning-info.md) · [Instructors](course/instructors.md) · [Bookmarks](course/bookmarks.md)
 
 #### Studio
-[Overview](studio/overview.md) · [Create Course](studio/create-course.md) · [Create Program](studio/create-program.md) · [Course Details](studio/course-details.md) · [Course Outline](studio/course-outline.md)
+[Overview](studio/overview.md) · [Create Course](studio/create-course.md) · [Create Program](studio/create-program.md) · [Course Details](studio/course-details.md) · [Course Outline](studio/course-outline.md) · [Create an Assessment](studio/create-assessment.md)
 
 #### Administration
 [Overview](course-administration/overview.md) · [Grades](course-administration/grades.md) · [Membership](course-administration/membership.md) · [Cohorts](course-administration/cohorts.md) · [Extensions](course-administration/extensions.md) · [Attempts](course-administration/attempts.md) · [Certificates](course-administration/certificates.md) · [Reports](course-administration/reports.md) · [Analytics](course-administration/analytics.md) · [Settings](course-administration/settings.md) · [Monetization](course-administration/monetization.md) · [Authoring](course-administration/authoring-proctoring.md)
