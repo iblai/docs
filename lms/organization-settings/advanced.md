@@ -26,7 +26,7 @@ Click **ⓘ** next to a setting for its description. How the shared Advanced scr
 | **Agent Voice Autoplay** | Lets the course agent's voice play automatically. See [agent-led courses](../course/agent.md) |
 | **Welcome Tagline** | The tagline in the [Home](../catalog/home.md) greeting banner |
 | **Dashboard Courses** | What the Home page shows: **Catalog**, **Enrolled**, or **Recommended** |
-| **Agent Based Completion** | Lets course units be completed based on the agent's recommendations |
+| **Agent Based Completion** | Lets course units be completed based on the agent's recommendations. Needed for [assessments](../studio/create-assessment.md) |
 | **Agent Based Completion Popup** | Shows a popup when the agent marks a unit complete |
 | **Onboarding** | How [onboarding](../getting-started/onboarding.md) is displayed, and its steps |
 | **Authentication Interface** | How the sign-in page looks |

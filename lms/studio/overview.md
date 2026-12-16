@@ -46,7 +46,7 @@ A course opens with a breadcrumb (**Studio** › the course name), a **View Cour
 | Group | Section | What it does |
 |---|---|---|
 | | **Details** | The course's settings, dates, marketing copy, images, outcomes, instructors, and agent options. See [Course Details](course-details.md) |
-| | **Outline** | Sections, subsections, units, and their content, in Studio's own editor. See [Course Outline](course-outline.md) |
+| | **Outline** | Sections, subsections, units, and their content, in Studio's own editor. See [Course Outline](course-outline.md) and [Create an Assessment](create-assessment.md) |
 | Learners | **Grades** | See [Grades](../course-administration/grades.md) |
 | Learners | **Membership** | See [Membership](../course-administration/membership.md) |
 | Learners | **Cohorts** | See [Cohorts](../course-administration/cohorts.md) |
