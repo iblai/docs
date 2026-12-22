@@ -60,7 +60,7 @@ Each organization has its own catalog, branding, and settings, with single sign-
 [Course Player](course/layout.md) · [Agent](course/agent.md) · [Course](course/course.md) · [Progress](course/progress.md) · [Dates](course/dates.md) · [Discussions](course/discussions.md) · [Learning Info](course/learning-info.md) · [Instructors](course/instructors.md) · [Bookmarks](course/bookmarks.md)
 
 #### Studio
-[Overview](studio/overview.md) · [Create Course](studio/create-course.md) · [Create Program](studio/create-program.md) · [Course Details](studio/course-details.md) · [Course Outline](studio/course-outline.md)
+[Overview](studio/overview.md) · [Create Course](studio/create-course.md) · [Create Program](studio/create-program.md) · [Course Details](studio/course-details.md) · [Course Outline](studio/course-outline.md) · [Agent-Graded Assessments](studio/assessments.md)
 
 #### Administration
 [Overview](course-administration/overview.md) · [Grades](course-administration/grades.md) · [Membership](course-administration/membership.md) · [Cohorts](course-administration/cohorts.md) · [Extensions](course-administration/extensions.md) · [Attempts](course-administration/attempts.md) · [Certificates](course-administration/certificates.md) · [Reports](course-administration/reports.md) · [Analytics](course-administration/analytics.md) · [Settings](course-administration/settings.md) · [Monetization](course-administration/monetization.md) · [Authoring](course-administration/authoring-proctoring.md)

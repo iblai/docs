@@ -61,6 +61,13 @@ A course opens with a breadcrumb (**Studio** › the course name), a **View Cour
 
 The Learners, Insights, and Settings sections are the same tools the course's [Administration tab](../course-administration/overview.md) holds, here beside the course's details and outline.
 
+#### Deleting a course
+An organization admin can delete a course from its Studio page: open the course from Studio home, then select **Delete Course** at the top right. The dialog shows the course name and ID to check before you confirm with **Delete Course**.
+
+Deleting a course is permanent. Its content cannot be restored, and learners' enrollments, grades and certificates are left without a course. If learners have already used the course, archive it instead by setting a **Course End** date in the past on its [Details](course-details.md) page.
+
+Only admins of the organization that owns the course can delete it; other authors do not see the option. After deleting, you return to Studio home and the course leaves your lists straight away. Other people may still see it in the catalog until the catalog updates. If the course cannot be deleted, the dialog says why and nothing is deleted.
+
 ## How to Use
 
 #### Step 1: Find a course

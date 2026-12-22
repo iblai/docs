@@ -43,6 +43,9 @@ Studio saves each change as you make it. Learners see new and changed content on
 #### Grading
 Mark a subsection as graded from **⋮** › **Configure** by choosing an assignment type, such as Homework or Final Exam. The outline then shows the assignment type on the subsection's row. The assignment types, their weights, and the pass mark come from the course's grading policy. Learners see their scores on [Progress](../course/progress.md), and course staff on [Grades](../course-administration/grades.md).
 
+#### Assessments
+To add a unit where an AI agent asks questions and grades the answers, see [Agent-Graded Assessments](assessments.md).
+
 #### If Studio does not load
 The outline shows a spinner while it signs you in. If the sign-in fails, it reads "We couldn't sign you into Studio here. Please reload the page to try again."
 
