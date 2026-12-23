@@ -72,8 +72,12 @@ curl -X PUT \
   (`/iblai-api-rbac` `llm-access`), which limits the models users who are not
   admins can pick in the chat.
 - Gateway rule: of the gateways that serve the model, the org's own key first,
-  then ibl.ai's key if the org may borrow it. Credential names are in
-  `/iblai-api-integration`.
+  then ibl.ai's key if the org may borrow it. Among the keys of one level,
+  gateways that serve several authors come before an author's own API: the
+  ibl.ai key (OpenRouter), then Vertex, Azure AI Foundry, Bedrock, NVIDIA and
+  Groq, then OpenAI, Gemini, Anthropic, xAI, DeepSeek and Perplexity. So an org
+  holding both a `google` and an `anthropic` key has Claude served on Vertex.
+  Credential names are in `/iblai-api-integration`.
 - Selection persists through the shared `settings/` endpoint, so it sits
   alongside the other configuration fields on the same agent.
 - Which models users may pick when in-chat model change is on is an

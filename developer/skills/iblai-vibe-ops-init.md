@@ -16,6 +16,7 @@ to use, how to add features, and what patterns to follow.
 3. If it exists, **merge** the ibl.ai section into it (do not overwrite
    existing content)
 4. If it does not exist, **create** it with the full ibl.ai guidance below
+5. For a new project, build it with Spec Kit (Step 6)
 
 ## Step -1: The first conversation
 
@@ -237,8 +238,9 @@ can skip `/iblai-vibe-auth`, `/iblai-vibe-navbar`, `/iblai-vibe-profile`,
 `/iblai-vibe-account`, `/iblai-vibe-notification`, `/iblai-vibe-agent-search`,
 `/iblai-vibe-admin`, `/iblai-vibe-user-metadata`, `/iblai-vibe-org-metadata`,
 `/iblai-vibe-agent-create`, `/iblai-vibe-analytics`, and `/iblai-vibe-api` --
-those are wired. Next steps to offer: `pnpm dev` → sign in → `/setup`; then
-`/iblai-vibe-ops-deploy` for a URL and `/iblai-vibe-ops-build` for
+those are wired. Next steps to offer: a preview you start for them (`pnpm dev`
+in the background, then the URL it prints) where they sign in and land on
+`/setup`; then `/iblai-vibe-ops-deploy` for a URL and `/iblai-vibe-ops-build` for
 macOS/Windows/iOS/Android.
 
 **Skip the offer entirely if:**
@@ -359,6 +361,7 @@ components), the wiring in BRAND.md.
 | `app/(app)/admin/**` | Admin mode only: users (+ invites), analytics tabs, billing, memory, organization (+ `OrgSettingsForm`) |
 | `app/setup/` | First-run: name the app, pick/create the agent → org metadata. Admins only; no navbar. |
 | `app/api/admin/**` | Server routes: `requireAdmin` (forwarded session token → `token/verify/`) then `Api-Token` calls |
+| `app/api/html-preview/route.ts`, `lib/iblai/html-preview-frame.ts` | The page the chat's canvas runs an agent's HTML files in, and where it is registered (the providers' first import); see `/iblai-vibe-agent-canvas` |
 | `lib/iblai/config.ts` | Env accessors; `apiKey()` is server-only |
 | `lib/iblai/tenant.ts` | `resolveAppTenant()`, `readTenants()`, `isTenantAdmin()` (not the SDK's `useIsAdmin`) |
 | `lib/iblai/admin-mode.tsx` | `AdminModeProvider` / `useAdminMode` — the User/Admin view |
@@ -381,6 +384,9 @@ components), the wiring in BRAND.md.
   `useOrgSettings` / `mergeAppNamespace`; never a secret.
 - Admin UI gates on `useAdminMode().adminMode`; admin *writes* gate on the server.
 - No `output: 'export'` — the admin routes need a server.
+- `middleware.ts` never matches `api/html-preview`, and `lib/iblai/html-preview-frame.ts` stays the
+  providers' first import; otherwise the canvas shows an agent's HTML pages as code, in production
+  only (`next dev` hides it). Add CSP hosts to the existing `applyCsp` arrays; keep `STORAGE_HOSTS`.
 
 ## SDK Imports
 
@@ -464,3 +470,10 @@ After writing the file, tell the user:
 > Updated `CLAUDE.md` with ibl.ai platform guidance. Claude Code will now
 > prioritize ibl.ai SDK components over custom implementations and use the
 > correct skills when adding features.
+
+## Step 6: Build it with Spec Kit (new projects)
+
+After Step 0 for a new project, whether it copied the starter or the user skipped
+it, run `/iblai-vibe-spec-kit`: every new app is built from the user's description
+with GitHub Spec Kit, and has no opt-out. Skip it only when the host exports `IBLAI_PLATFORM_KEY` (the ibl.ai
+desktop app, whose Code mode keeps its own flow).

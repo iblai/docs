@@ -15,14 +15,17 @@ Limits** (a spend limit per user covering everything they spend across
 all agents, plus the **Default for New Users** each member who joins
 later gets).
 
-This is the org-wide counterpart of the per-agent Billing tab:
+It is where an admin lands in steps 6 to 8 of the credits journey
+(`/iblai-vibe-ecommerce`). This is the org-wide counterpart of the per-agent Billing tab:
 per-agent and per-user limits live in each agent's settings
 (`/iblai-vibe-agent-billing`); this surface holds the plan/credits
 management, the workspace-wide cap, and the cross-agent overview.
 
-![Billing — Credits](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/billing/iblai-vibe-billing/iblai-vibe-billing.png)
+![Billing, Credits tab: a new organization on Starter after its first top-up, with Auto Recharge on](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/billing/iblai-vibe-billing/iblai-vibe-billing.png)
 
-![Add Credits Modal](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/billing/iblai-vibe-billing/iblai-vibe-billing-add-credits.png)
+![Add Credits with a card on file](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/billing/iblai-vibe-billing/iblai-vibe-billing-add-credits.png)
+
+![Add Credits with no card yet: Continue opens Stripe's portal, the charge completes on return](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/billing/iblai-vibe-billing/iblai-vibe-billing-add-credits-no-card.png)
 
 ![Manage Usage (Auto Recharge) Modal](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/billing/iblai-vibe-billing/iblai-vibe-billing-manage-usage.png)
 
@@ -55,7 +58,7 @@ Two sibling surfaces overlap with this one — check before mounting:
 
 - Auth must be set up first (`/iblai-vibe-auth`)
 - MCP server + skills configured (`@iblai/mcp` in `.mcp.json`)
-- `@iblai/iblai-js@^2.85.1`: the User Limits tab is not in releases
+- `@iblai/iblai-js@^4.3.0`: the User Limits tab is not in releases
   before 2.62.3; the plan picker and Change Plan not before 2.73.0
 - The store carries the `subscription`, `topBanner` and `appleRestriction`
   slices and the app mounts `SubscriptionConfigProvider`
@@ -153,9 +156,10 @@ Import from `@iblai/iblai-js/web-containers`.
 
 ### Credits
 
-- **Plan card** — the plan's name as the backend reports it (**Trial** on
-  the main organization; **Free**, **Pro**, **Max**, **Ultra** from
-  `plan_name`) with a "Current" badge; trial end date or renewal date when
+- **Plan card** — the plan's name (**Trial** on the main organization;
+  **Starter** for the $0 `free` plan, then **Pro**, **Max**, **Ultra**: the
+  SDK's own names for those plan keys, `plan_name` for any other plan) with
+  a "Current" badge; trial end date or renewal date when
   `userActiveApp` carries a subscription. A trial gets a gradient
   **Upgrade** button that opens the plan picker (`UpgradePackageModal`:
   four cards, the bullets from the host's `planFeatures`, "contact our
@@ -165,7 +169,7 @@ Import from `@iblai/iblai-js/web-containers`.
   the subscription in place (`updated`): a dearer one starts a new period
   today and is charged at once (a full period less the unused part of the
   current one), a cheaper one takes its price from the next renewal. Only
-  Free waits for the end of the period (`scheduled`, with `effective_at`),
+  Starter waits for the end of the period (`scheduled`, with `effective_at`),
   and a plan with no subscription behind it opens its checkout (`checkout`).
   Both call `useStripeUpgrade` (`choosePlan` / `changePlan`).
 - **Credits card** — Available credits with the USD equivalent and
@@ -318,7 +322,7 @@ test titled `<ID> · …` in `e2e/journeys/`, listed in `e2e/coverage.json`;
   `@iblai/iblai-js/web-containers` (base bundle) — unlike the agent
   settings tabs, which come from `/next`.
 - **Plan gating**: a trial sees **Upgrade** (the plan picker) and no
-  Add Credits / Auto Recharge; every plan, Free included, sees **Add
+  Add Credits / Auto Recharge; every plan, Starter included, sees **Add
   Credits** (the portal step is folded into it when no card is on file),
   and the Auto Recharge section appears once a payment method exists.
   **Change Plan** shows only when the backend reports `plan_key`.
