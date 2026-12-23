@@ -88,6 +88,20 @@ platform's files apart and gives each platform its own engine ([network.md](/dev
 console hosted elsewhere (the pages-only build) each platform has its own server: the browser keeps
 its address per platform and names it in `x-ontology-server` beside the platform.
 
+A server that names its platform (`ONTOLOGY_PLATFORM`) takes the session there. After the sign-in and
+before anything else, `providers/platform-gate.tsx` asks `GET /api/host/platform` for the platform and
+ibl.ai for the person's platforms:
+
+- **They belong to it and are signed in to another**: the session is switched to it through
+  `/login/complete`, with no form shown.
+- **They do not belong to it**: they are signed out, as with Logout, and ibl.ai's form opens for the
+  served platform. This ends their ibl.ai session, so the other ibl.ai apps in that browser ask for
+  a sign-in too. The SDK would try to join them to the platform instead, so the gate comes first.
+- **A second switch is needed within a minute**: the console stops and says so instead of looping.
+
+The platform menu then lists that platform only. A server that names none, the pages-only build and
+demo mode follow the sign-in as before.
+
 ## 6. How this host checks a caller
 
 The host holds no ibl.ai secret. On every call it asks ibl.ai, with the caller's own credential
@@ -119,7 +133,8 @@ folder; a platform with none answers `503` “No engine is connected” ([networ
 - **Route handlers** (`/api/host/*`) take a session `Token` only, with `x-ontology-platform`, and
   only from an admin of that platform or a holder of the console grant there
   (`/custom/ontology/console/`). A session of another platform is refused. `GET /api/host/health`
-  takes no sign-in and answers `{ "ok": true }`.
+  takes no sign-in and answers `{ "ok": true }`. `GET /api/host/platform` takes none either and
+  answers `{ "platform": "<platform key>" }`, or `null` on a server that serves any.
 - **The gateway** (`/<platform>/<slug>/mcp`, and under `/iblai` on the server's second address)
   answers `401` without a usable credential and `403` when the credential reaches no toolset. What
   a grant reaches is in [guides/permissions.md](/developer/guides/ontology-permissions).
@@ -131,14 +146,15 @@ folder; a platform with none answers `503` “No engine is connected” ([networ
 Sign-in is wired with the iblai/base starter's provider chain (`/iblai-vibe-auth`), on the
 platform of the sign-in:
 
-| File                                                         | Role                                                                                                                                                                             |
-| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `providers/iblai-providers.tsx`                              | `initializeDataLayer` → Redux store → `AuthProvider` → `TenantProvider`. Redirects to the auth app when there is no valid session; persists re-minted tokens on platform switch. |
-| `app/(auth)/sso-login-complete/page.tsx`                     | The SDK `SsoLogin` callback. Lives outside the providers so it can store the tokens before `AuthProvider` checks them.                                                           |
-| `lib/iblai/config.ts`                                        | Service URLs. Defaults to the hosted platform; `NEXT_PUBLIC_API_BASE_URL` / `NEXT_PUBLIC_AUTH_URL` point it elsewhere (e.g. `https://ext.ibl.ai`).                               |
-| `lib/iblai/auth-utils.ts`, `tenant.ts`, `storage-service.ts` | Redirect to the auth app, logout, the platform of the sign-in (`current_tenant` / `tenant`), the storage adapter the SDK expects.                                                |
-| `lib/iblai/session.tsx`                                      | Reads the stored session (user, email, tenants, `is_admin`) for the shell. Holds the User/Admin switch state. Stores nothing.                                                    |
-| `store/iblai-store.ts`                                       | The SDK's RTK Query slices.                                                                                                                                                      |
+| File                                                         | Role                                                                                                                                                                                              |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `providers/iblai-providers.tsx`                              | `initializeDataLayer` → Redux store → `AuthProvider` → `PlatformGate` → `TenantProvider`. Redirects to the auth app when there is no valid session; persists re-minted tokens on platform switch. |
+| `providers/platform-gate.tsx`                                | Switches the session to the server's `ONTOLOGY_PLATFORM`, or signs out a person who does not belong to it (section 5).                                                                            |
+| `app/(auth)/sso-login-complete/page.tsx`                     | The SDK `SsoLogin` callback. Lives outside the providers so it can store the tokens before `AuthProvider` checks them.                                                                            |
+| `lib/iblai/config.ts`                                        | Service URLs. Defaults to the hosted platform; `NEXT_PUBLIC_API_BASE_URL` / `NEXT_PUBLIC_AUTH_URL` point it elsewhere (e.g. `https://ext.ibl.ai`).                                                |
+| `lib/iblai/auth-utils.ts`, `tenant.ts`, `storage-service.ts` | Redirect to the auth app, logout, the platform of the sign-in (`current_tenant` / `tenant`), the storage adapter the SDK expects.                                                                 |
+| `lib/iblai/session.tsx`                                      | Reads the stored session (user, email, tenants, `is_admin`) for the shell. Holds the User/Admin switch state. Stores nothing.                                                                     |
+| `store/iblai-store.ts`                                       | The SDK's RTK Query slices.                                                                                                                                                                       |
 
 Configuration (`.env.local`, not committed; template in `.env.example`):
 
