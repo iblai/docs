@@ -172,13 +172,15 @@ published.
 
 ### Outbound from the host
 
-| To                                               | Port                                                                                          | Purpose                                                                    | Required by                                                                                                                                       |
-| ------------------------------------------------ | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ext.ibl.ai` → 129.80.99.227                     | 443                                                                                           | what a caller's credential is granted, checked on every call               | the server half's route handlers and gateway, at `ONTOLOGY_DM_URL` (else the build's `NEXT_PUBLIC_API_BASE_URL`)                                  |
-| data source hosts                                | per engine (5432 PostgreSQL, 3306 MySQL, 443 Snowflake and HTTP APIs, ClickHouse's HTTP port) | schema reads, profiling, serving tools, fetching an API's OpenAPI document | auto-ontology, Toolbox, the server half (Fetch Spec)                                                                                              |
-| `OPENAI_API_BASE_URL` (default `api.openai.com`) | 443                                                                                           | naming terms, resolving joins, embeddings, answering questions             | the console's model route, for the engine, and only with `OPENAI_API_KEY` set. Without it nothing goes out and the engine needs no model endpoint |
-| the certificate authority                        | 443                                                                                           | obtaining and renewing the server's certificate                            | Caddy, on a client's server                                                                                                                       |
-| DNS, NTP, internal CA / OS updates               | 53, 123, 443                                                                                  | hygiene                                                                    | host                                                                                                                                              |
+| To                                                                                                                                                                      | Port                                                                                          | Purpose                                                                                                                         | Required by                                                                                                                                       |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ext.ibl.ai` → 129.80.99.227                                                                                                                                            | 443                                                                                           | who a caller is and what they may reach, checked on every call                                                                  | the server half's route handlers and gateway, at `ONTOLOGY_DM_URL` (else the build's `NEXT_PUBLIC_API_BASE_URL`)                                  |
+| data source hosts                                                                                                                                                       | per engine (5432 PostgreSQL, 3306 MySQL, 443 Snowflake and HTTP APIs, ClickHouse's HTTP port) | schema reads, profiling, serving tools, fetching an API's OpenAPI or Discovery document, signing in at an OAuth API's token URL | auto-ontology, Toolbox, the server half (Fetch Spec and OAuth sign-in)                                                                            |
+| `login.microsoftonline.com`, `graph.microsoft.com`                                                                                                                      | 443                                                                                           | the Microsoft ready-made systems: signing in, and their tools' calls                                                            | the server half (sign-in) and Toolbox; only with one of these systems added                                                                       |
+| `oauth2.googleapis.com`, `gmail.googleapis.com`, `www.googleapis.com` (Drive and Calendar), `classroom.googleapis.com`, `sheets.googleapis.com`, `admin.googleapis.com` | 443                                                                                           | the Google ready-made systems: signing in, and their tools' calls                                                               | the server half (sign-in) and Toolbox; only with one of these systems added                                                                       |
+| `OPENAI_API_BASE_URL` (default `api.openai.com`)                                                                                                                        | 443                                                                                           | naming terms, resolving joins, embeddings, answering questions                                                                  | the console's model route, for the engine, and only with `OPENAI_API_KEY` set. Without it nothing goes out and the engine needs no model endpoint |
+| the certificate authority                                                                                                                                               | 443                                                                                           | obtaining and renewing the server's certificate                                                                                 | Caddy, on a client's server                                                                                                                       |
+| DNS, NTP, internal CA / OS updates                                                                                                                                      | 53, 123, 443                                                                                  | hygiene                                                                                                                         | host                                                                                                                                              |
 
 When a client's server is installed or upgraded: GitHub (this repository), `mise.run`, `jdx.dev`
 and `nodejs.org` (mise, and the Node it installs), the npm registry (`pnpm install` brings
@@ -222,7 +224,7 @@ by IP at the firewall; re-check the IP when ibl.ai announces changes.
 | auto-ontology       | the client's server, as NVIDIA's own images; or beside one host                            | web app on 127.0.0.1:3100, its API on 3001, ingestion on 3002, Postgres on 5434 | its Postgres + pgvector volume (`postgres_data`)                                                                                    |
 | Toolbox             | host, one process per server                                                               | 127.0.0.1, a free port recorded in `servers/<slug>/flags.json`                  | `servers/<slug>/{tools.yaml, flags.json, revisions/, pid, toolbox.log}`, per platform                                               |
 | Generated secrets   | the client's server                                                                        | —                                                                               | the `secrets` volume, written once: `db-password`, `auth-secret`, `admin-password`, `model-key`                                     |
-| Secrets for serving | host                                                                                       | —                                                                               | the platform's `env`, mode 0600: database passwords and API keys                                                                    |
+| Secrets for serving | host                                                                                       | —                                                                               | the platform's `env`, mode 0600: database passwords, API keys and OAuth secrets                                                     |
 | TLS proxy           | host                                                                                       | 0.0.0.0:443 (and :80 for Caddy)                                                 | Caddy's certificate, obtained automatically, in the `certificates` volume; on one host on a VPN, a certificate from the internal CA |
 
 `ONTOLOGY_HOME` defaults to `.ontology` in the console's directory. On a client's server it is
@@ -234,7 +236,8 @@ $ONTOLOGY_HOME/
   engine-key                      mode 0600: the key the server made for its own engine
   platforms/<platform>/
     engine.json                   a server without AO_URL: this platform's engine, {"url", "key"}
-    env                           mode 0600: database passwords and API keys the runtime reads
+    env                           mode 0600: database passwords and API keys the runtime reads,
+                                  and the OAuth secrets the gateway alone reads
     apis.yaml, actions.yaml
     servers/<slug>/               tools.yaml, flags.json, revisions/, pid, toolbox.log, gateway.log
 ```
@@ -246,13 +249,13 @@ platforms can each have a server named `advising`.
 
 - Staff in the console: ibl.ai session tokens from `login` (see [auth.md](/developer/guides/ontology-auth)). The browser
   sends them to ibl.ai directly and to the console's route handlers, with the platform as
-  `x-ontology-platform`; the handlers ask ibl.ai what they are granted on that platform. On a
+  `x-ontology-platform`; the handlers ask ibl.ai what they may reach on that platform. On a
   client's server the token reaches one place besides ibl.ai: the platform's own server. On a
   console hosted elsewhere the calls are forwarded with the same token, so it also passes through
   the hosted console.
 - ibl.ai agents calling a server: the API key stored in the MCP server registered for that agent on
-  ibl.ai, sent as `Authorization: Api-Token …`. It must belong to the platform in the server's
-  address.
+  ibl.ai, sent as `Authorization: Api-Token …`, with the agent's toolsets as `x-ontology-toolsets`. It
+  must belong to the platform in the server's address.
 - People using Claude, Codex or Cursor: an API key issued from the console, as `Api-Token` or
   `Bearer`. When the server declares an OIDC auth service, the ID token rides along and Toolbox
   verifies it.
@@ -271,9 +274,10 @@ platforms can each have a server named `advising`.
   API on that machine, which a server with a public host name refuses, and any
   `http://localhost:<port>` origin.
 - Each `$ONTOLOGY_HOME/platforms/<platform>/env` holds database passwords and API keys, mode 0600,
-  owned by the user the server half runs as. The engine can keep its own connection credentials in
-  Vault if you already run one. Database passwords stay on the platform's server; a console hosted
-  elsewhere holds none.
+  owned by the user the server half runs as. An OAuth API's client secret and refresh token are in
+  it too and are not handed to the runtime; its access token is kept in memory, never in a file.
+  The engine can keep its own connection credentials in Vault if you already run one. Database
+  passwords stay on the platform's server; a console hosted elsewhere holds none.
 - The four generated secrets are in the `secrets` volume, never in `compose.yaml` or a `.env`, and
   the server's engine key is in `$ONTOLOGY_HOME/engine-key`. `OPENAI_API_KEY`, when set, is the
   one secret the operator supplies: keep the file that holds it closed to other users (mode 600,

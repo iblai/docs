@@ -3,10 +3,10 @@
 > Mirrored from [`iblai/ontology`](https://github.com/iblai/ontology) · [`docs/auth.md`](https://github.com/iblai/ontology/blob/main/docs/auth.md). This page is generated — edit it in the repository, not here.
 
 The console issues no tokens and keeps no sessions. It reuses the ibl.ai sign-in that os.ibl.ai
-uses, with the same storage keys, the same header schemes and the same refresh path, so a person
-signed in to the OS is signed in here. This is the model, taken from `github.com/iblai/os`
-(`providers/index.tsx`, `features/utils.ts`, `lib/token-refresh.ts`, `lib/auth-storage.ts`,
-`app/sso-login/page.tsx`).
+uses, with the same storage keys and the same header schemes, so a person signed in to the OS is
+signed in here. This is the model, taken from `github.com/iblai/os` (`providers/index.tsx`,
+`features/utils.ts`, `lib/auth-storage.ts`, `app/sso-login/page.tsx`). An ended session is the one
+difference: the OS renews it, the console signs out (section 4).
 
 ## 1. Sign-in
 
@@ -29,7 +29,7 @@ The SDK's per-tab auth storage, mirrored by the app (`lib/auth-storage.ts`):
 | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
 | `axd_token`, `axd_token_expires`                         | token for the analytics/AXD service                                                                                              | short-lived; expiry stored as ISO date |
 | `dm_token`, `dm_token_expires`                           | token for the data-manager service (`…/dm/api/…`, which is where MCP servers, RBAC, api-tokens, org metadata and analytics live) | short-lived                            |
-| `edx_jwt_token`                                          | LMS JWT; **not used by this console** (no LMS calls)                                                                             | —                                      |
+| `edx_jwt_token`                                          | LMS JWT; **not used by this console**: its LMS calls go through the DM (section 3)                                               | —                                      |
 | `userData`, `user_metadata`                              | the signed-in user and their metadata                                                                                            | session                                |
 | `current_tenant`, `tenant`, `tenants`, `visiting_tenant` | the active platform (`current_tenant`, an object; `tenant`, its key), memberships                                                | session                                |
 
@@ -46,59 +46,93 @@ ibl.ai: that console, in passing, and the server. Neither stores it.
 
 From `features/utils.ts` in the OS:
 
-| Service                             | Header                               |
-| ----------------------------------- | ------------------------------------ |
-| DM (`config.dmUrl()`, `…/dm/api/…`) | `Authorization: Token <dm_token>`    |
-| AXD (`config.axdUrl()`)             | `Authorization: Token <axd_token>`   |
-| LMS (`config.lmsUrl()`)             | `Authorization: JWT <edx_jwt_token>` |
-| anything else                       | `Authorization: Token <dm_token>`    |
+| Service                                           | Header                             |
+| ------------------------------------------------- | ---------------------------------- |
+| DM (`config.dmUrl()`, `…/dm/api/…`)               | `Authorization: Token <dm_token>`  |
+| AXD (`config.axdUrl()`)                           | `Authorization: Token <axd_token>` |
+| LMS, through the DM's edX proxy (`…/dm/v1/lms/…`) | `Authorization: Token <dm_token>`  |
+| anything else                                     | `Authorization: Token <dm_token>`  |
 
 Two things follow for this console:
 
 - Every ibl.ai call the console makes (MCP servers, API keys, RBAC, agents) is a DM call, so the
-  browser sends `Token <dm_token>` to `https://ext.ibl.ai/dm/api/…`.
+  browser sends `Token <dm_token>` to `https://ext.ibl.ai/dm/api/…`. What the SDK sends to
+  the LMS, such as saving its Profile dialog, takes the DM's edX proxy, which needs DM 4.444.0 or
+  later.
 - The scheme is `Token`, not `Bearer`. The DM API answers `Bearer` with `401`. Platform API keys
   (the long-lived ones created under **API** or by the console) use a third scheme, `Api-Token`, and
   are what agents and CLIs present to the gateway. The DM endpoints that manage API keys accept
   only a session `Token`, never an `Api-Token`.
 
-## 4. Expiry, refresh, 401
+## 4. Expiry, 401
 
-- Before using a token the SDK checks `*_token_expires`. `hasNonExpiredAuthToken()` gates the first
-  render.
-- On expiry, or on any `401` from ibl.ai, the OS sends the browser to the auth app's
-  `/login/complete?redirect-to=<origin>&redirect-path=<current path>&tenant=<key>`
-  (`lib/token-refresh.ts`). The auth app re-mints the pair from its own first-party session and
-  returns the person to the same page with the session intact. If that session is gone it falls
-  through to `/login?logout=1` with the same return address: one sign-in, back where they were.
-- Embedded in an iframe (the OS inside another app) it instead posts `authExpired` to the host and
-  waits for a fresh payload (`axd_token`, `dm_token`, `tenant`), then replays the failed request.
-  The console is not embedded, so it uses the redirect path.
-- Logout: clear storage, redirect to `<auth>/logout?redirect-to=<origin>&tenant=<key>`.
+An ended session is signed out, as in the CRM, and never renewed. The browser goes to the auth app's
+`/login?app=custom&redirect-to=<origin>&tenant=<key>&logout=1`, which ends the person's ibl.ai session
+and always shows its form. Signing in brings them back to the same page. The other ibl.ai apps in that
+browser ask for a sign-in too, and what was typed on the page and not saved is lost.
+
+The console signs out when:
+
+- **A page opens and a stored `*_token_expires` has passed.**
+- **ibl.ai answers one of the SDK's calls `401`.**
+- **A call is refused and the session is what ended.** A `403` from ibl.ai, or a `401` or `403` from the
+  host, can be about a permission instead, so the console asks ibl.ai for one read that answers an
+  ended session `401`. On any other answer the refusal is shown as it came. ibl.ai still answers an
+  ended session `403` on some calls, such as credentials and search, and before DM 6.24.1 on most.
+
+A sign-out takes only the tokens out of storage, because a console hosted elsewhere keeps each
+platform's server address there. While another tab switches platform, which clears the session, the
+console waits and then opens again with the new one: a sign-out would end it.
+
+The OS inside an iframe asks its host for a fresh session instead. The console is not embedded.
+
+Logout: clear storage, redirect to `<auth>/logout?redirect-to=<origin>&tenant=<key>`.
 
 ## 5. Platform
 
 `current_tenant` selects the platform; the console keeps no platform of its own. Every DM call
 carries `platform_key=<platform key>` (query or body). The platform menu in our header lists the
-platforms the person belongs to and is the SDK's switch; switching re-mints tokens for the new
-platform through the same `/login/complete` path. Every call to the host carries the same
+platforms the person belongs to and is the SDK's switch; switching mints tokens for the new
+platform through the auth app's `/login/complete`. Every call to the host carries the same
 platform as `x-ontology-platform: <platform key>`, and every check below is made against the
 platform the call names. One ontology per platform follows from this: the host keeps each
 platform's files apart and gives each platform its own engine ([network.md](/developer/guides/ontology-network)). On a
 console hosted elsewhere (the pages-only build) each platform has its own server: the browser keeps
 its address per platform and names it in `x-ontology-server` beside the platform.
 
+A server that names its platform (`ONTOLOGY_PLATFORM`) takes the session there. After the sign-in and
+before anything else, `providers/platform-gate.tsx` asks `GET /api/host/platform` for the platform and
+ibl.ai for the person's platforms:
+
+- **They belong to it and are signed in to another**: the session is switched to it through
+  `/login/complete`, with no form shown.
+- **They do not belong to it**: they are signed out, as with Logout, and ibl.ai's form opens for the
+  served platform. This ends their ibl.ai session, so the other ibl.ai apps in that browser ask for
+  a sign-in too. The SDK would try to join them to the platform instead, so the gate comes first.
+- **A second switch is needed within a minute**: the console stops and says so instead of looping.
+
+The platform menu then lists that platform only. A server that names none, the pages-only build and
+demo mode follow the sign-in as before.
+
 ## 6. How this host checks a caller
 
-The host holds no ibl.ai secret. On every call it asks ibl.ai, with the caller's own credential
-and `iblai-org: <platform>`, what that credential is granted under `/custom/ontology/` on that
-platform, and who it belongs to. ibl.ai refuses unless the credential belongs to that platform.
+The host holds no ibl.ai secret. On every call it asks ibl.ai, with the caller's own credential:
+
+1. **Who it belongs to**, and whether they administer the platform. An ended credential is refused
+   here. An API key limited to its own policies belongs to no one.
+2. **For an administrator, whether ibl.ai confirms it.**
+   `GET /api/core/rbac/student-mentor-creation/status/?platform_key=<platform>` answers only that
+   platform's administrators, with a credential of that platform. They need no grant. It also passes
+   an owner's API key once the owner is no administrator, so step 1 always comes first.
+3. **For anyone else, what the credential is granted** under `/custom/ontology/` there:
+   `GET /v1/rbac/permissions/` with `iblai-org: <platform>`. It also decides for an administrator
+   whom step 2 does not confirm. ibl.ai refuses a credential of another platform.
+
 The platform is `x-ontology-platform` for the route handlers and the first part of the address for
 the gateway (the part after `/iblai` on the server's second address). The answers are kept in
-memory, keyed by a hash of the credential and the platform, and never written to disk: what the
-credential is granted for 60 seconds, who it belongs to and whether they administer the platform
-for 300 seconds. Revoking a key or removing a policy on ibl.ai takes effect within a minute;
-removing an administrator within five.
+memory, keyed by a hash of the credential and the platform, and never written to disk: step 1 for
+300 seconds, steps 2 and 3 for 60. Revoking a key or removing a policy on ibl.ai takes effect within
+a minute; removing an administrator within five.
 
 A server with an engine of its own (`AO_URL`) serves one platform, the one its `ONTOLOGY_PLATFORM`
 setting names, and checks that before it asks ibl.ai anything: a host call or a gateway call for
@@ -119,26 +153,33 @@ folder; a platform with none answers `503` “No engine is connected” ([networ
 - **Route handlers** (`/api/host/*`) take a session `Token` only, with `x-ontology-platform`, and
   only from an admin of that platform or a holder of the console grant there
   (`/custom/ontology/console/`). A session of another platform is refused. `GET /api/host/health`
-  takes no sign-in and answers `{ "ok": true }`.
+  takes no sign-in and answers `{ "ok": true }`. `GET /api/host/platform` takes none either and
+  answers `{ "platform": "<platform key>" }`, or `null` on a server that serves any.
 - **The gateway** (`/<platform>/<slug>/mcp`, and under `/iblai` on the server's second address)
   answers `401` without a usable credential and `403` when the credential reaches no toolset. What
   a grant reaches is in [guides/permissions.md](/developer/guides/ontology-permissions).
-- When ibl.ai does not answer (a 5xx or a 429), the host answers `503` and keeps nothing. Any other
-  refusal from ibl.ai is passed on in ibl.ai's own words.
+- When ibl.ai does not answer (a 5xx or a 429), or a firewall in front of it blocks the call, the host
+  answers `503`, says which, and keeps nothing. A firewall's `403` is told from ibl.ai's own, which
+  says why in `detail` or is `{}`. Any other refusal from ibl.ai is passed on in ibl.ai's own words.
+- When a firewall blocks step 3 alone, an administrator still gets in through step 2, and so does an
+  API key an administrator made with Owner permissions, the kind the console makes. An API key
+  limited to toolsets, or a member with a grant, does not until ibl.ai lets the call through.
 
 ## 7. As implemented in this console
 
 Sign-in is wired with the iblai/base starter's provider chain (`/iblai-vibe-auth`), on the
 platform of the sign-in:
 
-| File                                                         | Role                                                                                                                                                                             |
-| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `providers/iblai-providers.tsx`                              | `initializeDataLayer` → Redux store → `AuthProvider` → `TenantProvider`. Redirects to the auth app when there is no valid session; persists re-minted tokens on platform switch. |
-| `app/(auth)/sso-login-complete/page.tsx`                     | The SDK `SsoLogin` callback. Lives outside the providers so it can store the tokens before `AuthProvider` checks them.                                                           |
-| `lib/iblai/config.ts`                                        | Service URLs. Defaults to the hosted platform; `NEXT_PUBLIC_API_BASE_URL` / `NEXT_PUBLIC_AUTH_URL` point it elsewhere (e.g. `https://ext.ibl.ai`).                               |
-| `lib/iblai/auth-utils.ts`, `tenant.ts`, `storage-service.ts` | Redirect to the auth app, logout, the platform of the sign-in (`current_tenant` / `tenant`), the storage adapter the SDK expects.                                                |
-| `lib/iblai/session.tsx`                                      | Reads the stored session (user, email, tenants, `is_admin`) for the shell. Holds the User/Admin switch state. Stores nothing.                                                    |
-| `store/iblai-store.ts`                                       | The SDK's RTK Query slices.                                                                                                                                                      |
+| File                                                         | Role                                                                                                                                                                                                                                      |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `providers/iblai-providers.tsx`                              | `initializeDataLayer` → Redux store → `AuthProvider` → `PlatformGate` → `TenantProvider`. Redirects to the auth app when there is no valid session, and signs out an ended one (section 4); persists re-minted tokens on platform switch. |
+| `providers/platform-gate.tsx`                                | Switches the session to the server's `ONTOLOGY_PLATFORM`, or signs out a person who does not belong to it (section 5).                                                                                                                    |
+| `app/(auth)/sso-login-complete/page.tsx`                     | The SDK `SsoLogin` callback. Lives outside the providers so it can store the tokens before `AuthProvider` checks them. Lands only on a path of this origin.                                                                               |
+| `lib/iblai/config.ts`                                        | Service URLs. Defaults to the hosted platform; `NEXT_PUBLIC_API_BASE_URL` / `NEXT_PUBLIC_AUTH_URL` point it elsewhere (e.g. `https://ext.ibl.ai`).                                                                                        |
+| `lib/iblai/auth-utils.ts`, `tenant.ts`, `storage-service.ts` | Redirect to the auth app, the sign-out of an ended session, logout, the platform of the sign-in (`current_tenant` / `tenant`), the storage adapter the SDK expects.                                                                       |
+| `lib/iblai/session-check.ts`                                 | After a refusal, asks ibl.ai whether the session has ended (section 4). From iblai/base.                                                                                                                                                  |
+| `lib/iblai/session.tsx`                                      | Reads the stored session (user, email, tenants, `is_admin`) for the shell. Holds the User/Admin switch state. Stores nothing.                                                                                                             |
+| `store/iblai-store.ts`                                       | The SDK's RTK Query slices.                                                                                                                                                                                                               |
 
 Configuration (`.env.local`, not committed; template in `.env.example`):
 

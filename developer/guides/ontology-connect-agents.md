@@ -21,12 +21,14 @@ An agent gets the server when you attach it:
 1. Open the server in the console and press **Attach** under **Connect**, or press **Attach a
    Server to an Agent** on **Agents**.
 2. Pick the agent and the toolsets it may use. The console then, with your ibl.ai session:
-   - makes sure each toolset has its role and its `Ontology: <toolset>` policy,
-   - creates an API key limited to those policies,
-   - registers the server on ibl.ai for that agent alone, with the key as `Api-Token`,
+   - creates an API key with your **Owner permissions**,
+   - registers the server on ibl.ai for that agent alone, with the key as `Api-Token` and those
+     toolsets as `x-ontology-toolsets`, which keeps the agent to them,
    - turns on the agent's MCP tool with that server.
 
-   If a step fails, the steps before it are undone and the message says what was undone.
+   If a step fails, the steps before it are undone and the message says what was undone. A console
+   hosted elsewhere first asks the server whether it keeps to the toolsets a call names; one at
+   v1.4.1 or older does not, and nothing is made until it is updated.
 
 3. Verify from the agent: ask "what tools do you have from institution?" and then a real question.
    The call appears under the server's **Activity** tab.
@@ -38,9 +40,9 @@ server that answers on `localhost` cannot be attached to an ibl.ai agent.
 **From the OS instead.** The same connection can be made in the agent's own settings on
 os.ibl.ai: **MCP**, then **Add Connector**, with the server's endpoint as **Connector Server**,
 **API Key** as **Authentication Method**, **API-Token** as **Token Type** and, as **Token**, a
-key that reaches the server's toolsets. A key a platform admin makes under **API** with **Owner
-permissions** reaches every toolset the server offers, those that write too; a key from **Issue
-Token** reaches only the toolsets ticked. Watch, from 1:39:
+key that reaches the server's toolsets. A platform admin's key with **Owner permissions**, made
+under **API** or with **Issue Token**, reaches every toolset the server offers, those that write too;
+one issued for **Only the ticked toolsets** reaches just those. Watch, from 1:39:
 [Connect the data source, create an MCP, and connect to an agent in 3 minutes](https://www.youtube.com/watch?v=gvjs9ZLCvrc&t=99s).
 
 ## Claude Desktop and Claude Code
@@ -48,7 +50,9 @@ Token** reaches only the toolsets ticked. Watch, from 1:39:
 Both read a `mcpServers` map. The person must reach the host (on the VPN, if it sits behind one)
 and hold an API key that reaches the
 server's toolsets: **MCP Gateway → New MCP Server** (or **Edit Server**) **→ Authentication → Issue
-Token** creates one limited to the ticked toolsets and shows it once.
+Token** creates one and shows it once. By default it has your **Owner permissions** and acts as you on
+all of ibl.ai, so keep it to yourself; for someone else, choose **Only the ticked toolsets**
+([permissions.md](/developer/guides/ontology-permissions#2-how-callers-sign-in)).
 
 Claude Desktop (`claude_desktop_config.json`):
 
@@ -167,6 +171,9 @@ at the token.
 
 - `tools/list` returns only the tools in the toolsets the caller's grants reach. Two people with
   different policies see different lists from the same URL.
+- A call with the header `x-ontology-toolsets: advising,enrollment` is served only those toolsets, of
+  the ones the caller reaches. It keeps a client that holds a wide key to the tools it needs; it does
+  not limit the key itself.
 - Tool descriptions carry the certified definition of the term ("Student = a person admitted to and
   enrolled in ≥1 program"), which is what makes agents pick the right tool.
 - `ask_question` (when included) accepts natural language, answers with certified SQL, and returns
@@ -175,19 +182,20 @@ at the token.
 
 ## Troubleshooting
 
-| Response                                 | Meaning                                             | Fix                                                          |
-| ---------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------ |
-| `403`, origin not allowed                | browser origin not on the server's list             | add it under Allowed Origins and deploy again                |
-| `403`, host not allowed                  | the address's host name is not on the server's list | add it, or `*.name`, under Allowed Hosts and deploy again    |
-| refused over plain HTTP                  | the credential did not arrive over HTTPS            | call over HTTPS; the proxy must send `X-Forwarded-Proto`     |
-| `401`                                    | credential missing, expired or revoked              | issue a new key                                              |
-| ibl.ai's refusal, in its own words       | the credential belongs to another platform          | use a key issued on the platform in the address              |
-| `403`, no toolset                        | credential valid but reaches no toolset             | add the toolset's `Ontology:` policy to the key or its group |
-| JSON-RPC error `-32003`                  | the tool is outside the toolsets the caller reaches | grant the policy of the toolset that holds it                |
-| `429`                                    | over 120 requests or 30 tool calls a minute         | slow down; the limit is per caller                           |
-| `503`                                    | ibl.ai did not answer the grant check               | retry; nothing was kept                                      |
-| `503`, `ONTOLOGY_PLATFORM` is not set    | the server has an engine but names no platform      | the server's operator sets it ([install.md](/developer/guides/ontology-install))  |
-| `403`, serves another platform           | its `ONTOLOGY_PLATFORM` names another platform      | use the address of that platform's own server                |
-| `404`, the console's pages               | the address is a pages-only console's, not a server | use `https://<host>/<platform>/<slug>/mcp`                   |
-| timeout from an ibl.ai agent             | ibl.ai egress not allowed inbound                   | firewall rule for ibl.ai egress on 443                       |
-| works with cURL, not from Claude Desktop | client not on the VPN                               | connect to the VPN first                                     |
+| Response                                 | Meaning                                                                            | Fix                                                                                                                                                |
+| ---------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `403`, origin not allowed                | browser origin not on the server's list                                            | add it under Allowed Origins and deploy again                                                                                                      |
+| `403`, host not allowed                  | the address's host name is not on the server's list                                | add it, or `*.name`, under Allowed Hosts and deploy again                                                                                          |
+| refused over plain HTTP                  | the credential did not arrive over HTTPS                                           | call over HTTPS; the proxy must send `X-Forwarded-Proto`                                                                                           |
+| `401`                                    | credential missing, expired or revoked                                             | issue a new key                                                                                                                                    |
+| ibl.ai's refusal, in its own words       | the credential belongs to another platform                                         | use a key issued on the platform in the address                                                                                                    |
+| `403`, no toolset                        | credential valid but reaches no toolset                                            | add the toolset's `Ontology:` policy to the key or its group                                                                                       |
+| JSON-RPC error `-32003`                  | the tool is outside the toolsets the caller reaches, or an agent was attached with | grant the policy of the toolset that holds it; for an agent, revoke its key, remove its MCP server on ibl.ai and attach it again with that toolset |
+| `429`                                    | over 120 requests or 30 tool calls a minute                                        | slow down; the limit is per caller                                                                                                                 |
+| `503`                                    | ibl.ai did not answer the grant check                                              | retry; nothing was kept                                                                                                                            |
+| `503`, a firewall blocked this server    | a firewall stopped the server's call before ibl.ai saw it                          | send ibl.ai the `cf-ray` from the message; until then, a platform admin's key with **Owner permissions** may still get in                          |
+| `503`, `ONTOLOGY_PLATFORM` is not set    | the server has an engine but names no platform                                     | the server's operator sets it ([install.md](/developer/guides/ontology-install))                                                                                        |
+| `403`, serves another platform           | its `ONTOLOGY_PLATFORM` names another platform                                     | use the address of that platform's own server                                                                                                      |
+| `404`, the console's pages               | the address is a pages-only console's, not a server                                | use `https://<host>/<platform>/<slug>/mcp`                                                                                                         |
+| timeout from an ibl.ai agent             | ibl.ai egress not allowed inbound                                                  | firewall rule for ibl.ai egress on 443                                                                                                             |
+| works with cURL, not from Claude Desktop | client not on the VPN                                                              | connect to the VPN first                                                                                                                           |
