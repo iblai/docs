@@ -14,7 +14,9 @@ The shell is the ibl.ai one: the sidebar and header match os.ibl.ai, Open Sans, 
 
 **Header, left to right.** The platform menu lists every platform you belong to. The console works
 on the one you are signed in to; picking another signs you in to it (one ontology per platform,
-each with its own servers and engine). Then the current page. On the right: the User/Admin
+each with its own servers and engine). On a server that serves one platform (`ONTOLOGY_PLATFORM`) the
+menu lists that one: the console switches you to it as it opens, and signs you out when you do not
+belong to it. Then the current page. On the right: the User/Admin
 switch (admins only), the systems map, Billing (admins, opens the SDK billing tab), the
 notifications bell (SDK dropdown) and your profile menu (SDK; profile, help, sign out).
 
@@ -77,7 +79,9 @@ Left: the systems already connected, each with its engine, URL (never the passwo
 PII column count and status (“ingesting” until its tables appear), plus any HTTP APIs served as
 tools. Under it, the catalog of source kinds, filterable by Databases, Warehouses, APIs and Cloud.
 Each kind carries two badges: **DISSECT** (the engine can infer terms from it) and **SERVE** (the
-runtime can expose it).
+runtime can expose it). Under **APIs** the catalog also holds ready-made systems, such as Gmail,
+Microsoft Teams or Canvas LMS: clicking one fills the HTTP API tab with its address (or an example
+of one, where each customer has their own), its sign-in and a chosen set of endpoints.
 
 Right: the add panel. **Database** takes a connection URL, a schema scope and the two dissection
 options (PII detection, distinct-value probing). The system's name is its database's name, read
@@ -87,11 +91,12 @@ Map.
 
 ![Systems · HTTP API](https://raw.githubusercontent.com/iblai/ontology/main/docs/screenshots/02b-systems-http-api.png)
 
-**HTTP API** takes a base URL, an optional OpenAPI document (**Fetch Spec** has the host fetch it
-and list its operations), the upstream auth header (its secret is kept in the host's env file) and
-the endpoints to wrap, ticked or named by hand. APIs are served only, never dissected, so this tab
-ends in **Add & Expose** rather than in the Map. **Prebuilt** lists a raw SQL toolset per connected
-database for analysts who need it; the ticked ones open the server builder already ticked.
+**HTTP API** takes a base URL, an optional OpenAPI or Google Discovery document (**Fetch Spec** has
+the host fetch it and list its operations), the upstream auth header (its secret is kept in the
+host's env file), or an OAuth 2.0 sign-in in its place, and the endpoints to wrap, ticked or named
+by hand. APIs are served only, never dissected, so this tab ends in **Add & Expose** rather than in
+the Map. **Prebuilt** lists a raw SQL toolset per connected database for analysts who need it; the
+ticked ones open the server builder already ticked.
 
 ## Step 2 · Map
 
@@ -150,10 +155,10 @@ Left column, top to bottom:
   HTTP APIs. Each toolset lists its tools with signatures and what they return; toolsets that write
   show a **writes** badge, the raw toolsets show **unrestricted reads**. Untick what this server
   should not offer.
-- **Authentication**: ibl.ai credentials (checked by the gateway; **Issue Token** makes sure each
-  ticked toolset has its role and policy on ibl.ai, then creates an API key limited to them and
-  shows it once), Microsoft Entra ID, Google Sign-in and Custom OIDC Issuer (verified by the
-  runtime itself).
+- **Authentication**: ibl.ai credentials (checked by the gateway; **Issue Token** creates an API key
+  with your **Owner permissions**, or one for **Only the ticked toolsets**, whose roles and policies it
+  makes on ibl.ai first, and shows it once), Microsoft Entra ID, Google Sign-in and Custom OIDC Issuer
+  (verified by the runtime itself).
 - **Allowed Origins** (chips, add or remove) and **Allowed Hosts**, both passed to the runtime as
   flags and both checked by the gateway, before it checks the credential. A host is a name,
   `*.name` for every name under it, or `*` for any; the runtime is given the exact names. Allowed
@@ -175,7 +180,8 @@ The endpoint with a copy button, then four counters from the gateway's log: agen
 **Roll Back** puts the previous revision back.
 
 **Connect**: **Attach** gives an ibl.ai agent this server, limited to the toolsets you pick (a key
-for that agent, the server registered on ibl.ai for it, the agent's MCP tool turned on), plus
+for that agent with your permissions, the server registered on ibl.ai for it with those toolsets, the
+agent's MCP tool turned on), plus
 ready-to-paste snippets for cURL, Claude Desktop / Cursor and the Python MCP SDK.
 
 ![Server · Playground](https://raw.githubusercontent.com/iblai/ontology/main/docs/screenshots/07b-server-playground.png)
@@ -194,8 +200,9 @@ origin rejections and config reloads.
 
 ![Server · Tokens & Origins](https://raw.githubusercontent.com/iblai/ontology/main/docs/screenshots/07d-server-tokens.png)
 
-**Tokens & Origins**: the ibl.ai API keys that carry an `Ontology:` policy, with their policies,
-groups, created and expiry dates and a **Revoke** button, and the server's allowed origins.
+**Tokens & Origins**: the ibl.ai API keys that the console made or that carry an `Ontology:` policy,
+with their policies (or **Owner permissions**), groups, created and expiry dates and a **Revoke**
+button, and the server's allowed origins.
 
 ## MCP Servers
 

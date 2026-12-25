@@ -9,9 +9,12 @@ owner may do. The decision is the SDK's (`use402ErrorCheck` in
 where those flags become screens — the plan picker, the Billing page, a
 contact-your-admin notice — for everything on the page: the in-process
 `<Chat>`, the navbar widget, the app's own REST calls, and an OS agent
-embedded with `<agent-ai>`. vibe-starter ships it.
+embedded with `<agent-ai>`. vibe-starter ships it. It is step 7 of the
+credits journey in `/iblai-vibe-ecommerce`.
 
-![Plan picker — Change Your Plan, for an organization already on a plan](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/billing/iblai-vibe-credit-exhaustion/iblai-vibe-credit-exhaustion-1-plan-picker.png)
+![Plan picker: Choose Your Plan, what a free-trial user gets when their credits run out](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/billing/iblai-vibe-credit-exhaustion/iblai-vibe-credit-exhaustion-1-plan-picker.png)
+
+![A member's notice: Your organization has run out of credits](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/billing/iblai-vibe-credit-exhaustion/iblai-vibe-credit-exhaustion-2-contact-admin.png)
 
 > **Common setup (brand, conventions, env files, verification):** see [docs/skill-setup.md](https://raw.githubusercontent.com/iblai/base/refs/heads/main/docs/skill-setup.md).
 
@@ -24,7 +27,9 @@ one thing that person can do next:
 | Who ran out | Toast | Next step |
 |---|---|---|
 | An **admin** of the organization | "You've run out of credits. Add credits to continue." | `openBillingTab` from `SubscriptionConfigProvider` — vibe-starter sends them to `/admin/billing` (`/iblai-vibe-billing`); the OS opens its profile modal on Billing (`?profileTab=billing`) |
-| A **free-trial** user — signed up on the platform's main organization (`main`) and in no other (the backend sends a `pricing_table` only to the account owner; `useUserIsOnTrial` is the fallback) | "You've run out of your free trial credits. Pick a plan to continue." | `UpgradePackageModal` — **Choose Your Plan**: Free ($0, no card, their own workspace), Pro, Max, Ultra, with a "contact our team" line for enterprise |
+| A **free-trial** user — signed up on the platform's main organization (`main`) and in no other (the backend sends a `pricing_table` only to the account owner; `useUserIsOnTrial` is the fallback) | "You've run out of your free trial credits. Pick a plan to continue." | `UpgradePackageModal` — **Choose Your Plan**: Starter ($0, no card, their own workspace), Pro, Max, Ultra, with a "contact our team" line for enterprise (`/iblai-vibe-plan-picker`) |
+| A signed-in member, not an admin, of an **advertising** organization (`is_advertising`; `useUserIsOnAdvertisingTenant`) | "Your organization has run out of credits. Pick a plan to continue." | The plan picker, subtitled "Pick a plan now to access our features." |
+| An **anonymous visitor** of an advertising organization's public agent | none: the picker is the whole message | The plan picker |
 | Everyone else (a **member**) | "Your organization has run out of credits." | `ContactAdminModal` — one line and a **Contact Now** button that mails the organization's support address |
 | A desktop/iOS build that may not sell in-app (Apple's rules) | — | `AppleRestrictionModal` instead of any checkout |
 
@@ -55,7 +60,7 @@ plans and credits are bought on Stripe through the ibl.ai backend
 - `config.stripeEnabled()` and `config.planFeatures()` in `lib/iblai/config.ts`
   from `NEXT_PUBLIC_STRIPE_ENABLED` and `NEXT_PUBLIC_PLAN_FEATURES_*`.
 - `components/embedded-agent.tsx` (`assets/`, optional): the OS agent in an
-  iframe with the hand-off turned on (live once the OS ships iblai/os#677).
+  iframe with the hand-off turned on (live on hosted OS since its v1.6.0).
 - vibe-starter ships all of it but the embed; `/iblai-vibe-auth` installs the
   store and providers on an existing app.
 
@@ -70,10 +75,10 @@ plans and credits are bought on Stripe through the ibl.ai backend
 ## Prerequisites
 
 - Auth in place (`/iblai-vibe-auth`, or vibe-starter).
-- `@iblai/iblai-js@^2.85.1`: the credits flows, the plan picker and its
+- `@iblai/iblai-js@^4.3.0`: the credits flows, the plan picker and its
   bullets arrived in 2.73.0, the host side of the embed hand-off in 2.79.0.
-  For the embed itself, `@iblai/agent-ai@^2.15.1` and the OS release that
-  carries iblai/os#677 (Step 5).
+  For the embed itself, `@iblai/agent-ai@^2.15.3` and OS v1.6.0 or later
+  (iblai/os#677; hosted os.ibl.ai runs it) (Step 5).
 - An organization on the credits model: the main organization's sign-up is
   a free trial; a workspace created from the picker is on a plan.
 
@@ -272,10 +277,10 @@ courses and cohorts, the OS lists agents and workflows.
 
 ## Step 5: An embedded OS agent
 
-> **Not live yet.** The OS sends the `credits.exhausted` frame only from
-> iblai/os#677, which is still open: OS `main` posts nothing for a 402. Until
-> that release the attribute is accepted and the embed keeps its own modals;
-> wire it now and the hand-off starts when the OS ships.
+> **Needs OS v1.6.0 or later.** The OS sends the `credits.exhausted` frame
+> since iblai/os#677 (released in OS v1.6.0; hosted os.ibl.ai runs it). A
+> self-hosted OS older than that accepts the attribute and keeps its own
+> modals. The LMS embeds its agents this way.
 
 When the agent on the page is the OS itself in an iframe (`<agent-ai>` from
 `@iblai/agent-ai` — the OS's own chat, sidebar and settings, signed in as
@@ -321,7 +326,7 @@ export function EmbeddedAgent({ agentId }: { agentId: string }) {
     tenant: resolveAppTenant(),
     mentor: agentId,
     authRelyOnHost: true,       // signed in as this app's user
-    handleCreditExhaustion: true, // the 402's next step opens here, not in the widget (from the OS release with iblai/os#677)
+    handleCreditExhaustion: true, // the 402's next step opens here, not in the widget (OS v1.6.0+)
     theme: "light",
     style: { display: "block", width: "100%", height: "100%" },
   });
@@ -364,20 +369,8 @@ get_hook_info("use402ErrorCheck")
 get_hook_info("useShowFreeTrialDialog")
 ```
 
-`<UpgradePackageModal>` — `@iblai/iblai-js/web-containers`:
-
-| Prop | Type | Description |
-|---|---|---|
-| `open`, `onClose` | `boolean`, `() => void` | The dialog's state (vibe-starter binds `state.subscription.openPricingModal`) |
-| `redirectUrl` | `string` | Where Stripe sends the person back after checkout: the login page with the app's origin nested (`loginReturnUrl()`); the pricing session refuses a domain it does not allow |
-| `sourcePlatformKey`, `mainPlatformKey` | `string` | The current organization and the platform's main one (`useSubscriptionConfig().mainTenantKey`) |
-| `currentUserEmail` | `string` | Pre-fills Stripe Checkout |
-| `currentPlanKey` | `string \| null` | Change mode: that card reads "Current Plan", the others offer an upgrade or a downgrade. Leave unset for a free-trial user |
-| `planFeatures` | `Record<string, string[]>` | Bullets by plan key; defaults to the provider's (Step 4) |
-| `enterpriseContactUrl` | `string` | The "contact our team" link (default `https://ibl.ai/contact`; `""` drops the sentence) |
-| `onPlanChanged` | `(result) => void` | Change mode: after `updated` / `scheduled` — refetch the billing info |
-| `onAddCredits` | `() => void` | Change mode: shows "Add One-Time Credits" under the plans |
-| `checkoutUrl`, `ctaLabel`, `features`, `footerNote`, `title`, `description` | `string`, `string[]` | One checkout link instead of the platform's plans — an app's direct join URL |
+`<UpgradePackageModal>`, the plan picker, has its own skill with every
+prop, both modes and the Stripe round trip: `/iblai-vibe-plan-picker`.
 
 `<ContactAdminModal>` and `<AppleRestrictionModal>` take `isOpen` and
 `onClose`. `SubscriptionConfig`: `mainTenantKey`, `platformName`,
@@ -391,6 +384,7 @@ get_hook_info("useShowFreeTrialDialog")
 | `use402ErrorCheck({ navigateToAdminBilling? })` → `handle402Error(body)` | The routing above; `body` is the 402's `{ error, message, pricing_table }` |
 | `useShowFreeTrialDialog()` → `executeWithTrialCheck`, `isNewlyUserOnPreFreeOrAdvertisingMode` | The free-trial gate |
 | `useUserIsOnTrial()`, `useIsStripeActivated()` | One organization, the main one, not its admin, billing on; the credits switch for the current organization |
+| `useUserIsOnAdvertisingTenant()` | The current (or, for an anonymous visitor, the visited) organization is an advertising one and the person is not its admin |
 | `useSubscriptionConfig()` | The provider's values (or the defaults) |
 | `useStripeUpgrade({ … })` → `plans`, `loadPlans`, `choosePlan`, `changePlan` | What the picker calls; `STRIPE_PLAN_KEYS` = `free`, `premium` (Pro), `max`, `ultra` |
 | `setOpenPricingModal`, `setOpenContactAdminModal`, `setOpenAppleRestrictionModal` | The flags the handler renders from |
@@ -426,6 +420,8 @@ All hooks from `@iblai/iblai-js/web-utils`, the queries from
 
 ## Related skills
 
+- `/iblai-vibe-ecommerce` — the whole credits journey, sign-up to added credits
+- `/iblai-vibe-plan-picker` — the picker a trial user or an advertising member gets
 - `/iblai-vibe-credit` — the navbar widget: Upgrade / Change Plan / Add Credits
 - `/iblai-vibe-billing` — the Billing page an admin lands on
 - `/iblai-vibe-pricing` — how the organization is charged; charging your users

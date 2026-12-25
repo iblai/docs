@@ -175,12 +175,12 @@ screenshots.
 
 ## Built with
 
-| For                                         | ibl.ai/ontology uses                                                                                                                              |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Inferring terms, joins and metrics          | [NVIDIA auto-ontology](https://github.com/NVIDIA/auto-ontology) 1.2.0, as NVIDIA's own published images, with a Postgres of its own               |
-| Serving tools over MCP                      | [Google MCP Toolbox](https://github.com/googleapis/mcp-toolbox) 1.16.0, one process per MCP server on your server's loopback                      |
-| Sign-in, roles, API keys and agents         | The ibl.ai platform, through [`@iblai/iblai-js`](https://www.npmjs.com/package/@iblai/iblai-js); the shell matches [os.ibl.ai](https://os.ibl.ai) |
-| The pages, the host API and the MCP gateway | Next.js 16 and React 19, in this repository                                                                                                       |
+| For                                         | ibl.ai/ontology uses                                                                                                                                         |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Inferring terms, joins and metrics          | [NVIDIA auto-ontology](https://github.com/NVIDIA/auto-ontology) 1.2.0, as NVIDIA's own published images or built from its source, with a Postgres of its own |
+| Serving tools over MCP                      | [Google MCP Toolbox](https://github.com/googleapis/mcp-toolbox) 1.16.0, one process per MCP server on your server's loopback                                 |
+| Sign-in, roles, API keys and agents         | The ibl.ai platform, through [`@iblai/iblai-js`](https://www.npmjs.com/package/@iblai/iblai-js); the shell matches [os.ibl.ai](https://os.ibl.ai)            |
+| The pages, the host API and the MCP gateway | Next.js 16 and React 19, in this repository                                                                                                                  |
 
 ---
 
@@ -228,6 +228,10 @@ Every page and tab, with what each control does → [docs/console.md](/developer
 This runs ibl.ai/ontology in **demo mode**: sample data, with no ibl.ai account and no engine.
 For the real thing, see [With a real engine](#with-a-real-engine) or [Deployment](#deployment).
 
+> **NVIDIA auto-ontology is needed to run the real server.** Without it the process starts, but
+> Systems, Map, Ontology and the MCP server builder answer with an error. It runs with Docker or
+> without it: [docs/dev_local.md](https://github.com/iblai/ontology/blob/main/docs/dev_local.md) sets up either one.
+
 ```bash
 git clone https://github.com/iblai/ontology.git
 cd ontology
@@ -235,7 +239,7 @@ pnpm install
 NEXT_PUBLIC_DEMO=1 pnpm dev   # demo mode
 ```
 
-**Using [Claude Code](https://claude.ai/claude-code)?** Read [`AGENTS.md`](https://github.com/iblai/ontology/blob/main/AGENTS.md) first: this is Next.js 16, and its conventions differ from earlier releases.
+**Using [Claude Code](https://claude.ai/claude-code) or another coding agent?** Point it at [`AGENTS.md`](https://github.com/iblai/ontology/blob/main/AGENTS.md) first: this is Next.js 16, and its conventions differ from earlier releases. Asked to run the real server, the agent sets up NVIDIA's engine from there, with Docker if the machine has it and without it if not.
 
 Open `http://localhost:3000`. Demo mode needs no ibl.ai account and no
 engine: it uses a fixed session and the sample data in [`lib/mock.ts`](https://github.com/iblai/ontology/blob/main/lib/mock.ts), and the SDK
@@ -244,8 +248,12 @@ panels show a notice. Node.js 26 and pnpm 12, as [`.tool-versions`](https://gith
 
 ### With a real engine
 
-On one host, as a developer runs it: the pages and the server half (the host API, the MCP gateway,
-Toolbox and their files) on one origin.
+The shortest way is [docs/dev_local.md](https://github.com/iblai/ontology/blob/main/docs/dev_local.md): blocks to paste that set up the engine
+and ibl.ai/ontology together, [with Docker](https://github.com/iblai/ontology/blob/main/docs/dev_local.md#with-docker) or
+[without it](https://github.com/iblai/ontology/blob/main/docs/dev_local.md#without-docker).
+
+By hand, from a checkout of the engine, with Docker: the pages and the server half (the host API,
+the MCP gateway, Toolbox and their files) on one origin.
 
 1. Start the engine from a checkout of NVIDIA/auto-ontology. Fill in its `.env` as its README
    says, but set `APP_URL=http://localhost:3100` and leave `CONNECTION_STRINGS` empty. The override
@@ -270,9 +278,12 @@ Toolbox and their files) on one origin.
    pnpm dev                      # http://localhost:3000 → signs in with ibl.ai
    ```
 
-   `ONTOLOGY_PLATFORM` is the key of the ibl.ai platform the engine belongs to. With `AO_URL` set
-   and no `ONTOLOGY_PLATFORM` the dev server refuses to start. Any other platform you sign in to
-   is answered `403` "This server serves another platform."
+   `AO_URL` is on by default in `.env.example`; leave it on. `ONTOLOGY_PLATFORM` is the key of the
+   ibl.ai platform the engine belongs to: without it the dev server refuses to start. The
+   console switches you to that platform as it opens, and signs you out of ibl.ai when you do not
+   belong to it ([docs/auth.md](/developer/guides/ontology-auth#5-platform)). A coding agent
+   asked to start the server asks you for this key first, when it is not set
+   ([AGENTS.md](https://github.com/iblai/ontology/blob/main/AGENTS.md)).
 
 One engine serves one platform. To serve several from one host, leave `AO_URL` and
 `ONTOLOGY_PLATFORM` unset and write each platform's engine, on another machine, to
