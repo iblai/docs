@@ -38,10 +38,11 @@ toolsets count as writing) is reached by a grant that names it, or by a platform
 credential: a session, or an API key the admin made with **Owner permissions**. No broad grant
 lends it.
 
-The console keeps one role and one policy per toolset on ibl.ai: a platform role named after the
-toolset, holding `Ontology/*`, with one policy `Ontology: <toolset>` that grants
-`/custom/ontology/toolsets/<toolset>/`. It creates them, when missing, as you issue a key or attach
-an agent. A key or an agent limited to several toolsets carries several policies.
+For the keys limited to toolsets, the console keeps one role and one policy per toolset on ibl.ai: a
+platform role named after the toolset, holding `Ontology/*`, with one policy `Ontology: <toolset>`
+that grants `/custom/ontology/toolsets/<toolset>/`. It creates them, when missing, as you issue such a
+key. A key limited to several toolsets carries several policies. A key with **Owner permissions**,
+which is what the console makes by default, needs none (section 2).
 
 | Policy on ibl.ai         | Grants                                | Who typically holds it                  |
 | ------------------------ | ------------------------------------- | --------------------------------------- |
@@ -51,10 +52,12 @@ an agent. A key or an agent limited to several toolsets carries several policies
 | `Ontology: sis-raw`      | toolset `sis-raw` (counts as writing) | a few analysts, read-only login         |
 | `Ontology: slate-writes` | toolset `slate-writes`                | one service agent                       |
 
-When a call arrives at `/<platform>/<slug>/mcp`, the gateway asks ibl.ai what the credential is
-granted on that platform (ibl.ai refuses a credential of another platform) and lends the server's
-toolsets that grant reaches. `tools/list` shows only their tools; a `tools/call` outside them is
-refused. A caller that reaches nothing gets `403` before any tool is listed.
+When a call arrives at `/<platform>/<slug>/mcp`, the gateway asks ibl.ai whose credential it is
+(ibl.ai refuses a credential of another platform). A platform admin's is lent every toolset of the
+server; any other, the toolsets that its grants reach. A call can name toolsets itself, in the header
+`x-ontology-toolsets` (`advising,enrollment`): it is then served only those, and never one that its
+credential does not reach. `tools/list` shows only their tools; a `tools/call` outside them is refused.
+A caller that reaches nothing gets `403` before any tool is listed.
 
 To give a group a toolset, add the group to that toolset's policy on ibl.ai (**Management →
 Policies**). **Roles** in this console lists the `Ontology:` policies, read only.
@@ -66,19 +69,28 @@ Policies**). **Roles** in this console lists the `Ontology:` policies, read only
 Set per server, under **Authentication**:
 
 - **ibl.ai credentials**. An API key as `Authorization: Api-Token …`, a session as
-  `Authorization: Token …`, or either one as `Bearer`. **Issue Token** creates an API key limited to
-  the toolsets you tick and shows the secret once. Used by people with Claude, Codex or Cursor.
-  A key a platform admin makes under **API** with **Owner permissions** is the admin's own
-  credential: it reaches every toolset the server offers, those that write too.
+  `Authorization: Token …`, or either one as `Bearer`. **Issue Token** creates an API key and shows
+  the secret once. Used by people with Claude, Codex or Cursor. There are two kinds:
+  - **Owner permissions**, the default, as under **API**. The key acts as the person who made it, on
+    all of ibl.ai and not only here: a platform admin's reaches every toolset of every server, those
+    that write too. Keep it like a password and do not hand it to someone else. It stops when that
+    person leaves the platform.
+  - **Only the ticked toolsets**. The key carries those toolsets' policies and reaches nothing else.
+    The console makes a missing policy on ibl.ai first, which a firewall in front of ibl.ai can
+    refuse; a key with **Owner permissions** needs none.
 - **Microsoft Entra ID / Google / custom OIDC**. Declared as an auth service in the server config
   and verified by the runtime itself (signature, audience, issuer, expiry). The caller still
   presents an ibl.ai credential to the gateway; the ID token rides along so rows can be bound to the
   person (next section).
 
-**Attach** gives an ibl.ai agent its own API key, limited to the toolsets you choose, and registers
-the server on ibl.ai for that agent alone. The agent calls with that key. Other sign-in scopes
-ibl.ai offers (one credential for the whole platform, each person's own credential in chat) are not
-set up by the console.
+**Attach** gives an ibl.ai agent its own API key with your **Owner permissions** and registers the
+server on ibl.ai for that agent alone, with the toolsets you choose. The agent calls with that key,
+and ibl.ai names those toolsets on every call, so the gateway serves it nothing else. That limit is in
+the registration, not in the key: whoever may edit the agent's MCP servers on ibl.ai, its creator
+included, can change it, and can change the address the key is sent to. Attach only agents whose
+editors you would trust with your own access. A server at v1.4.1 or older ignores the limit, so do not
+go back to one while agents are attached. Other sign-in scopes ibl.ai offers (one credential for the
+whole platform, each person's own credential in chat) are not set up by the console.
 
 ## 3. Row-level restriction
 
@@ -152,11 +164,11 @@ holder of the console grant (`/custom/ontology/console/`). Admins of another pla
 A server with an engine of its own serves only the platform its `ONTOLOGY_PLATFORM` names, set by
 the server's operator, and refuses every other ([auth.md](/developer/guides/ontology-auth)).
 
-| Task                                       | Needs                                                                                           |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| Add a system, run a compile, certify terms | platform admin or the console grant                                                             |
-| Build and deploy a server                  | platform admin or the console grant                                                             |
-| Issue a key, attach a server to an agent   | the above, and ibl.ai must let your session create roles, policies and keys and edit that agent |
+| Task                                       | Needs                                                                                                                                                                                          |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Add a system, run a compile, certify terms | platform admin or the console grant                                                                                                                                                            |
+| Build and deploy a server                  | platform admin or the console grant                                                                                                                                                            |
+| Issue a key, attach a server to an agent   | the above, and ibl.ai must let your session create keys and edit that agent (roles and policies too, for a key limited to toolsets). A key with **Owner permissions** reaches only what you do |
 
 ## 8. Audit
 

@@ -47,14 +47,13 @@ visual-component skills (`iblai-vibe-*`, kind `ui`) are described in
 
 ## Hosts
 
-Three names resolve to the same gateway, routed by host and path prefix — pick
+Two names resolve to the same gateway, routed by host and path prefix — pick
 the right one for the call:
 
 | Host | What it is | Use it for |
 |---|---|---|
 | `https://api.iblai.app/dm/api/...` | Data Manager gateway (synchronous) | **Everything REST** — agents, datasets/training, settings, sessions, CRM, the model list. The default; when in doubt, this one. |
 | `https://asgi.data.iblai.app/...` | Async gateway | **Streaming only** — chat completions (`.../v1/chat/completions`), `api/mentor/chat/`, the WebSocket `wss://asgi.data.iblai.app/ws/langflow/`, and the hosted MCP server (`/mcp/agent-chat/`). Its gateway passes only these: `api/agent/chat/` and `/ws/chat/` get the gateway’s own `403` (`{"code":"403","message":"Forbidden"}`), while `https://api.iblai.app/asgi/...` serves both spellings. The synchronous gateway cannot drive the streaming generator. |
-| `https://platform.iblai.app/api/...` | Legacy alias of the DM gateway — note **no `/dm` prefix** | Nothing new. It is the old form of `api.iblai.app/dm/api/...`; skills standardize on the `api.iblai.app/dm` form. |
 
 Two failure modes this prevents — both have bitten real integrations:
 

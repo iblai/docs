@@ -32,7 +32,7 @@ tables appear.
 | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Connected databases                                              | the engine's own Postgres (the `postgres` service of its compose stack, database `auto_ontology`) | The whole connection, password included, as unencrypted JSON on the catalog row. Set the engine's four `VAULT_*` variables to keep credentials in Vault instead. |
 | The same database password, for serving                          | `env` on the host, mode 0600                                                                      | Toolbox needs it to run tools, and the engine never gives a password back.                                                                                       |
-| Custom HTTP APIs                                                 | `apis.yaml`; the key in `env`                                                                     | A file, as Toolbox reads it. The engine does not take APIs.                                                                                                      |
+| Custom HTTP APIs                                                 | `apis.yaml`; the key, or the OAuth client secret and refresh token, in `env`                      | A file, as Toolbox reads it. The engine does not take APIs.                                                                                                      |
 | Terms, tables, joins, tags, certification                        | the engine's Postgres + pgvector                                                                  | Its semantic layer.                                                                                                                                              |
 | MCP servers (config, flags, revisions)                           | `servers/<slug>/`                                                                                 | Files. The list of running processes is the pid files.                                                                                                           |
 | Tool calls and refusals the gateway saw                          | `servers/<slug>/gateway.log`                                                                      | A log beside Toolbox's own `toolbox.log`. The Runtime Log, the call counters and the Activity table read it.                                                     |
@@ -67,20 +67,20 @@ in the console's directory.
 
 ### Systems (step 1)
 
-| Element              | Source                                                                                                                                                                                                                                                  |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connected databases  | AO `GET /api/connections`. The name is the database's name; the URL never shows the password.                                                                                                                                                           |
-| Table and PII counts | AO `GET /api/exploration/graph` and the column tags the PII detector sets                                                                                                                                                                               |
-| Ingest status        | Derived: “ingesting” until the system's tables appear, “compiling” while AO `GET /api/semantic-compilation/status` says a compile runs                                                                                                                  |
-| HTTP API systems     | TB `apis.yaml` (served only, never dissected)                                                                                                                                                                                                           |
-| Filesystem systems   | TB `locals.yaml`: a folder or file under `ONTOLOGY_LOCAL_ROOT`, served by the gateway itself as the `<name>-files` toolset; never dissected                                                                                                             |
-| Catalog of kinds     | static: what the engine dissects and what Toolbox serves                                                                                                                                                                                                |
-| Test Connection      | AO `POST /api/connections/test`                                                                                                                                                                                                                         |
-| Connect & Dissect    | The password to TB `env`; AO `PUT /api/configurations/pii-detection` and `…/distinct-value-probing`; AO `POST /api/connections`, which starts the ingest                                                                                                |
-| Fetch Spec           | The host fetches the OpenAPI document under the same address rule as the API's base address (the host's own machine outside production only), with the auth header when the document is on the API's own address, and lists its operations as endpoints |
-| Add & Expose         | TB `apis.yaml`, the key in `env`                                                                                                                                                                                                                        |
-| Prebuilt             | One raw toolset per connected database (`<system>-raw`); the ticked ones open the server builder already ticked                                                                                                                                         |
-| Database credentials | Entered once. Stored by the engine (its connection row, or Vault) and in TB `env` for serving. Never in the browser after submit, never on ibl.ai.                                                                                                      |
+| Element              | Source                                                                                                                                                                                                                                                                      |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connected databases  | AO `GET /api/connections`. The name is the database's name; the URL never shows the password.                                                                                                                                                                               |
+| Table and PII counts | AO `GET /api/exploration/graph` and the column tags the PII detector sets                                                                                                                                                                                                   |
+| Ingest status        | Derived: “ingesting” until the system's tables appear, “compiling” while AO `GET /api/semantic-compilation/status` says a compile runs                                                                                                                                      |
+| HTTP API systems     | TB `apis.yaml` (served only, never dissected)                                                                                                                                                                                                                               |
+| Filesystem systems   | TB `locals.yaml`: a folder or file under `ONTOLOGY_LOCAL_ROOT`, served by the gateway itself as the `<name>-files` toolset; never dissected                                                                                                                                 |
+| Catalog of kinds     | static: what the engine dissects and what Toolbox serves, then the ready-made APIs in `lib/library/`, which `scripts/library.mjs` builds from the vendors' OpenAPI and Google Discovery documents                                                                           |
+| Test Connection      | AO `POST /api/connections/test`                                                                                                                                                                                                                                             |
+| Connect & Dissect    | The password to TB `env`; AO `PUT /api/configurations/pii-detection` and `…/distinct-value-probing`; AO `POST /api/connections`, which starts the ingest                                                                                                                    |
+| Fetch Spec           | The host fetches the OpenAPI or Google Discovery document under the same address rule as the API's base address (the host's own machine outside production only), with the auth header when the document is on the API's own address, and lists its operations as endpoints |
+| Add & Expose         | TB `apis.yaml`, the key in `env`. With OAuth: the host signs in once first; the client secret and refresh token go in `env`, and the token is kept in the host's memory, set by the gateway on each call                                                                    |
+| Prebuilt             | One raw toolset per connected database (`<system>-raw`); the ticked ones open the server builder already ticked                                                                                                                                                             |
+| Database credentials | Entered once. Stored by the engine (its connection row, or Vault) and in TB `env` for serving. Never in the browser after submit, never on ibl.ai.                                                                                                                          |
 
 ### Map (step 2)
 
@@ -116,7 +116,7 @@ in the console's directory.
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Server name, endpoint        | TB `servers/<slug>/`; the endpoint is `<console origin>/<platform>/<slug>/mcp` (`NEXT_PUBLIC_APP_URL` when set), `https://<host>/<platform>/<slug>/mcp` on the platform's server; a console hosted elsewhere shows the server's second address, `https://<host>/iblai/<platform>/<slug>/mcp` |
 | Toolsets and tools           | Generated by the host from certified AO terms and SQL attributes, the connected systems, the custom APIs and `actions.yaml`                                                                                                                                                                  |
-| Issue Token                  | IBL: a role and a policy per chosen toolset, made if missing, then an API key limited to those policies. The secret is shown once.                                                                                                                                                           |
+| Issue Token                  | IBL: an API key with Owner permissions; for only the ticked toolsets, a role and a policy per toolset, made if missing, then a key limited to those policies. The secret is shown once.                                                                                                      |
 | Entra / Google / custom OIDC | TB `authServices` in `tools.yaml`, verified by Toolbox                                                                                                                                                                                                                                       |
 | Allowed origins / hosts      | TB `flags.json`, passed to Toolbox as `--allowed-origins` and `--allowed-hosts`; the gateway checks origins too                                                                                                                                                                              |
 | Generated config preview     | TB the file the host would write                                                                                                                                                                                                                                                             |
@@ -124,16 +124,16 @@ in the console's directory.
 
 ### MCP Gateway · server (step 5)
 
-| Element                                  | Source                                                                                                                                                               |
-| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Enabled, revision, Roll Back             | TB `flags.json` and `revisions/`                                                                                                                                     |
-| Agent tool calls · 24h, most called tool | TB `gateway.log`                                                                                                                                                     |
-| Agents attached                          | IBL agents that have an MCP server registered under this server's endpoint                                                                                           |
-| Attach                                   | IBL: a role and policy per chosen toolset, an API key limited to them, an MCP server registered for that agent with the key, and the agent's settings told to use it |
-| Playground                               | The gateway at the server's endpoint, with the signed-in user's session                                                                                              |
-| Activity: agent tool calls               | TB `gateway.log` (time, tool, agent, result, duration). User and session show “—”.                                                                                   |
-| Activity: runtime log                    | TB `gateway.log`                                                                                                                                                     |
-| Tokens                                   | IBL API keys that carry an `Ontology:` policy (name, policies, groups, created, expires); Revoke deletes the key                                                     |
+| Element                                  | Source                                                                                                                                                                                |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Enabled, revision, Roll Back             | TB `flags.json` and `revisions/`                                                                                                                                                      |
+| Agent tool calls · 24h, most called tool | TB `gateway.log`                                                                                                                                                                      |
+| Agents attached                          | IBL agents that have an MCP server registered under this server's endpoint                                                                                                            |
+| Attach                                   | IBL: an API key with Owner permissions, an MCP server registered for that agent with the key and the chosen toolsets (`x-ontology-toolsets`), and the agent's settings told to use it |
+| Playground                               | The gateway at the server's endpoint, with the signed-in user's session                                                                                                               |
+| Activity: agent tool calls               | TB `gateway.log` (time, tool, agent, result, duration). User and session show “—”.                                                                                                    |
+| Activity: runtime log                    | TB `gateway.log`                                                                                                                                                                      |
+| Tokens                                   | IBL API keys that the console made or that carry an `Ontology:` policy (name, policies, groups, created, expires); Revoke deletes the key                                             |
 
 ### Agents, Roles, Access, Catalog, Compilation, Config
 
@@ -162,8 +162,8 @@ The browser talks to two places:
 The route handlers keep no state of their own:
 
 - Every request carries the ibl.ai session (`Authorization: Token <dm_token>`) and its platform
-  (`x-ontology-platform: <platform key>`). The handler asks ibl.ai what that session is granted on
-  that platform and lets in a platform admin or a holder of the console grant. ibl.ai refuses a
+  (`x-ontology-platform: <platform key>`). The handler asks ibl.ai whose session it is, and lets
+  in an admin of that platform or a holder of the console grant there. ibl.ai refuses a
   session that does not belong to the platform. A server with an engine of its own refuses every
   platform but the one its `ONTOLOGY_PLATFORM` names before it asks ibl.ai. Details in
   [auth.md](/developer/guides/ontology-auth).
@@ -179,14 +179,15 @@ Agent traffic uses a second path, straight to the platform's server:
 - `https://<host>/<platform>/<slug>/mcp` (and the second address,
   `https://<host>/iblai/<platform>/<slug>/mcp`) is the **gateway**. It refuses a credential sent
   over plain HTTP (except on loopback), checks `Origin` and `Host` against the server's lists, asks
-  ibl.ai what the caller's credential is granted on that platform (ibl.ai refuses a credential of another platform), limits the call
-  to the toolsets that grant reaches, and forwards to Toolbox on `127.0.0.1:<port>`. A Filesystem
+  ibl.ai what the caller's credential reaches on that platform (ibl.ai refuses a credential of another platform), limits the call
+  to those toolsets, and forwards to Toolbox on `127.0.0.1:<port>`. A Filesystem
   source's two tools it answers itself, not through Toolbox. It writes
   only its own log. On a console hosted elsewhere, its own `/<platform>/<slug>/mcp` answers `404`.
 - Toolbox listens on loopback only, so every call goes through the gateway. An OIDC ID token rides
   along in the header Toolbox expects (for example `entra_token`) and Toolbox verifies it.
 - When an ibl.ai agent calls the server, ibl.ai sends the API key stored in that agent's MCP server
-  on ibl.ai; the gateway sees an ordinary API key.
+  on ibl.ai, and the agent's toolsets as `x-ontology-toolsets`; the gateway sees an ordinary API key
+  and serves only those toolsets.
 
 ## Removed or replaced
 
