@@ -10,11 +10,11 @@ scratch.
 
 | You are | Architecture | Entry point |
 |---|---|---|
-| Starting a **new app for one organization** — yours, or a customer you deploy to (most apps) | **single-org**: the org key is pinned, one server-to-server token, members sign in with SSO | `/iblai-vibe-start` → `/iblai-vibe-ops-init` copies **vibe-starter** |
-| Building **one deployment for many organizations**, users moving between them (the os.ibl.ai model) | **multi-org**: org in the URL, a switcher, re-auth per org | `/iblai-vibe-start` → `/iblai-vibe-ops-init`, then `/iblai-vibe-auth` → "Going multi-org" |
-| Adding ibl.ai to an **existing Next.js app** | either of the above | `/iblai-vibe-start` → `/iblai-vibe-auth`, then the feature skills |
-| Adding ibl.ai to an **existing app that is not Next.js** | either | `/iblai-vibe-start` → `/iblai-api-login`; the `iblai-api-*` skills work anywhere, the components need Next.js |
-| Writing a **script, CI job, or backend** — nobody signs in | **headless**: a Platform API Token per org | `/iblai-vibe-start` → `/iblai-api-login`, then the `iblai-api-*` skill for the family |
+| Starting a **new app for one organization** — yours, or a customer you deploy to (most apps) | **single-org**: the org key is pinned, one server-to-server token, members sign in with SSO | `/iblai-vibe-start` → `/iblai-vibe-ops-init` copies **vibe-starter** → `/iblai-vibe-spec-kit` (required: your description, then Spec Kit) |
+| Building **one deployment for many organizations**, users moving between them (the os.ibl.ai model) | **multi-org**: org in the URL, a switcher, re-auth per org | `/iblai-vibe-start` → `/iblai-vibe-ops-init` → `/iblai-vibe-spec-kit` (required; its first plan goes multi-org with `/iblai-vibe-auth`) |
+| Adding ibl.ai to an **existing Next.js app** | either of the above | `/iblai-vibe-start` → `/iblai-vibe-spec-kit` (recommended) → `/iblai-vibe-auth`, then the feature skills |
+| Adding ibl.ai to an **existing app that is not Next.js** | either | `/iblai-vibe-start` → `/iblai-vibe-spec-kit` (recommended) → `/iblai-api-login`; the `iblai-api-*` skills work anywhere, the components need Next.js |
+| Writing a **script, CI job, or backend** — nobody signs in | **headless**: a Platform API Token per org | `/iblai-vibe-start` → `/iblai-api-login` → `/iblai-vibe-spec-kit` (recommended), then the `iblai-api-*` skill for the family |
 
 How sign-in and organizations really work: [auth-model.md](/developer/base/auth-model).
 The data every app is built on: [domain-model.md](/developer/base/domain-model).
@@ -23,7 +23,7 @@ The data every app is built on: [domain-model.md](/developer/base/domain-model).
 
 0. **Get an organization** — sign up at [ibl.ai/join](https://ibl.ai/join); it creates your account *and your organization*. (Everyone is also in the shared `main` org — that one is not yours.) → [Platform lifecycle](/developer/base/platform-lifecycle)
 1. **Get two values** — your **org key** (on [login.iblai.app/me](https://login.iblai.app/me)) and a **Platform API Token** (os.ibl.ai → Admin → Integrations → API → Add API Key). → [same doc](/developer/base/platform-lifecycle#4-value-two-a-platform-api-token)
-2. **Scaffold and run** — install the skills, run `/iblai-vibe-ops-init`, `pnpm dev`, sign in, pick or create your agent on `/setup`.
+2. **Scaffold and run** — install the skills, run `/iblai-vibe-ops-init`, `pnpm dev`, sign in, pick or create your agent on `/setup`. Then `/iblai-vibe-spec-kit` (required for every new app) turns your description of the app into a spec, a plan and tasks before any code.
 3. **Add the core** — profile, admin area, custom user and org data, memory, analytics, notifications: one skill each, [below](#the-core-app).
 4. **Make it yours** — your pages with shadcn/ui; anything without a component through the REST API ([`/iblai-vibe-api`](/developer/skills/iblai-vibe-api)).
 5. **Charge (optional)** — [`/iblai-vibe-pricing`](/developer/skills/iblai-vibe-pricing): how you are billed, and the three ways to bill your users.
@@ -68,7 +68,7 @@ its headless twin, the `iblai-api-*` skill that documents the same data over RES
 
 ## How money works
 
-- **You** run on prepaid, rechargeable **credits** with a hard ceiling (a free trial, then a plan — Free, Pro, Max or Ultra — picked in the app; opt-in auto-recharge; no per-seat fees). Add your own LLM keys for more models; put **spend caps** on the org, an agent, or one user on one agent. When credits run out the app shows the next step: [`/iblai-vibe-credit-exhaustion`](/developer/skills/iblai-vibe-credit-exhaustion).
+- **You** run on prepaid, rechargeable **credits** with a hard ceiling (a free trial, then a plan — Starter, Pro, Max or Ultra — picked in the app; opt-in auto-recharge; no per-seat fees). Add your own LLM keys for more models; put **spend caps** on the org, an agent, or one user on one agent. When credits run out the app shows the next step: [`/iblai-vibe-credit-exhaustion`](/developer/skills/iblai-vibe-credit-exhaustion).
 - **Your users** can be charged three ways: pay-to-enter for the whole app on your own Stripe key with no commission ([`/iblai-vibe-monetization-app-paywall`](/developer/skills/iblai-vibe-monetization-app-paywall), the [vibe-agent](https://github.com/iblai/vibe-agent) model); per-item sales with subscriptions and revenue dashboards via Stripe Connect ([`/iblai-vibe-monetization`](/developer/skills/iblai-vibe-monetization) → [onboard](/developer/skills/iblai-vibe-monetization-onboard), [configure](/developer/skills/iblai-vibe-monetization-configure), [checkout](/developer/skills/iblai-vibe-monetization-checkout), [subscription](/developer/skills/iblai-vibe-monetization-subscription), [analytics](/developer/skills/iblai-vibe-monetization-analytics)); or reselling platform credits ([`/iblai-vibe-credit`](/developer/skills/iblai-vibe-credit), [`/iblai-vibe-billing`](/developer/skills/iblai-vibe-billing), [`/iblai-vibe-credit-exhaustion`](/developer/skills/iblai-vibe-credit-exhaustion), [`/iblai-vibe-agent-billing`](/developer/skills/iblai-vibe-agent-billing)).
 - One page decides: [`/iblai-vibe-pricing`](/developer/skills/iblai-vibe-pricing).
 

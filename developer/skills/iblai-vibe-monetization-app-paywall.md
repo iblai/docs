@@ -98,16 +98,18 @@ META="$DM/api/core/orgs/$PLATFORM/metadata/"
      `@/components/paywall-gate`).
    - `middleware.ts` (or `proxy.ts`) — let Stripe's embedded checkout load. The SDK's default
      policy allows `js.stripe.com` but not `checkout.stripe.com`, so without this the form
-     never renders on a production build:
+     never renders on a production build. Add to the arrays already in the call (vibe-starter's
+     carry the chat canvas's storage hosts; a second `connectSrc` key does not compile):
 
      ```ts
      return applyCsp(request, {
        requestHeaders,
        mode: process.env.NODE_ENV === 'development' ? 'report-only' : undefined,
-       // Stripe's embedded checkout (the paywall's pay modal).
+       // Stripe's embedded checkout (the paywall's pay modal), beside the
+       // storage hosts the chat's canvas reads shared files from.
        scriptSrc: ['https://checkout.stripe.com'],
-       connectSrc: ['https://checkout.stripe.com'],
-       frameSrc: ['https://checkout.stripe.com'],
+       connectSrc: [...STORAGE_HOSTS, 'https://checkout.stripe.com'],
+       frameSrc: ['blob:', ...STORAGE_HOSTS, 'https://checkout.stripe.com'],
        imgSrc: ['https://*.stripe.com'],
      });
      ```

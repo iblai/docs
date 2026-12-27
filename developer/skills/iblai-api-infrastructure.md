@@ -15,7 +15,7 @@ to the ibl.ai Docker images and platform codebase requires a license — see
 ## When to use
 
 - **Standing up the platform** on your own AWS account (or an existing server / bare
-  metal) — start with [`references/infra-cli.md`](https://github.com/iblai/base/blob/main/skills/ship/iblai-api-infrastructure/references/infra-cli.md), and see
+  metal) — start with [`references/installer.md`](https://github.com/iblai/base/blob/main/skills/ship/iblai-api-infrastructure/references/installer.md), and see
   [`references/aws-architecture.md`](https://github.com/iblai/base/blob/main/skills/ship/iblai-api-infrastructure/references/aws-architecture.md) for the resulting
   topology.
 - **Launching or rebuilding staging environments** from pre-baked AMIs via CI —
@@ -45,10 +45,8 @@ to deploy from:
   and multi-server AWS topology (VPC, subnets, ALB, EC2, ACM certs and their exact
   subdomains, S3 buckets, security groups), the provision → Terraform → Ansible flow, and
   the 9 Ansible roles with their full container inventory.
-- **[`references/infra-cli.md`](https://github.com/iblai/base/blob/main/skills/ship/iblai-api-infrastructure/references/infra-cli.md)** — the `iblai-infra-cli`
-  provisioner: prerequisites, install (uv/pip), `provision` / `setup` / `list` / `status`
-  / `auth` / `destroy` commands, the 9 setup roles, what Terraform + Ansible create,
-  authentication, and the `~/.iblai-infra` workspace.
+- **[`references/installer.md`](https://github.com/iblai/base/blob/main/skills/ship/iblai-api-infrastructure/references/installer.md)** — the platform installer:
+  what it does and how to get it from the ibl.ai team.
 - **[`references/ami-pipeline.md`](https://github.com/iblai/base/blob/main/skills/ship/iblai-api-infrastructure/references/ami-pipeline.md)** — the GitHub Actions
   golden-AMI launch pipeline for `stg1`–`stg4`: permanent vs ephemeral infra, AMI
   contents, the 6 pipeline steps (incl. the 14-step Ansible service-update), timing,

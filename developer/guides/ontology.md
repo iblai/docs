@@ -11,6 +11,7 @@ Connect the systems you already run, dissect them into business terms and relati
 [Docs](https://ibl.ai/docs/os/overview)
 [License: MIT](https://github.com/iblai/ontology/blob/main/LICENSE)
 [SOC 2 Type II](https://ibl.ai)
+[Security](/developer/guides/ontology-security)
 [Next.js](https://nextjs.org)
 [MCP](https://modelcontextprotocol.io)
 
@@ -27,11 +28,35 @@ Ubuntu 22.04, 24.04 or 26.04 on x86-64 · four blocks to paste · built on your 
 
 **▶︎ [Watch the HTTP API demo](https://www.youtube.com/watch?v=gvjs9ZLCvrc)** &nbsp;·&nbsp; _Connect the data source, create an MCP, and connect to an agent in 3 minutes_
 
-[Why ibl.ai/ontology](#why-iblaiontology) · [Every system](#every-system-one-ontology) · [Features](#features) · [How it works](#how-it-works) · [Case studies](#case-studies) · [Screenshots](#screenshots) · [Quick Start](#quick-start) · [Deployment](#deployment) · [Architecture](#architecture) · [FAQ](#faq)
+[What is in this repository](#what-is-in-this-repository) · [Why ibl.ai/ontology](#why-iblaiontology) · [Every system](#every-system-one-ontology) · [Features](#features) · [How it works](#how-it-works) · [Case studies](#case-studies) · [Screenshots](#screenshots) · [Quick Start](#quick-start) · [Deployment](#deployment) · [Architecture](#architecture) · [Security](/developer/guides/ontology-security) · [FAQ](#faq)
 
 ---
 
 **SOC 2 Type II** &nbsp;·&nbsp; Universities, enterprises, and governments run on ibl.ai — [read the case studies →](https://ibl.ai/case-studies)
+
+---
+
+## What is in this repository
+
+|     | What you get                                                                                                                                                                                                                         | Where                                                                                                                                                                                                                                                         |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🧩  | **87 ready-made systems, 1,164 tools.** Pick a vendor's tile and its address, sign-in and endpoints are filled in, with only the reads ticked. Each has its vendor's logo and a page of its own.                                     | [Every system](/developer/guides/ontology-systems)                                                                                                                                                                                                                        |
+| 🏢  | **11 sector servers.** One MCP server per sector (enterprise, financial services, healthcare, government, legal, manufacturing, cybersecurity, nonprofit, small business, higher education, K-12), seeded when the server starts.    | [Sectors](/developer/guides/ontology-sectors)                                                                                                                                                                                                                             |
+| 📁  | **Files and documents over MCP.** A folder on your server as four read-only tools: list, read, find and search. PDF (scans included), Word, Excel, PowerPoint and OpenDocument files are read as text, safely.                       | [Serving a folder of files](/developer/guides/ontology-filesystem-mcp)                                                                                                                                                                                                    |
+| 🤖  | **Every assistant.** Step-by-step guides for Claude, ChatGPT, Gemini, Copilot and Grok, and a worked run with opencode; every system's page repeats the steps with its own names.                                                    | [Claude](/developer/guides/ontology-connect-claude) · [ChatGPT](/developer/guides/ontology-connect-chatgpt) · [Gemini](/developer/guides/ontology-connect-gemini) · [Copilot](/developer/guides/ontology-connect-copilot) · [Grok](/developer/guides/ontology-connect-grok) · [opencode](/developer/guides/ontology-connect-opencode) |
+| 🗄️  | **Databases as business terms.** PostgreSQL, MySQL, Snowflake and ClickHouse dissected into terms a person certifies, each served as a tool with fixed SQL.                                                                          | [Connect data sources](/developer/guides/ontology-connect-data-sources)                                                                                                                                                                                                   |
+| 🌐  | **Any HTTP API.** A system with no tile is connected from its OpenAPI document or the endpoints you name.                                                                                                                            | [Add a ready-made system](/developer/guides/ontology-add-a-ready-made-system)                                                                                                                                                                                             |
+| 🚀  | **One path from a laptop to a live server.** Demo mode, a local Docker run, then an install on your own server, with seeding and the checks at each step.                                                                            | [Run locally, then deploy](/developer/guides/ontology-run-locally-and-deploy)                                                                                                                                                                                             |
+| 🔐  | **Security in layers.** One deployment per customer, never shared. Sign-in, a policy per toolset, API keys limited to toolsets, allowed origins, rate limits, secrets that stay on your server, and a log of every call and refusal. | [Security](/developer/guides/ontology-security) · [Permissions](/developer/guides/ontology-permissions)                                                                                                                                                                                           |
+
+<table>
+<tr>
+<td width="50%"><img src="https://raw.githubusercontent.com/iblai/ontology/main/docs/guides/screenshots/catalog-logos.png" alt="The catalog of ready-made systems, each tile with its vendor's logo">
+Ready-made systems — 87 tiles, each a vendor's API with its tools filled in</td>
+<td width="50%"><img src="https://raw.githubusercontent.com/iblai/ontology/main/docs/guides/screenshots/filesystem-playground-document.png" alt="The Playground reading a PDF from a shared folder as text">
+Documents — a PDF in a shared folder, read as text by an agent's tool</td>
+</tr>
+</table>
 
 ---
 
@@ -40,7 +65,7 @@ Ubuntu 22.04, 24.04 or 26.04 on x86-64 · four blocks to paste · built on your 
 | Why                                | What it means                                                                                                                                                                                                                   |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 🔓 **Your code, your data**        | MIT-licensed and built from this source on your own server. The ontology, the database passwords and the MCP servers stay in your network, and ibl.ai/ontology keeps no database of its own.                                    |
-| 🧭 **One ontology, every system**  | SQL connections and HTTP API connections become one set of business terms and relationships: a Student is the same Student in the SIS, the LMS and the CRM.                                                                     |
+| 🧭 **One ontology, every system**  | SQL connections and HTTP API connections become one set of business terms and relationships: a Customer is the same Customer in the CRM, the billing system and the help desk.                                                  |
 | ✅ **People certify, agents call** | The engine suggests terms, joins and metrics, and a person certifies them. A certified term becomes a tool with a fixed definition and fixed SQL, so an agent picks the right one and cannot widen it.                          |
 | 🤖 **Any agent, over MCP**         | ibl.ai agents, Claude, Codex, Cursor or your own code call the same endpoint, and each caller sees only the toolsets its grant reaches.                                                                                         |
 | 🏢 **Enterprise-ready**            | Read-only SQL connections, ibl.ai SSO and RBAC, Microsoft Entra ID, Google and custom OIDC, allowed origins and hosts, API keys limited to toolsets, rate limits, and a log of every call and every refusal.                    |
@@ -52,17 +77,17 @@ Ubuntu 22.04, 24.04 or 26.04 on x86-64 · four blocks to paste · built on your 
 
 Most agent integrations are wired one system at a time. ibl.ai/ontology reads the systems you already run into one set of terms, and serves them to every agent.
 
-| System                                 |     | Status                                                                                                                                                                                       |
-| -------------------------------------- | --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **PostgreSQL**                         | 🐘  | Dissected into terms and served as tools                                                                                                                                                     |
-| **MySQL**                              | 🐬  | Dissected into terms and served as tools                                                                                                                                                     |
-| **Snowflake**                          | ❄️  | Dissected into terms and served as tools                                                                                                                                                     |
-| **ClickHouse**                         | ⚡  | Dissected into terms and served as tools                                                                                                                                                     |
-| **HTTP APIs**                          | 🌐  | Any system with an HTTP API, served as named tools from an OpenAPI document or the endpoints you name; twenty-three come ready-made, thirteen of them for Google Workspace and Microsoft 365 |
-| **Filesystem**                         | 📁  | A folder or file on your server, served as tools to list and read text files; not dissected                                                                                                  |
-| **Trino · Databricks**                 | 🧱  | Dissected into terms and shown on the map; not served as tools                                                                                                                               |
-| **DuckDB · HeavyDB · Kyuubi · SQLite** | 🔜  | SQL connections coming soon                                                                                                                                                                  |
-| **SQL Server · Oracle · BigQuery**     | 🔜  | SQL connections coming soon                                                                                                                                                                  |
+| System                                 |     | Status                                                                                                                                                             |
+| -------------------------------------- | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **PostgreSQL**                         | 🐘  | Dissected into terms and served as tools                                                                                                                           |
+| **MySQL**                              | 🐬  | Dissected into terms and served as tools                                                                                                                           |
+| **Snowflake**                          | ❄️  | Dissected into terms and served as tools                                                                                                                           |
+| **ClickHouse**                         | ⚡  | Dissected into terms and served as tools                                                                                                                           |
+| **HTTP APIs**                          | 🌐  | Any system with an HTTP API, served as named tools from an OpenAPI document or the endpoints you name; eighty-seven come ready-made, with 1,164 tools between them |
+| **Filesystem**                         | 📁  | A folder on your server, served as tools to list, read, find and search: text files, PDF, Word, Excel, PowerPoint and OpenDocument; not dissected                  |
+| **Trino · Databricks**                 | 🧱  | Dissected into terms and shown on the map; not served as tools                                                                                                     |
+| **DuckDB · HeavyDB · Kyuubi · SQLite** | 🔜  | SQL connections coming soon                                                                                                                                        |
+| **SQL Server · Oracle · BigQuery**     | 🔜  | SQL connections coming soon                                                                                                                                        |
 
 **An HTTP API connection reaches everything else.** If a system has an HTTP API, it can be
 connected today, with no connector to wait for: a CRM, an SIS, an LMS, a ticketing system, a
@@ -71,7 +96,7 @@ endpoints, or name them by hand; each becomes a tool. Reads and writes go in sep
 so you decide per agent whether it may only look or also act, and the upstream credential stays
 on your server: a key in a header, or an OAuth 2.0 sign-in whose token the server renews.
 
-**Twenty-three systems come ready-made, thirteen of them for Google Workspace and Microsoft 365.**
+**Eighty-seven systems come ready-made, with 1,164 tools between them.**
 Picking a tile fills in the connection form: the vendor's address, or an example of one where
 each customer has their own; how it signs in; and a chosen set of endpoints, with the reads ticked
 and the changes left for you to tick. Every field stays editable. OAuth tokens are held in your
@@ -104,8 +129,11 @@ From 1 February 2027, Google requires AI agents to reach Google Workspace throug
 servers rather than the REST APIs these six tiles call; agents that call the REST APIs directly
 are held to its Standard Tier's published limits.
 
-The other ten are Blackboard Learn, Canvas LMS, Change Healthcare, Clever, Clio Manage,
-OneRoster 1.2, SAM.gov, Socrata Open Data, Workday and Zendesk.
+The table above is the thirteen Google Workspace and Microsoft 365 tiles. The other seventy-four
+cover the systems an organization already runs: Salesforce, HubSpot, ServiceNow, Jira, Slack,
+Zendesk, Workday, NetSuite, QuickBooks, Stripe, Okta, CrowdStrike, Epic and other FHIR servers,
+Canvas, Blackboard, Ellucian, Clio, SAM.gov and more. Each has its own page with its tools, what
+to have ready and how it was checked: [every ready-made system](/developer/guides/ontology-systems).
 
 On the other side, anything that speaks MCP can call it: ibl.ai agents, attached in one dialog; Claude Desktop and Claude Code; Codex CLI; Cursor and Windsurf; your own code with the MCP SDK; cURL ([connecting agents](/developer/guides/ontology-connect-agents)).
 
@@ -121,7 +149,9 @@ On the other side, anything that speaks MCP can call it: ibl.ai agents, attached
 
 - **SQL connections** — PostgreSQL, MySQL, Snowflake and ClickHouse by connection URL, with a schema scope and a connection test
 - **HTTP API connections** — any system with an HTTP API, no connector needed: a base URL and an OpenAPI document, then tick the endpoints to wrap as tools; a key in a header or an OAuth 2.0 sign-in
-- **Ready-made systems** — twenty-three tiles in the catalog, thirteen of them for Google Workspace and Microsoft 365, each with its sign-in and a chosen set of endpoints filled in, only the reads ticked
+- **Ready-made systems** — eighty-seven tiles in the catalog, each with its vendor's logo, with its sign-in and a chosen set of endpoints filled in, only the reads ticked
+- **Sector servers** — eleven ready-made MCP servers, one per sector, seeded at install from the credentials you set
+- **Files and documents** — a folder on your server as four read-only tools; PDF (scans included), Word, Excel, PowerPoint and OpenDocument files are read as text
 - **Prebuilt toolsets** — raw SQL per database
 - **Secrets on your server** — database passwords and upstream API keys are saved there and nowhere else
 
@@ -129,7 +159,7 @@ On the other side, anything that speaks MCP can call it: ibl.ai agents, attached
 
 - **Map** — tables under the business terms the engine named, clustered by system
 - **Ontology** — object types, link types, metrics, actions and tags, each certified or suggested
-- **PII detection** — personal columns are tagged, and their samples masked before any reaches a model
+- **PII detection** — columns that look personal are tagged, so a person can review them before anything is certified
 - **Catalog** — every database, schema, table and column the engine read
 
 </td>
@@ -175,12 +205,12 @@ screenshots.
 
 ## Built with
 
-| For                                         | ibl.ai/ontology uses                                                                                                                              |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Inferring terms, joins and metrics          | [NVIDIA auto-ontology](https://github.com/NVIDIA/auto-ontology) 1.2.0, as NVIDIA's own published images, with a Postgres of its own               |
-| Serving tools over MCP                      | [Google MCP Toolbox](https://github.com/googleapis/mcp-toolbox) 1.16.0, one process per MCP server on your server's loopback                      |
-| Sign-in, roles, API keys and agents         | The ibl.ai platform, through [`@iblai/iblai-js`](https://www.npmjs.com/package/@iblai/iblai-js); the shell matches [os.ibl.ai](https://os.ibl.ai) |
-| The pages, the host API and the MCP gateway | Next.js 16 and React 19, in this repository                                                                                                       |
+| For                                         | ibl.ai/ontology uses                                                                                                                                         |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Inferring terms, joins and metrics          | [NVIDIA auto-ontology](https://github.com/NVIDIA/auto-ontology) 1.2.0, as NVIDIA's own published images or built from its source, with a Postgres of its own |
+| Serving tools over MCP                      | [Google MCP Toolbox](https://github.com/googleapis/mcp-toolbox) 1.16.0, one process per MCP server on your server's loopback                                 |
+| Sign-in, roles, API keys and agents         | The ibl.ai platform, through [`@iblai/iblai-js`](https://www.npmjs.com/package/@iblai/iblai-js); the shell matches [os.ibl.ai](https://os.ibl.ai)            |
+| The pages, the host API and the MCP gateway | Next.js 16 and React 19, in this repository                                                                                                                  |
 
 ---
 
@@ -223,10 +253,25 @@ Every page and tab, with what each control does → [docs/console.md](/developer
 
 ---
 
+### Ready-made systems and files
+
+<table>
+<tr>
+<td width="50%"><img src="https://raw.githubusercontent.com/iblai/ontology/main/docs/guides/screenshots/catalog-logos.png" alt="The catalog of ready-made systems">
+Ready-made systems — pick a vendor's tile and its tools are filled in (<a href="https://github.com/iblai/ontology/blob/main/docs/systems/README.md">every system</a>)</td>
+<td width="50%"><img src="https://raw.githubusercontent.com/iblai/ontology/main/docs/guides/screenshots/filesystem-server.png" alt="A server that serves a folder of files">
+Files — a folder on your server as four read-only tools (<a href="https://github.com/iblai/ontology/blob/main/docs/guides/filesystem-mcp.md">how</a>)</td>
+</tr>
+</table>
+
 ## Quick Start
 
 This runs ibl.ai/ontology in **demo mode**: sample data, with no ibl.ai account and no engine.
 For the real thing, see [With a real engine](#with-a-real-engine) or [Deployment](#deployment).
+
+> **NVIDIA auto-ontology is needed to run the real server.** Without it the process starts, but
+> Systems, Map, Ontology and the MCP server builder answer with an error. It runs with Docker or
+> without it: [docs/dev_local.md](/developer/guides/ontology-dev-local) sets up either one.
 
 ```bash
 git clone https://github.com/iblai/ontology.git
@@ -235,7 +280,7 @@ pnpm install
 NEXT_PUBLIC_DEMO=1 pnpm dev   # demo mode
 ```
 
-**Using [Claude Code](https://claude.ai/claude-code)?** Read [`AGENTS.md`](https://github.com/iblai/ontology/blob/main/AGENTS.md) first: this is Next.js 16, and its conventions differ from earlier releases.
+**Using [Claude Code](https://claude.ai/claude-code) or another coding agent?** Point it at [`AGENTS.md`](https://github.com/iblai/ontology/blob/main/AGENTS.md) first: this is Next.js 16, and its conventions differ from earlier releases. Asked to run the real server, the agent sets up NVIDIA's engine from there, with Docker if the machine has it and without it if not.
 
 Open `http://localhost:3000`. Demo mode needs no ibl.ai account and no
 engine: it uses a fixed session and the sample data in [`lib/mock.ts`](https://github.com/iblai/ontology/blob/main/lib/mock.ts), and the SDK
@@ -244,8 +289,12 @@ panels show a notice. Node.js 26 and pnpm 12, as [`.tool-versions`](https://gith
 
 ### With a real engine
 
-On one host, as a developer runs it: the pages and the server half (the host API, the MCP gateway,
-Toolbox and their files) on one origin.
+The shortest way is [docs/dev_local.md](/developer/guides/ontology-dev-local): blocks to paste that set up the engine
+and ibl.ai/ontology together, [with Docker](/developer/guides/ontology-dev-local#with-docker) or
+[without it](/developer/guides/ontology-dev-local#without-docker).
+
+By hand, from a checkout of the engine, with Docker: the pages and the server half (the host API,
+the MCP gateway, Toolbox and their files) on one origin.
 
 1. Start the engine from a checkout of NVIDIA/auto-ontology. Fill in its `.env` as its README
    says, but set `APP_URL=http://localhost:3100` and leave `CONNECTION_STRINGS` empty. The override
@@ -270,9 +319,12 @@ Toolbox and their files) on one origin.
    pnpm dev                      # http://localhost:3000 → signs in with ibl.ai
    ```
 
-   `ONTOLOGY_PLATFORM` is the key of the ibl.ai platform the engine belongs to. With `AO_URL` set
-   and no `ONTOLOGY_PLATFORM` the dev server refuses to start. Any other platform you sign in to
-   is answered `403` "This server serves another platform."
+   `AO_URL` is on by default in `.env.example`; leave it on. `ONTOLOGY_PLATFORM` is the key of the
+   ibl.ai platform the engine belongs to: without it the dev server refuses to start. The
+   console switches you to that platform as it opens, and signs you out of ibl.ai when you do not
+   belong to it ([docs/auth.md](/developer/guides/ontology-auth#5-platform)). A coding agent
+   asked to start the server asks you for this key first, when it is not set
+   ([AGENTS.md](https://github.com/iblai/ontology/blob/main/AGENTS.md)).
 
 One engine serves one platform. To serve several from one host, leave `AO_URL` and
 `ONTOLOGY_PLATFORM` unset and write each platform's engine, on another machine, to
@@ -282,6 +334,13 @@ One engine serves one platform. To serve several from one host, leave `AO_URL` a
 ---
 
 ## Deployment
+
+**The whole path in one page:** [run the app and the connectors locally, then deploy them live](/developer/guides/ontology-run-locally-and-deploy)
+covers demo mode, a real local run, adding ready-made systems, seeding a sector's MCP server,
+calling it, the install on a server and connecting Claude, ChatGPT, Gemini, Copilot and Grok.
+
+**Adding a system to the library:** [add a ready-made system](/developer/guides/ontology-add-a-ready-made-system)
+covers the definition, the notes, the tile's logo, the screenshot, the page and the sector seed.
 
 ibl.ai/ontology runs on your own server, inside your network. The ibl.ai platform provides
 sign-in, roles, API keys and agents; your server keeps the ontology, the database passwords and
@@ -297,8 +356,8 @@ install points there by default. A self-hosted platform is under [Advanced](#adv
    platform:
 
    ```bash
-   ONTOLOGY_PLATFORM=example-university
-   ONTOLOGY_HOST=ontology.example.edu
+   ONTOLOGY_PLATFORM=example-company
+   ONTOLOGY_HOST=ontology.example.com
    ```
 
    ibl.ai/ontology is built on the server from this repository and run by systemd
@@ -309,10 +368,10 @@ install points there by default. A self-hosted platform is under [Advanced](#adv
    **Or with Docker alone.** Build ibl.ai/ontology's image on the server from this repository's
    [`Dockerfile`](https://github.com/iblai/ontology/blob/main/Dockerfile) and let Compose run it beside the engine: no Node on the server, and
    still nothing prebuilt from ibl.ai
-   ([docs/install_docker_local.md](https://github.com/iblai/ontology/blob/main/docs/install_docker_local.md)).
+   ([docs/install_docker_local.md](/developer/guides/ontology-install-docker-local)).
 
    **Or on a machine of your own.** With no host name and no Caddy, with Docker or with none, at
-   `http://localhost:3000` on that machine only ([docs/dev_local.md](https://github.com/iblai/ontology/blob/main/docs/dev_local.md)).
+   `http://localhost:3000` on that machine only ([docs/dev_local.md](/developer/guides/ontology-dev-local)).
 
 2. **Sign in**
 
@@ -421,7 +480,7 @@ on screen comes from in [docs/data-sources.md](/developer/guides/ontology-data-s
 | [`deploy/iblai-ontology.service`](https://github.com/iblai/ontology/blob/main/deploy/iblai-ontology.service)                 | The systemd unit of ibl.ai/ontology built from source on the server ([docs/install.md](/developer/guides/ontology-install))                                                                                                                                                                                   |
 | [`deploy/install.sh`](https://github.com/iblai/ontology/blob/main/deploy/install.sh)                                         | Optional: prepares an Ubuntu server and installs ibl.ai/ontology as an image ([docs/operations.md](/developer/guides/ontology-operations#the-console-as-an-image))                                                                                                                                            |
 | [`deploy/auto-ontology.override.yml`](https://github.com/iblai/ontology/blob/main/deploy/auto-ontology.override.yml)         | For development: runs a local checkout of the engine on the host's network, on loopback, its web app on `3100`; not part of a release                                                                                                                                                      |
-| [`Dockerfile`](https://github.com/iblai/ontology/blob/main/Dockerfile)                                                       | ibl.ai/ontology's image: Next's standalone build of the whole app with the Toolbox binary; the ibl.ai addresses are build arguments. Built on your own server ([docs/install_docker_local.md](https://github.com/iblai/ontology/blob/main/docs/install_docker_local.md)), or by ibl.ai as `public.ecr.aws/ibleducation/iblai-ontology` |
+| [`Dockerfile`](https://github.com/iblai/ontology/blob/main/Dockerfile)                                                       | ibl.ai/ontology's image: Next's standalone build of the whole app with the Toolbox binary; the ibl.ai addresses are build arguments. Built on your own server ([docs/install_docker_local.md](/developer/guides/ontology-install-docker-local)), or by ibl.ai as `public.ecr.aws/ibleducation/iblai-ontology` |
 | [`.github/workflows/release.yml`](https://github.com/iblai/ontology/blob/main/.github/workflows/release.yml)                 | On every push to `main`: release-it for the version and the changelog, then a published release with the install files                                                                                                                                                                     |
 | [`.env.example`](https://github.com/iblai/ontology/blob/main/.env.example)                                                   | Environment settings                                                                                                                                                                                                                                                                       |
 | [`scripts/screenshots.mjs`](https://github.com/iblai/ontology/blob/main/scripts/screenshots.mjs)                             | Regenerates every screenshot in `docs/screenshots/`                                                                                                                                                                                                                                        |
@@ -537,21 +596,35 @@ More: [permissions](/developer/guides/ontology-permissions).
 
 #### 8. Can it read files on my server?
 
-Yes, text files. A Filesystem connection serves one folder or file under `ONTOLOGY_LOCAL_ROOT` as
-two tools, one to list a folder and one to read a file. Files whose name starts with a dot are
-never read, and PDF, Office files and images are not read at all.
+Yes. A Filesystem connection serves one folder or file under `ONTOLOGY_LOCAL_ROOT` as four
+tools, all reads: list a folder, read a file, find files by name and search the text inside them.
+Text files are read as they are. A PDF, a Word, Excel or PowerPoint file and an OpenDocument file
+are read as their text, in a separate worker with fixed limits on size, memory and time; nothing
+a document carries (a macro, a script, a formula) is ever run. Files whose name starts with a dot
+are never read. The pictures inside a PDF (a scanned page, a photographed letter) are read too,
+with the open-source Tesseract engine on the server's own processor: no GPU, no account, and no
+page leaves the server.
 
-More: [connect data sources](/developer/guides/ontology-connect-data-sources#adding-a-filesystem).
+![The Playground reading a scanned letter: the answer is the words in the picture](https://raw.githubusercontent.com/iblai/ontology/main/docs/guides/screenshots/filesystem-playground-scan.png)
+
+<img src="https://raw.githubusercontent.com/iblai/ontology/main/docs/guides/screenshots/filesystem-tools.png" alt="The four tools a filesystem adds: list_files, read_file, find_files and search_files" width="720">
+
+<img src="https://raw.githubusercontent.com/iblai/ontology/main/docs/guides/screenshots/filesystem-playground-search.png" alt="The Playground searching a shared folder for a word and answering the lines that hold it" width="820">
+
+More: [serving a folder of files over MCP](/developer/guides/ontology-filesystem-mcp), a worked example with every
+security rule and limit, and [connect data sources](/developer/guides/ontology-connect-data-sources#adding-a-filesystem).
 
 ### Security and data
+
+Every layer, with diagrams, is set out in [SECURITY.md](/developer/guides/ontology-security): each customer runs a deployment of their own, in an isolated network where a firewall admits only the parties that consume it, and a call passes the network edge, the gateway's checks, the caller's grants and the secret store before any data is read.
 
 #### 9. Does my data leave my network?
 
 No. ibl.ai/ontology runs on your server, and the ontology, the passwords and the MCP servers stay
 there.
 
-If you give the engine a model key, its model calls go to the address you set, with the samples of
-personal columns masked first.
+If you give the engine a model key, its model calls go to the address you set, and they can
+include samples of your data. Without a model key, nothing is sent to a model.
 
 More: [a model](/developer/guides/ontology-operations#a-model), [network](/developer/guides/ontology-network).
 
@@ -675,7 +748,7 @@ Yes, on a machine of your own, with Docker or without it. It answers at `http://
 on that machine only, still needs the internet for ibl.ai sign-in, and ibl.ai's agents cannot
 call it.
 
-More: [run it on your own machine](https://github.com/iblai/ontology/blob/main/docs/dev_local.md).
+More: [run it on your own machine](/developer/guides/ontology-dev-local).
 
 #### 26. Why is Docker there if it is built from source?
 
@@ -684,8 +757,8 @@ your server from this repository. It can run in Docker too, as an image you buil
 from this repository's `Dockerfile`. On a machine of your own it can also run with no Docker at
 all, the engine built from NVIDIA's source.
 
-More: [install](/developer/guides/ontology-install), [the Docker install](https://github.com/iblai/ontology/blob/main/docs/install_docker_local.md),
-[your own machine](https://github.com/iblai/ontology/blob/main/docs/dev_local.md#without-docker).
+More: [install](/developer/guides/ontology-install), [the Docker install](/developer/guides/ontology-install-docker-local),
+[your own machine](/developer/guides/ontology-dev-local#without-docker).
 
 #### 27. Can one server serve several platforms?
 
@@ -716,14 +789,19 @@ We welcome contributions! Open an issue or a pull request. Before you push, run 
 - [Documentation](https://ibl.ai/docs/os/overview)
 - [ibl.ai/ontology](https://ibl.ai/product/agentic-ontology) — the product page
 - [Install](/developer/guides/ontology-install) — four blocks to paste on a fresh Ubuntu server
-- [Install with Docker, built locally](https://github.com/iblai/ontology/blob/main/docs/install_docker_local.md) — the same four blocks, with ibl.ai/ontology as an image built on the server
+- [Install with Docker, built locally](/developer/guides/ontology-install-docker-local) — the same four blocks, with ibl.ai/ontology as an image built on the server
 - [Operations](/developer/guides/ontology-operations) — looking after that server: settings, a model, upgrades, backups, the image, failures
 - [Walkthrough](/developer/guides/ontology-console) — every page with screenshots, and what each control does
 - [Connect data sources](/developer/guides/ontology-connect-data-sources) — SQL and HTTP API connections: read-only logins, scope, PII, what Connect & Dissect does, troubleshooting
-- [Connect Gmail and Google Workspace](https://github.com/iblai/ontology/blob/main/docs/guides/connect-google-workspace.md) — step by step, from the app in Google Cloud to an agent reading one mailbox
-- [Connect Outlook and Microsoft 365](https://github.com/iblai/ontology/blob/main/docs/guides/connect-microsoft-365.md) — step by step, from the app in Microsoft Entra to an agent reading Outlook
+- [Connect Gmail and Google Workspace](/developer/guides/ontology-connect-google-workspace) — step by step, from the app in Google Cloud to an agent reading one mailbox
+- [Connect Outlook and Microsoft 365](/developer/guides/ontology-connect-microsoft-365) — step by step, from the app in Microsoft Entra to an agent reading Outlook
+- [Security](/developer/guides/ontology-security) — one deployment per customer, and what each layer checks, from the network edge to document parsing, with diagrams
 - [Permissions](/developer/guides/ontology-permissions) — policies and toolsets, sign-in methods, row-level restriction, PII, writes, origins, audit
 - [Connect agents](/developer/guides/ontology-connect-agents) — ibl.ai agents, Claude Desktop and Claude Code, Codex, Cursor, Python, cURL
+- [Run locally, then deploy live](/developer/guides/ontology-run-locally-and-deploy) — one path from demo mode to a live server: the app, the connectors, seeding, the checks at each step
+- [Ready-made systems](/developer/guides/ontology-systems) — one page per connector: its tools, credentials, and how to connect it to Claude, ChatGPT, Gemini, Copilot and Grok
+- [Sectors](/developer/guides/ontology-sectors) — one MCP server per sector, seeded at install
+- Connect an assistant: [Claude](/developer/guides/ontology-connect-claude) · [ChatGPT](/developer/guides/ontology-connect-chatgpt) · [Gemini](/developer/guides/ontology-connect-gemini) · [Copilot](/developer/guides/ontology-connect-copilot) · [Grok](/developer/guides/ontology-connect-grok) · [opencode](/developer/guides/ontology-connect-opencode)
 - [Authentication](/developer/guides/ontology-auth) — ibl.ai SSO: the session as iblai/os implements it, how it is wired here, configuration, demo mode
 - [Network](/developer/guides/ontology-network) — topology, inbound, outbound to `ext.ibl.ai` and data sources, what runs where, hardening
 - [Data sources](/developer/guides/ontology-data-sources) — where every value on screen comes from, and where each thing is saved

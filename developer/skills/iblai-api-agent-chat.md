@@ -63,7 +63,7 @@ token and `unique_id` - do not commit secrets:
 ```
 
 After adding it, the assistant gains the server's
-`get_mentor_response(prompt, session_id?)` tool. Each call is one chat turn:
+`get_response(prompt, session_id?)` tool. Each call is one chat turn:
 the agent replies as it does in the chat screen, with its own instructions,
 tools and trained documents. The tool returns the full reply text, ending with
 a `session_id: <id>` line (also in the result's structured content).
@@ -85,7 +85,7 @@ server's `401`, registers itself, and opens an ibl.ai page in the browser.
    that names the agent and the app: **Connect** or **Cancel**. The page
    shows the signed-in email, **Switch account** (signs the SPA out and
    starts again) and **Contact support** (the organization's support address).
-3. Back in the app, `get_mentor_response` works as with a key. The user must
+3. Back in the app, `get_response` works as with a key. The user must
    be an active member of the agent's organization; for a `main` agent shared
    with every organization the connection is on the user's organization, picked
    on the page when they are on several.

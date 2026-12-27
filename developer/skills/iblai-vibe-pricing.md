@@ -24,7 +24,7 @@ your app with the SDK / REST surface in §4.
 | Concept | What it means for you | Where |
 |---|---|---|
 | **Credits** | A prepaid, rechargeable balance. Agent usage (LLM calls, RAG, voice, …) draws it down. When it is spent, agents pause — the balance is a hard ceiling you set — and the app shows the next step: Billing for an admin, the plan picker for a free-trial user, a contact-your-admin notice for everyone else (`/iblai-vibe-credit-exhaustion`). | Billing → Credits (`Add Credits`) |
-| **Plan** | A **free trial** first (sign-up lands you on the main organization with trial credits). **Upgrade** opens the plan picker — **Free** ($0, no card; your own workspace), **Pro**, **Max**, **Ultra** (monthly credit allowances, through Stripe; [ibl.ai/pricing](https://ibl.ai/pricing)). Once on a plan, **Change Plan** moves between them: a dearer plan is swapped in and charged today, a cheaper one is swapped in and priced from the next renewal; only Free waits for the end of the period. | Billing → Credits, the navbar widget |
+| **Plan** | A **free trial** first (sign-up lands you on the main organization with trial credits). **Upgrade** opens the plan picker — **Starter** ($0, no card; your own workspace), **Pro**, **Max**, **Ultra** (monthly credit allowances, through Stripe; [ibl.ai/pricing](https://ibl.ai/pricing)). Once on a plan, **Change Plan** moves between them: a dearer plan is swapped in and charged today, a cheaper one is swapped in and priced from the next renewal; only Starter waits for the end of the period. | Billing → Credits, the navbar widget |
 | **Payment method** | Kept by Stripe. **Add Credits** takes one on the way when none is on file (Stripe's customer portal, then back to the page to complete the charge); **Auto Recharge** needs one on file first. | Billing → Credits |
 | **Auto Recharge** | Opt-in. Threshold, recharge amount, and an optional spending limit (defaults when enabled empty: $5 threshold / $16 recharge; spending limit `Unlimited` unless set). | Billing → Manage Usage |
 | **Your own LLM keys** | Admins add provider keys (OpenAI, Anthropic, Google, Azure per-deployment, …) under **Integrations → Secrets → LLMs**. Agents can then choose those models. Costs attributed to each provider/model appear in **Analytics → Costs**. | Integrations → LLMs; `/iblai-vibe-agent-llm` |
@@ -48,7 +48,7 @@ set anything).
 | Admin sees | Billing tab | `/paywall/setup`: free / one-time / monthly, then Connect with Stripe | `MonetizationTab` in Account: paywall config, prices, subscribers, revenue |
 | Needs an operator flag | `show_paywall` | none | `enable_monetization` |
 | Choose when | Your org resells ibl.ai usage to its own admins/trial users | "One app, one price, my customers" (the [`iblai/vibe-agent`](https://github.com/iblai/vibe-agent) model) | A marketplace of agents/courses with per-item prices, trials, subscriptions, and revenue reporting |
-| Skill | `/iblai-vibe-credit`, `/iblai-vibe-billing`, `/iblai-vibe-credit-exhaustion` | `/iblai-vibe-monetization-app-paywall` | `/iblai-vibe-monetization` (family index) |
+| Skill | `/iblai-vibe-ecommerce` (family index): `/iblai-vibe-credit`, `/iblai-vibe-plan-picker`, `/iblai-vibe-billing`, `/iblai-vibe-credit-exhaustion` | `/iblai-vibe-monetization-app-paywall` | `/iblai-vibe-monetization` (family index) |
 
 Decision in three questions:
 
@@ -93,6 +93,8 @@ Details of every endpoint and error code for rails B and C:
 
 ## Related skills
 
+- `/iblai-vibe-ecommerce` — rail A's family index: the journey from sign-up to added credits
+- `/iblai-vibe-plan-picker` — the plan picker (Starter, Pro, Max, Ultra) and the Stripe round trip
 - `/iblai-vibe-credit` — the navbar credit widget (rail A)
 - `/iblai-vibe-billing` — org Billing page: plan, credits, spend limits, agent limits
 - `/iblai-vibe-credit-exhaustion` — what the app shows when credits run out; the free-trial gate; an embedded OS agent handing it to the page

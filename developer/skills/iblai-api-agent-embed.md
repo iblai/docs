@@ -172,9 +172,9 @@ curl -X PUT \
   a host that ships the SDK's credits flows can take it over with the
   `handlecreditexhaustion` attribute — the frames it then posts are in
   [`references/embed-guide.md`](https://github.com/iblai/base/blob/main/skills/agents/iblai-api-agent-embed/references/embed-guide.md) §5, the host side in
-  `/iblai-vibe-credit-exhaustion`. Not live yet: the OS sends that frame only
-  from iblai/os#677, which is still open, so until that release the attribute
-  is accepted and the embed keeps its own modals.
+  `/iblai-vibe-credit-exhaustion`. The OS sends that frame from v1.6.0
+  (iblai/os#677; hosted os.ibl.ai runs it); an older self-hosted OS accepts the
+  attribute and keeps its own modals.
 
 ## Reference material
 
