@@ -38,6 +38,31 @@ Authorization: Api-Token {api_key}
 Content-Type: application/json   (for JSON bodies)
 ```
 
+## The /v1 API and the MCP server
+
+The same endpoints are also served on the `/v1` API and by an MCP server. Use these where the platform runs them; the legacy paths above keep working.
+
+### /v1 paths
+
+Base: `https://api.$DOMAIN/v1/course-creation/`. The organization goes in the `iblai-org` header and the acting user in `iblai-user`, not in the path:
+
+```
+Authorization: Api-Token {api_key}
+iblai-org: {org}
+iblai-user: {user_id}
+```
+
+Each legacy path maps one to one, without the trailing slash: `course-creation/tasks/{task_id}/start/` is `/v1/course-creation/tasks/{task_id}/start`, and so on. One rename: student progress is `GET /v1/course-creation/course/{course_id}/user-progress?target_username={username}`. The files routes are `/v1/course-creation/files` and `/v1/course-creation/files/{id}` (`GET`, `POST` multipart, `PUT`, `PATCH`, `DELETE`).
+
+### MCP server
+
+`https://asgi.data.$DOMAIN/mcp/course-create/` (server name `iblai-course-create`) has one tool per `/v1/course-creation/*` route, named from the route (`course_creation_tasks_create`, `course_creation_tasks_start_retrieve`, `course_creation_course_full_structure_retrieve`, ...), plus `ping`.
+
+- **Auth:** `Authorization: Bearer <platform API key>`, or a platform admin's DM token with an `iblai-org: {org}` header. The user is always the token's user, and a member who is not an admin of the organization is refused, as on the REST API.
+- **No file upload.** Tool calls send JSON, so uploading a reference file (`POST`/`PUT` on files) is not a tool. Upload through the REST or `/v1` API first, then drive the rest over MCP.
+- **Tools named `*_retrieve` can still change things.** `..._tasks_start_retrieve`, `..._tasks_cancel_retrieve`, `..._tasks_create_course_outline_retrieve`, `..._course_draft_content_for_all_units_retrieve` and `..._course_sync_to_edx_retrieve` start generation, spend credits or publish. Apply the same confirmation rules as below (see **Guardrails**) before calling them.
+- Generation is asynchronous here too: start a task, then poll `course_creation_tasks_retrieve`.
+
 ## EdX Block Hierarchy (critical)
 
 ```

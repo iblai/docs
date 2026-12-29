@@ -63,7 +63,7 @@ token and `unique_id` - do not commit secrets:
 ```
 
 After adding it, the assistant gains the server's
-`get_mentor_response(prompt, session_id?)` tool. Each call is one chat turn:
+`get_response(prompt, session_id?)` tool. Each call is one chat turn:
 the agent replies as it does in the chat screen, with its own instructions,
 tools and trained documents. The tool returns the full reply text, ending with
 a `session_id: <id>` line (also in the result's structured content).
@@ -85,7 +85,7 @@ server's `401`, registers itself, and opens an ibl.ai page in the browser.
    that names the agent and the app: **Connect** or **Cancel**. The page
    shows the signed-in email, **Switch account** (signs the SPA out and
    starts again) and **Contact support** (the organization's support address).
-3. Back in the app, `get_mentor_response` works as with a key. The user must
+3. Back in the app, `get_response` works as with a key. The user must
    be an active member of the agent's organization; for a `main` agent shared
    with every organization the connection is on the user's organization, picked
    on the page when they are on several.
@@ -136,9 +136,18 @@ on the claude.ai or ChatGPT side revokes the token too.
   session id of another user, organization or agent is refused.
 - **Owner-mode tokens only** (when a key is used) - the turn is attributed to
   the token's owner and billed to the token's organization like a turn in the
-  chat screen (credits, spend caps and moderation apply). A refused turn (out of credits, a
-  non-owner-mode token, no access to the agent) comes back as a tool error with
-  the reason.
+  chat screen (credits, spend caps and moderation apply). A refused turn (out of
+  credits, a non-owner-mode token, no access to the agent) comes back as a tool
+  error with the reason.
+- **Out of free credits with a shared agent** - when a user on the default
+  organization uses up the free credits for a `main` agent that offers its own
+  workspace, the turn is not an error: the reply is written to the user, with a
+  "Set up your workspace" link on its own line, and the same link is emailed to
+  them. `structured_content` is `{"error_code": "payment_required",
+  "launch_url": "<link>", "emailed": true|false}`. Show the reply as it is. The
+  link does not expire; it opens a sign-in, then the checkout for the user's own
+  organization with a copy of the agent. Without a link, running out of credits
+  is still a tool error.
 - **Which agents** - your organization's agents, plus `main` agents shared with
   every organization (visibility "viewable by anyone"). Those are chattable with
   any organization's token, and the turn is billed to the caller's organization.

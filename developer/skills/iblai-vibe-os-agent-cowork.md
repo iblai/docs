@@ -107,7 +107,8 @@ skill** when the extension offers it.
 
 - **Automatic** (the default): Cowork clicks, types and submits without
   asking. Use it only on sites you trust.
-- **Ask Me**: it checks with you before it submits a form.
+- **Ask Me**: it checks with you before it submits a form, with an Allow /
+  Deny card in the chat.
 - **Record a skill** watches what you do on the page; **Stop recording**
   shows how many steps it caught.
 
@@ -117,6 +118,7 @@ skill** when the extension offers it.
 |---|---|
 | The pill is grey; hovering it says *Cowork isn’t available in the App Store version of the app.* | The Mac App Store build cannot run the driver. Use the build from ibl.ai |
 | *Cowork isn’t supported on KDE Plasma yet.* / *… on this operating system.* | Linux: KDE Plasma is not supported yet. Use another session |
+| *Cowork is turned off for this agent. An admin can switch on Enable Cowork in the agent’s settings.* | The agent's **Enable Cowork** is off (`/iblai-vibe-agent-setting`). The desktop pill reads it only when the app passes it as `Chat`'s `clientToolsEnabled` (the ibl.ai app does); the side panel needs it on |
 | *Cowork isn’t supported on this desktop session.* | An unsupported Linux session, or (in your own app) a desktop build without Cowork's Rust: see Step 1 below, or hide the pill with `features: { cowork: false }` |
 | *Cowork on GNOME needs the WinRects helper installed, then a session restart.* | Install the helper, sign out and back in |
 | *Turn on “Local Models” first* / *Your local model is too small for Cowork* | Step 4 |
@@ -145,7 +147,7 @@ wiring are in [`references/`](https://github.com/iblai/base/tree/main/skills/age
    Cowork's; the Code pill itself is optional.
 3. **Sign-in** via [`/iblai-vibe-auth`](/developer/skills/iblai-vibe-auth):
    Cowork on the organization's models needs the session token and the org.
-4. **`@iblai/iblai-js@^2.85.1`** (resolves `@iblai/web-containers` 1.81.1).
+4. **`@iblai/iblai-js@^4.3.0`** (resolves `@iblai/web-containers` 3.3.0).
    The guided macOS setup and Code with Cowork are not in releases before
    2.81.0, and the side panel's Record a skill row not before 2.83.0.
 5. **Platform**: a macOS, Windows, or Linux (X11 or Sway) desktop. KDE
@@ -197,7 +199,10 @@ cd src-tauri && cargo check          # must compile before touching the frontend
 
 The SDK `<Chat>` shows the pill on a Tauri desktop that answers
 `check_cua_driver_status`, and the starter's chat page needs no other
-change. `config.features.cowork` (default `true`) is the only switch.
+change. `config.features.cowork` (default `true`) hides it. To let the
+agent's **Enable Cowork** turn it off, pass that setting
+(`enable_client_tools` on the agent's public settings) as `Chat`'s
+`clientToolsEnabled`, as the ibl.ai app does; without it the pill stays on.
 
 The setup's strings name the ibl.ai app (*Switch on ibl.ai in the list*,
 *Restart ibl.ai*). In System Settings macOS lists your app under its own
@@ -233,29 +238,24 @@ the chat's `config`.
 
 ### Step 3 (optional): a browser-extension side panel
 
-In a side panel the same pill drives the open tab through your extension's
-own worker. Pass `config.browse`: `run` gets the person's message while
-Cowork is on, `stop` ends the run, and `recording` adds **Record a skill**.
+In a side panel the same pill lets the agent use the open tab. The tools
+live in your extension's worker: while Cowork is on, the chat asks the panel
+for them and offers them to the agent as the turn's client tools, so a panel
+turn is an ordinary chat turn. Pass `config.browse`, and on `Chat` the
+agent's Enable Cowork as `clientToolsEnabled` plus `toolResultBaseUrl` (the
+origin serving `/v1/chat/tool-results`); without both no tools are offered.
+`recording` adds **Record a skill**.
 
 ```ts
 // lib/panel-browse.ts — the side panel's config.browse
 import type { ChatBrowseBridge } from "@iblai/iblai-js/web-containers/next";
 
-type PanelMessage =
-  | { type: "run"; goal: string }
-  | { type: "stop" }
-  | { type: "record"; on: boolean };
-
 export function panelBrowse(opts: {
-  isRunning: boolean;
-  send: (message: PanelMessage) => void;
   recording?: { isRecording: boolean; count: number };
+  send: (message: { type: "record"; on: boolean }) => void;
 }): ChatBrowseBridge {
   return {
     inExtensionPanel: true,
-    isRunning: opts.isRunning,
-    run: (goal) => opts.send({ type: "run", goal }),
-    stop: () => opts.send({ type: "stop" }),
     recording: opts.recording && {
       ...opts.recording,
       start: () => opts.send({ type: "record", on: true }),
@@ -265,10 +265,20 @@ export function panelBrowse(opts: {
 }
 ```
 
-The panel's Approvals choice is saved as `ibl_cowork_approvals` (`manual`
-or `auto`; anything else reads as `auto`) in the panel page's
-`localStorage`. Read it when you start a run, and ask before a form is
-submitted when it is `manual`.
+The chat talks to the panel page (`window.parent`) with `postMessage`:
+
+| The chat posts | The panel answers with `MENTOR:BROWSE_EVENT`, `payload` |
+|---|---|
+| `MENTOR:TOOL_LIST` | `{ type: "tools", definitions }`: the worker's tools |
+| `MENTOR:TOOL_RUN` (`callId`, `generationId`, `name`, `arguments`, `timeoutSeconds`, `postedAt`, `auto`) | `{ type: "tool:result", callId, ok, output }` |
+| `MENTOR:BROWSE_CONFIRM` (`id`, `ok`): the user's answer to a card | `{ type: "confirm", id, description }` before a risky action raises an Allow / Deny card in the chat |
+| `MENTOR:BROWSE_STOP` (Stop, switched off, a new chat) | — (the worker drops what it was doing) |
+| — | `{ type: "worker:gone", message }` on its own, when the worker died mid-call |
+
+The panel's Approvals choice is `ibl_cowork_approvals` (`manual` or `auto`;
+anything else reads as `auto`) in the panel page's `localStorage`. The chat
+reads it for every call and sends it as `auto`; with `auto: false` the
+worker sends `confirm` before it submits a form or does anything else risky.
 
 ### Linked SDK exports
 
