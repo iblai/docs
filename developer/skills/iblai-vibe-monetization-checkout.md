@@ -143,7 +143,10 @@ Payload from `GET {dm_url}/api/billing/platforms/{platform_key}/items/{item_type
 ```
 
 `reason` is informational. Bare values: `"no_subscription"`,
-`"no_paywall"`, `"item_not_found"`, `"paywall_disabled"`. For an active
+`"no_paywall"`, `"item_not_found"`, `"paywall_disabled"`, and two that grant
+access without a subscription: `"creator"` (the user created the agent or
+pathway) and `"platform_admin"` (the user is an admin of the organization
+selling the item, so an admin never pays for their own organization's item). For an active
 sub whose status is in the access whitelist (`active`/`free`/`grandfathered`/`trialing`),
 `reason` is the bare status. For other statuses it is prefixed:
 `"subscription_canceled"`, `"subscription_past_due"`, `"subscription_incomplete"`.

@@ -97,8 +97,9 @@ column, before it uploads anything.
 ![Evals tab -- Add Q&A, CSV Upload](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/agents/iblai-vibe-agent-evals/iblai-vibe-agent-evals-5-add-qa-csv.png)
 
 **A benchmark's Q&A** -- the pair count, **Add Q&A**, and each question with
-its expected answer, 10 per page; the trash button asks before it deletes a
-pair (**Delete Q&A**).
+its expected answer, 10 per page; the pencil opens **Edit Q&A** (Save is on
+once something changed; "Q&A saved"), and the trash button asks before it
+deletes a pair (**Delete Q&A**).
 
 ![Evals tab -- a benchmark's Q&A](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/agents/iblai-vibe-agent-evals/iblai-vibe-agent-evals-6-benchmark-items.png)
 
@@ -144,7 +145,7 @@ models.
 
 - Auth set up (`/iblai-vibe-auth`, or vibe-starter).
 - `AgentSettingsProvider` wraps the route (`/iblai-vibe-agent` §1).
-- `@iblai/iblai-js@^2.85.1` (resolves `@iblai/web-containers` 1.81.1). The
+- `@iblai/iblai-js@^4.3.0` (resolves `@iblai/web-containers` 3.3.0). The
   screens above are not in releases before 2.77.0, which have a one-step New
   Benchmark and let an evaluation start on a benchmark without Q&A. Check with
   `pnpm why @iblai/web-containers`.
@@ -311,6 +312,7 @@ Paths are under `/api/ai-mentor/orgs/{org}/users/{username}/evaluations/`.
 | **Create** a benchmark | `GET datasets/?name={name}&limit=200` (a name already taken is refused), then `POST datasets/` with `name` and `description`, then the Q&A as below |
 | **Add** Q&A | `POST datasets/{name}/items/` with `items: [{input, expected_output}]`; CSV: `POST datasets/{name}/items/upload/` (multipart `file`). Neither is retried automatically |
 | A benchmark's Q&A | `GET datasets/{name}/items/?page=&limit=10` |
+| **Edit Q&A** | `PUT datasets/{name}/items/{id}/` with only the changed fields (`input`, `expected_output`) |
 | Delete a question | `DELETE datasets/{name}/items/{id}/` |
 | **Start Evaluation** | `POST datasets/{name}/runs/` with `mentor_unique_id` and `run_name` |
 | **View Results** | `GET datasets/{name}/runs/{run}/` and `GET datasets/{name}/runs/{run}/evaluate/` |
@@ -331,6 +333,7 @@ when it is still pending and the current user started it.
 | `useCreateEvalDatasetMutation` | Create a benchmark |
 | `useListEvalDatasetItemsQuery` | A benchmark's Q&A, and the tab's Q&A count |
 | `useAddEvalDatasetItemsMutation`, `useUploadEvalDatasetCsvMutation` | Add Q&A typed in or from a CSV file (not retried) |
+| `useUpdateEvalDatasetItemMutation` | Edit a Q&A pair |
 | `useDeleteEvalDatasetItemMutation` | Delete a Q&A pair |
 | `useListEvalRunsQuery`, `useLazyGetEvalRunQuery` | Runs, and Check Status |
 | `useStartEvalRunMutation` | Start an evaluation |

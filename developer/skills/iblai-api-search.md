@@ -49,9 +49,19 @@ Provider, Subject, Audience, Promotion, Recently Accessed.
   - Filter params mirror the response `facets`: content
     **type** (course / program / pathway / skill), **language**, **level**,
     **subject**, **format**, **price**, **certificate**.
-  - `price` - `free` or `paid`. `free` means every course not explicitly marked
-    paid, including those with no audit setting recorded, so `free` and `paid`
-    together cover the catalog and match the `price` facet counts.
+  - `price` - `free` or `paid`. A course is `paid` when it is marked paid in
+    the LMS, or when the organization sells it (a paywall with an active price
+    above zero, and selling turned on for the organization); every other course
+    is `free`, including those with no audit setting recorded. `free` and
+    `paid` together cover the catalog and match the `price` facet counts.
+  - `price_min`, `price_max` - courses the organization sells for at least / at
+    most this amount in USD, inclusive, compared on the course's lowest active
+    USD price. `price_min` above `price_max` returns 400.
+  - `price_interval` - `month`, `year` or `one_time`: compare only prices
+    billed at that interval.
+  - When any of `price_min`, `price_max`, `price_interval` is given, results
+    and facets hold courses only (only courses have a sale price), and courses
+    that are not sold in USD are left out.
   - `self_paced` - `self-paced` or `instructor-led`; repeat the param to ask for
     both. `courseformat` is accepted as the older spelling. Filters on courses
     whose format is recorded as a boolean, which is narrower than the `format`
@@ -59,6 +69,14 @@ Provider, Subject, Audience, Promotion, Recently Accessed.
 
 **Envelope:** `{ results[], count, next, previous, current_page, total_pages, facets }`,
 where each result is `{ "type": "course|program|pathway|skill", "data": { } }`.
+Each course's `data` carries `sale_prices`: its active prices, cheapest first,
+as `{ "amount": "20.00", "currency": "usd", "interval": "month" }` (`amount`
+is a decimal string), or `[]` when the course is not sold. Courses inside
+programs and pathways (`return_items=true`) carry it too.
+
+```bash
+curl -s "https://api.iblai.app/dm/api/search/global/?tenant=$IBLAI_ORG&price_min=10&price_max=50&limit=12"
+```
 
 ### Recommendations
 

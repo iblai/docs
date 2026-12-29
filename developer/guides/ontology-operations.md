@@ -67,16 +67,17 @@ and the console's service reads the same file. Write one `NAME=value` per line, 
 and nothing after the value; a comment is a line of its own that starts with `#`. Set them
 there and not at the top of `compose.yaml`, which the console does not read.
 
-| Setting                  | Default                         | What it does                                                                                            |
-| ------------------------ | ------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `ONTOLOGY_PLATFORM`      | None: nothing starts without it | Your platform's key. The server serves that platform only; another platform's administrator is refused. |
-| `ONTOLOGY_HOST`          | `localhost`                     | The host name. Caddy gets the certificate for it.                                                       |
-| `ONTOLOGY_DM_URL`        | `https://api.iblai.app/dm`      | The ibl.ai platform's address, where every sign-in and key is checked.                                  |
-| `OPENAI_API_KEY`         | Empty                           | Turns the semantic features on (see [A model](#a-model)).                                               |
-| `OPENAI_API_BASE_URL`    | `https://api.openai.com/v1`     | Where the model calls go: OpenAI, or a gateway that speaks its API.                                     |
-| `OPENAI_MODEL`           | `gpt-4.1`                       | The chat model.                                                                                         |
-| `OPENAI_EMBEDDING_MODEL` | `text-embedding-3-large`        | The embedding model.                                                                                    |
-| `ONTOLOGY_LOCAL_ROOT`    | See below                       | The one folder a Filesystem source may read. Nothing outside it is listed or read.                      |
+| Setting                  | Default                         | What it does                                                                                                               |
+| ------------------------ | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `ONTOLOGY_PLATFORM`      | None: nothing starts without it | Your platform's key. The server serves that platform only; another platform's administrator is refused.                    |
+| `ONTOLOGY_HOST`          | `localhost`                     | The host name. Caddy gets the certificate for it.                                                                          |
+| `ONTOLOGY_DM_URL`        | `https://api.iblai.app/dm`      | The ibl.ai platform's address, where every sign-in and key is checked.                                                     |
+| `OPENAI_API_KEY`         | Empty                           | Turns the semantic features on (see [A model](#a-model)).                                                                  |
+| `OPENAI_API_BASE_URL`    | `https://api.openai.com/v1`     | Where the model calls go: OpenAI, or a gateway that speaks its API.                                                        |
+| `OPENAI_MODEL`           | `gpt-4.1`                       | The chat model.                                                                                                            |
+| `OPENAI_EMBEDDING_MODEL` | `text-embedding-3-large`        | The embedding model.                                                                                                       |
+| `ONTOLOGY_LOCAL_ROOT`    | See below                       | The one folder a Filesystem source may read. Nothing outside it is listed or read.                                         |
+| `ONTOLOGY_OCR`           | on                              | Set to `0` to stop reading the pictures inside PDFs (scanned pages). It runs on the processor and needs no GPU or account. |
 
 Without `ONTOLOGY_HOST` the console answers at `https://localhost`, from the server itself only,
 with a certificate of Caddy's own that browsers warn about.
@@ -276,7 +277,7 @@ sudo mkdir -p /opt/iblai-ontology && cd /opt/iblai-ontology
 sudo curl -fsSLO https://github.com/iblai/ontology/releases/latest/download/compose.yaml
 sudo tee .env <<'EOF'
 ONTOLOGY_PLATFORM=acme-university
-ONTOLOGY_HOST=ontology.example.edu
+ONTOLOGY_HOST=ontology.example.com
 COMPOSE_PROFILES=all-in-one
 EOF
 sudo chmod 600 .env
@@ -314,7 +315,7 @@ What differs from the rest of this page:
 
 Nothing of ibl.ai's is pulled: the image is built on the server from this repository's
 [`Dockerfile`](https://github.com/iblai/ontology/blob/main/Dockerfile), under the name `compose.yaml` asks for, so Compose finds it there.
-[install_docker_local.md](https://github.com/iblai/ontology/blob/main/docs/install_docker_local.md) is that install: four blocks to paste, and
+[install_docker_local.md](/developer/guides/ontology-install-docker-local) is that install: four blocks to paste, and
 Docker is all the server needs.
 
 What differs from the rest of this page is as listed above, but for the upgrade:
@@ -322,7 +323,7 @@ What differs from the rest of this page is as listed above, but for the upgrade:
 `docker compose pull` out on this route: it asks ibl.ai's registry for that name. For another
 ibl.ai deployment, give `docker build` that deployment's addresses as `--build-arg`, as above.
 
-On a machine of your own it runs from a checkout ([dev_local.md](https://github.com/iblai/ontology/blob/main/docs/dev_local.md)): `git pull`
+On a machine of your own it runs from a checkout ([dev_local.md](/developer/guides/ontology-dev-local)): `git pull`
 there, then its build and start blocks again.
 
 ### Or let the script do it
@@ -331,7 +332,7 @@ On a fresh Ubuntu server, one command installs the console as an image:
 
 ```bash
 curl -fsSL https://github.com/iblai/ontology/releases/latest/download/install.sh \
-  | sudo bash -s -- --host ontology.example.edu --platform acme-university
+  | sudo bash -s -- --host ontology.example.com --platform acme-university
 ```
 
 To read the script before running it:
@@ -387,7 +388,7 @@ Two places say why: `sudo journalctl -u iblai-ontology -n 30` for the console, a
 | `proxy` keeps restarting; `sudo docker compose logs proxy` says `address already in use`                                                    | Something else holds 80 or 443, such as the older ibl.ai ontology backend (v0.2.x).                                 | Stop it. The older backend is removed with its own installer: `curl -fsSL https://github.com/iblai/ontology/releases/download/v0.2.13/install.sh \| sudo bash -s -- --uninstall`.                                                                                                                   |
 | The browser warns about the certificate, and `sudo docker compose logs proxy` shows the certificate failing                                 | Let's Encrypt cannot reach the server by its host name.                                                             | Check that `ONTOLOGY_HOST` points to this server and that 80 and 443 are open to the internet. Caddy tries again by itself.                                                                                                                                                                         |
 | Signing in ends on ibl.ai with the address refused                                                                                          | `https://<host>` is not among the platform's allowed redirect origins.                                              | Add it (see [Addresses](#addresses)).                                                                                                                                                                                                                                                               |
-| An administrator gets 403 `This server serves another platform.`                                                                            | They signed in to another platform than `ONTOLOGY_PLATFORM`.                                                        | Sign in to the platform this server serves.                                                                                                                                                                                                                                                         |
+| An administrator gets 403 `This server serves another platform.`                                                                            | The call names another platform than `ONTOLOGY_PLATFORM`; the console itself switches to that one.                  | Reload the console.                                                                                                                                                                                                                                                                                 |
 
 ## A console hosted elsewhere
 
