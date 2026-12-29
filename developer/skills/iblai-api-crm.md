@@ -210,9 +210,7 @@ curl -X POST \
 
 ## Notes
 
-- CRM is served via the DM gateway at `https://api.iblai.app/dm/api/crm/`
-  (equivalent to the legacy `https://platform.iblai.app/api/crm/` host; skills
-  standardize on the `api.iblai.app/dm` form).
+- CRM is served via the DM gateway at `https://api.iblai.app/dm/api/crm/`.
 - Lifecycle stages are `lead | qualified | opportunity | customer | churned`.
 - A CRM Person auto-links to a Platform user when a signup matches by email.
 - Stages are nested under a pipeline; deal transitions go through the deal

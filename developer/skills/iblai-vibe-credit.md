@@ -9,19 +9,23 @@ the auto-recharge status, the **plan badge** and the one action the person
 can take next. The widget is rendered by the SDK — do not build a custom
 version.
 
-![Credit Balance](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/billing/iblai-vibe-credit/credit-balance.png)
+![Credit balance: an admin on the Max plan, with Change Plan, Manage Usage and Add Credits](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/billing/iblai-vibe-credit/credit-balance.png)
+
+![Credit balance on the free trial: Trial badge and Upgrade](https://raw.githubusercontent.com/iblai/base/refs/heads/main/skills/billing/iblai-vibe-ecommerce/iblai-vibe-ecommerce-2-trial.png)
+
+The widget is steps 2, 6 and 8 of the credits journey in `/iblai-vibe-ecommerce`.
 
 | Who | Badge (in the dropdown) | Buttons in the dropdown |
 |---|---|---|
-| A free-trial user (signed in on the main organization only, not its admin) | **Trial** | **Upgrade** — opens the plan picker (Free, Pro, Max, Ultra); choosing Free creates their own workspace, a paid plan goes through Stripe checkout first |
-| An admin of an organization on a plan | the plan's name (**Free**, **Pro**, **Max**, **Ultra**, as the backend names it) | **Change Plan** (the picker in change mode, when the backend sends `plan_key`), **Manage Usage** (auto recharge), **Add Credits** |
+| A free-trial user (signed in on the main organization only, not its admin) | **Trial** | **Upgrade** — opens the plan picker (Starter, Pro, Max, Ultra); choosing Starter creates their own workspace, a paid plan goes through Stripe checkout first |
+| An admin of an organization on a plan | the plan's name (**Starter**, **Pro**, **Max**, **Ultra**; any other plan as the backend names it) | **Change Plan** (the picker in change mode, when the backend sends `plan_key`), **Manage Usage** (auto recharge), **Add Credits** |
 
 **Add Credits** is one flow: pick $20, $50 or $100 (or "Other amount"), and
 with no card on file Stripe's customer portal takes one, returns to the page,
 and the charge goes through on the way back (the widget completes it). A
 refused charge (expired card…) shows the reason with an **Update Payment
 Method** button. **Upgrade** / **Change Plan** open `UpgradePackageModal`,
-the same plan picker the 402 flow uses (`/iblai-vibe-credit-exhaustion`).
+the same plan picker the 402 flow uses (`/iblai-vibe-plan-picker`).
 
 > **Common setup (brand, conventions, env files, verification):** see [docs/skill-setup.md](https://raw.githubusercontent.com/iblai/base/refs/heads/main/docs/skill-setup.md).
 
@@ -60,7 +64,7 @@ The widget MUST follow the canonical integration:
 
 - Auth must be set up first (`/iblai-vibe-auth`)
 - Navbar must be in place (`/iblai-vibe-navbar`)
-- `@iblai/iblai-js@^2.85.1` — the plan picker, Change Plan and the one-trip
+- `@iblai/iblai-js@^4.3.0` — the plan picker, Change Plan and the one-trip
   Add Credits flow are not in releases before 2.73.0
 - The store carries the `subscription`, `topBanner` and `appleRestriction`
   slices and the app mounts `SubscriptionConfigProvider`
@@ -326,7 +330,10 @@ For the full prop surface and the underlying billing data shape, see:
 
 - `CreditBalance` — `@iblai/iblai-js/web-containers`
   - props: `tenant`, `username`, `mainPlatformKey`, `currentUserEmail`,
-    `redirectUrl`, `className?`, `enabled?`
+    `redirectUrl`, `className?`, `enabled?`, `open?` / `onOpenChange?` (let
+    another control open the panel) and `sheet?` (the panel as a bottom
+    sheet with no button of its own, for a phone header that opens it
+    through `open`)
   - renders `UpgradePackageModal` (the plan picker) and the Add Credits
     dialog itself; completes a pending Add Credits on return from Stripe
 - `isPlatformNavbarCreditBalanceVisible(config)` and the
